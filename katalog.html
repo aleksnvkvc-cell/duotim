@@ -255,9 +255,9 @@
         </div>
         <h4 class="kat-sub">INOX rukohvati</h4>
         <div class="gallery kat">
-          <a href="assets/katalog/ai/ruk-flat.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-flat.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Ravan rukohvat<br>500, 800, 1400 i 1800 mm</span></a>
+          <a href="assets/katalog/ai/ruk-flat.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-flat.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Pravougaoni rukohvat, kosi nosači<br>500, 800, 1400 i 1800 mm</span></a>
           <a href="assets/katalog/ai/ruk-kos.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-kos.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Okrugli rukohvat, kosi nosači<br>500, 800, 1400 i 1800 mm</span></a>
-          <a href="assets/katalog/ai/ruk-kv.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-kv.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Kvadratni rukohvat<br>500, 800, 1400 i 1800 mm</span></a>
+          <a href="assets/katalog/ai/ruk-kv.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-kv.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Pravougaoni rukohvat, ravni nosači<br>500, 800, 1400 i 1800 mm</span></a>
           <a href="assets/katalog/ai/ruk-ok.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-ok.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Okrugli rukohvat, ravni nosači<br>500, 800, 1400 i 1800 mm</span></a>
         </div>
       </details>
@@ -396,9 +396,9 @@
     .then(function (r) { if (!r.ok) return null; return r.json(); })
     .then(function (data) {
       if (!data || !Array.isArray(data.models)) return;
-      var models = new Set(data.models.filter(function (v) { return typeof v === 'string' && /^(sk|in)[0-9]{1,2}$/.test(v); }));
+      var models = new Set(data.models.filter(function (v) { return typeof v === 'string' && /^(?:(?:sk|in)[0-9]{1,2}|ruk-(?:flat|kos|kv|ok))$/.test(v); }));
       document.querySelectorAll('.gallery a[href^="assets/katalog/ai/"]').forEach(function (a) {
-        var match = a.getAttribute('href').match(/\/((?:sk|in)[0-9]{1,2})\.svg$/);
+        var match = a.getAttribute('href').match(/\/((?:sk|in)[0-9]{1,2}|ruk-(?:flat|kos|kv|ok))\.svg$/);
         if (!match || !models.has(match[1])) return;
         var img = a.querySelector('img');
         if (!img) return;
@@ -409,7 +409,7 @@
           img.setAttribute('src', url);
           img.setAttribute('width', probe.naturalWidth);
           img.setAttribute('height', probe.naturalHeight);
-          img.alt = img.alt.replace('ilustrativni prikaz', 'obrađen izrez originalnog kataloga');
+          img.alt = img.alt ? img.alt.replace('ilustrativni prikaz', 'obrađen izrez originalnog kataloga') : a.textContent.trim();
           a.title = 'Obrađen izrez originalnog kataloga';
         };
         probe.src = url;
