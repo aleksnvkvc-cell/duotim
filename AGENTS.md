@@ -11,7 +11,7 @@ Reference: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 Treat UI UX Pro Max as a design-review methodology, not as a runtime dependency. If its local skill files and scripts are installed in the development environment, consult its design-system and UX guidance before redesigning components. Do not claim the full skill is installed merely because this reference exists.
 
 ### Duo Tim design constraints
-- Preserve the existing flyer-derived light-gray background, gold accents, decorative lines, and ALU/PVC title treatment. Do not introduce unrelated palettes or pink UI.
+- Preserve the approved Premium Architectural Industrial theme: graphite #25282c content, silver navigation, gold #fbb400 accents, original logo and yellow V line, ALU/PVC title treatment. Do not introduce unrelated palettes or pink UI.
 - Keep the logo and the symmetric yellow V-shaped line beneath it aligned across viewport sizes.
 - Preserve the recognizable hero image presentation, avoiding black letterboxing around product photographs.
 - Prefer open, clean typography and layouts rather than decorative cards or excessive visual effects.
@@ -20,8 +20,11 @@ Treat UI UX Pro Max as a design-review methodology, not as a runtime dependency.
 - Optimize for mobile-first layouts, readable contrast, keyboard access, semantic HTML, and descriptive alt text.
 
 ### Performance and quality gates
-- Avoid nonessential animations, heavy animation libraries, large render-blocking assets, and layout shifts.
+- Avoid nonessential animations and layout shifts. The approved homepage uses GSAP 3.13.0 loaded asynchronously, with an off toggle and reduced-motion support; keep all other pages static and ensure content works when GSAP fails.
 - Use responsive image sizing, explicit dimensions, lazy loading for below-the-fold images, and appropriate modern image formats when compatible.
 - Keep the hero/LCP image prioritized rather than lazy-loaded.
 - Check layouts at 360px, 768px, and 1440px and verify navigation, contact links, galleries, and forms.
 - Before committing UI changes, review consistency, spacing, hierarchy, responsiveness, accessibility, and performance. Prefer targeted improvements over full rewrites.
+
+## Featured project presentation
+Adapted from 21st.dev Featured Project Hero by ibrandify (https://21st.dev/@ibrandify/components/featured-project-hero), using vanilla HTML/CSS/JS. Use the existing real work photos and no fictitious portfolio details. Preserve existing contact and configurator logic.
