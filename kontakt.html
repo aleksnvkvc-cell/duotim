@@ -127,6 +127,19 @@
 }
 </script>
 <link rel="stylesheet" href="assets/architecture.css?v=20261129">
+<style>
+/* High contrast controls and dimensions on the white model preview. */
+#konf .konf-draw{background:#fff;color:#25282c}
+#konf .konf-draw #model-status{color:#25282c;font-size:14px;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+#konf .konf-draw #model-status:not(:empty){margin:10px 0}
+#konf .konf-draw .konf-size{color:#374151;font-size:14px;font-weight:600}
+#konf .konf-draw button.btn{background:#25282c;color:#fff;border:1px solid #25282c;min-height:44px;padding:8px 12px;box-shadow:none;text-shadow:none;font-size:14px;line-height:1.35;white-space:normal}
+#konf .konf-draw #model-load,#konf .konf-draw button.btn[aria-pressed="true"]{background:#fbb400;color:#1d2022;border-color:#805900}
+#konf .konf-draw button.btn:not(:disabled):hover{background:#fbb400;color:#1d2022;border-color:#805900;transform:none}
+#konf .konf-draw button.btn:disabled{background:#e1e3e5;color:#41464c;border-color:#777e86;opacity:1;cursor:not-allowed}
+#konf .konf-draw button.btn:focus-visible{outline:3px solid #805900;outline-offset:3px}
+#konf .konf-draw [hidden]{display:none!important}
+</style>
 </head>
 <body>
 
