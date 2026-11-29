@@ -1,5 +1,5 @@
 /* DUO TIM — approved architecture prototype; 21st.dev Featured Project Hero adaptation. */
-.arch-home{color-scheme:dark;--bg:#25282c;--deep:#1b1e21;--surface:#303439;--ink:#f5f5f3;--muted:#c9cbd0;--gold:#fbb400;--line:#53585e;--metal:#c5c7c9;--head:'Barlow Condensed','Arial Narrow','Impact',sans-serif;--body:'DM Sans',Arial,sans-serif;--max:1280px}
+.arch-home{color-scheme:dark;--bg:#25282c;--deep:#1b1e21;--surface:#303439;--ink:#f5f5f3;--muted:#c9cbd0;--gold:#fbb400;--line:#53585e;--metal:#c5c7c9;--head:var(--font-ui);--body:var(--font-ui);--max:1280px}
 .arch-home *{box-sizing:border-box}
 .arch-home{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
 .arch-home a{color:inherit}
@@ -184,3 +184,8 @@
 .arch-home .offer,.arch-home .profile{min-width:0}
 .arch-home .arch-actions{display:flex;flex-wrap:wrap;gap:12px}
 .arch-home .fph-tabs button:focus-visible{outline-offset:-4px}
+
+/* Barlow is wider than Barlow Condensed: reserve space for the full heading. */
+.arch-home .fph-header h1{font-size:clamp(38px,5vw,76px);line-height:1.03;overflow-wrap:normal;text-wrap:balance}
+@media(max-width:720px){.arch-home .fph-header h1{font-size:clamp(34px,8.1vw,58px)}}
+.arch-home h2{font-size:clamp(30px,3.7vw,52px);line-height:1.1}

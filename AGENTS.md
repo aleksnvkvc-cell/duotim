@@ -28,3 +28,6 @@ Treat UI UX Pro Max as a design-review methodology, not as a runtime dependency.
 
 ## Featured project presentation
 Adapted from 21st.dev Featured Project Hero by ibrandify (https://21st.dev/@ibrandify/components/featured-project-hero), using vanilla HTML/CSS/JS. Use the existing real work photos and no fictitious portfolio details. Preserve existing contact and configurator logic.
+
+## Typography
+Use Barlow as the single text font family throughout the site, with weights 400–800 and Latin Extended support for Serbian Latin. Keep native emoji fonts for emoji and preserve original brand logo artwork.
