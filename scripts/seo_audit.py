@@ -12,6 +12,7 @@ class Page(HTMLParser):
         self.canonical = []
         self.h1 = 0
         self.title = ''
+        self.in_head = False
         self.in_title = False
         self.in_json = False
         self.data = ''
@@ -24,7 +25,8 @@ class Page(HTMLParser):
         if tag == 'link' and a.get('rel') == 'canonical':
             self.canonical.append(a.get('href'))
         if tag == 'h1': self.h1 += 1
-        if tag == 'title': self.in_title = True
+        if tag == 'head': self.in_head = True
+        if tag == 'title' and self.in_head: self.in_title = True
         if tag == 'script' and a.get('type') == 'application/ld+json':
             self.in_json = True
             self.data = ''
@@ -34,7 +36,8 @@ class Page(HTMLParser):
         if self.in_title: self.title += data
         if self.in_json: self.data += data
     def handle_endtag(self, tag):
-        if tag == 'title': self.in_title = False
+        if tag == 'head': self.in_head = False
+        if tag == 'title' and self.in_head: self.in_title = False
         if tag == 'script' and self.in_json:
             json.loads(self.data)
             self.in_json = False
