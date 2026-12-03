@@ -71,22 +71,18 @@
 }
 </script>
 <style>
-.catalog-sheet > a{position:relative}
-.catalog-sheet .catalog-original-logo{position:absolute;z-index:1;pointer-events:none;display:flex;align-items:center;justify-content:flex-start;background:#fcfcfc;padding:0 .6%;box-sizing:border-box}
-.catalog-sheet .catalog-original-logo img{width:auto!important;height:100%!important;max-width:100%;aspect-ratio:auto!important;object-fit:contain;padding:0!important;background:transparent!important;transform:none!important}
-</style>
-<style>
-.av-sheet{background:#fff;color:#202124;border:1px solid #999;border-radius:12px;margin:12px 0 24px;padding:clamp(10px,2vw,25px)}
-.av-sheet-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:3px solid #fbb400;padding:0 0 10px;margin:0 0 10px}
-.av-sheet-brand{font-size:clamp(16px,2.5vw,30px);font-weight:800;letter-spacing:-.02em}
-.av-sheet-title{background:#fbb400;color:#161616;font-weight:800;font-size:clamp(12px,1.6vw,19px);padding:5px 12px}
-.av-sheet .gallery.kat.av-sheet-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 6px}
-.av-sheet .gallery.kat.av-sheet-grid a{display:flex;align-items:center;justify-content:flex-start;background:#fff;color:#202124;text-decoration:none}
-.av-sheet .gallery.kat.av-sheet-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;padding:0;transform:none;transition:none}
-.av-sheet .gallery.kat.av-sheet-grid .kat-cap{border:0;background:#fff;color:#202124;padding:4px;text-align:center;font-weight:600;font-size:clamp(10px,1vw,14px)}
-.av-sheet:last-child .gallery.kat.av-sheet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:850px){.av-sheet .gallery.kat.av-sheet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:480px){.av-sheet .gallery.kat.av-sheet-grid,.av-sheet:last-child .gallery.kat.av-sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.catalog-group{margin-block:2rem;scroll-margin-top:6rem}
+.catalog-group h3{margin-bottom:.75rem}
+.catalog-note{margin-bottom:1rem}
+.catalog-group .gallery.kat.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.catalog-group .catalog-grid a{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;background:transparent;border:0;border-radius:0;box-shadow:none;color:inherit;text-decoration:none}
+.catalog-group .catalog-grid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;padding:4px;border-radius:0;transform:none}
+.catalog-group .catalog-grid .kat-cap{display:block;padding:.45rem 0;background:transparent;border:0;color:inherit;text-align:left;line-height:1.3;overflow-wrap:anywhere}
+.catalog-group .catalog-grid a:focus-visible,.catalog-jumps a:focus-visible{outline:2px solid #fbb400;outline-offset:3px}
+.catalog-jumps{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:1rem}
+.catalog-jumps a{text-decoration:underline}
+@media(min-width:600px){.catalog-group .gallery.kat.catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1080px){.catalog-group .gallery.kat.catalog-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="assets/architecture.css?v=20261129-font">
 </head>
@@ -147,7 +143,7 @@
   <section class="page-head">
     <div class="wrap">
       <h1 class="page-title">Katalog stolarije po meri</h1>
-      <p class="lead">Pogledajte modele prozora i vrata iz kataloga, kao i vrste komarnika i zavesa. Kliknite na katalošku sliku da otvorite veći prikaz. Novi DUO TIM vizuali su ilustrativni prikazi; tačan izgled, dimenzije i okov potvrđujemo pri izradi ponude.</p>
+      <p class="lead">Pogledajte modele prozora i vrata iz kataloga, kao i vrste komarnika i zavesa. Izaberite sliku za veći prikaz. Tačan izgled, dimenzije i okov potvrđujemo pri izradi ponude.</p>
       <div id="boje" role="region" aria-labelledby="profili-katalog-naslov" style="margin:24px 0 16px">
         <h2 id="profili-katalog-naslov">PVC i ALU profili</h2><div class="grid" style="margin-block:16px"><article class="card"><a href="profili.html#pvc"><img src="assets/logo-decco.png" alt="Decco" style="height:44px;width:auto;max-width:100%;background:white"><h3>PVC – Decco</h3></a><p lang="en" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85rem;margin-top:8px"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 30 20" style="flex:none;border:1px solid #888"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#dc143c" d="M0 10h30v10H0z"/></svg><span>Made in Poland</span></p></article><article class="card"><a href="profili.html#pvc"><img src="assets/logo-salamander.png" alt="Salamander" style="height:44px;width:auto;max-width:100%;background:white"><h3>PVC – Salamander</h3></a><p lang="en" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85rem;margin-top:8px"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 30 20" style="flex:none;border:1px solid #888"><path d="M0 0h30v20H0z"/><path fill="#d00" d="M0 6.67h30v13.33H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg><span>Made in Germany</span></p></article><article class="card"><a href="profili.html#alu"><img src="assets/logo-elvial.png" alt="Elvial" style="height:44px;width:auto;max-width:100%;background:white"><h3>ALU – Elvial</h3></a><p lang="en" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85rem;margin-top:8px"><svg aria-hidden="true" width="24" height="16" viewBox="0 0 30 20" style="flex:none;border:1px solid #888"><path fill="#0d5eaf" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="2.22" d="M0 3.33h30M0 7.78h30M0 12.22h30M0 16.67h30"/><path fill="#0d5eaf" d="M0 0h11.11v11.11H0z"/><path stroke="#fff" stroke-width="2.22" d="M5.55 0v11.11M0 5.55h11.11"/></svg><span>Made in Greece</span></p></article></div><p class="profile-intro" style="margin:12px 0 0">Za izradu PVC stolarije koristimo profile Decco i Salamander, a za aluminijumsku stolariju Elvial. Izbor profila, stakla i okova prilagođavamo nameni objekta, dimenzijama otvora, željenoj toplotnoj i zvučnoj izolaciji i vašem budžetu.</p>
       
@@ -159,98 +155,213 @@
   
 
   <section class="block" aria-labelledby="duotim-katalog-naslov">
-  <div class="wrap">
+    <div class="wrap">
     <h2 id="duotim-katalog-naslov">DUO TIM – katalog proizvoda</h2>
-    <div id="prozori"><div class="gallery kat catalog-sheet" style="display:block;margin:12px 0 24px"><a href="assets/katalog/katalog-prozori.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DUO TIM – prozori i balkonska vrata"><img src="assets/katalog/katalog-prozori.webp" alt="DUO TIM – prozori i balkonska vrata" width="1536" height="1024" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;padding:0;background:#fff;transform:none;transition:none"><span class="catalog-original-logo" aria-hidden="true" style="left:2.083333333333333%;top:1.5625%;width:26.692708333333332%;height:8.203125%"><img src="assets/logo-light.png" alt="" width="640" height="314"></span></a></div></div>
-    <div id="ulazna"><div class="gallery kat catalog-sheet" style="display:block;margin:12px 0 24px"><a href="assets/katalog/katalog-ulazna.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DUO TIM – ulazna vrata"><img src="assets/katalog/katalog-ulazna.webp" alt="DUO TIM – ulazna vrata" width="1536" height="1024" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;padding:0;background:#fff;transform:none;transition:none"><span class="catalog-original-logo" aria-hidden="true" style="left:2.083333333333333%;top:1.3671875%;width:26.692708333333332%;height:7.421875%"><img src="assets/logo-light.png" alt="" width="640" height="314"></span></a></div></div>
-    <div id="sobna"><span id="garazna" aria-hidden="true"></span><div class="gallery kat catalog-sheet" style="display:block;margin:12px 0 24px"><a href="assets/katalog/katalog-sobna-garazna.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DUO TIM – sobna i garažna vrata"><img src="assets/katalog/katalog-sobna-garazna.webp" alt="DUO TIM – sobna i garažna vrata" width="1536" height="1024" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;padding:0;background:#fff;transform:none;transition:none"><span class="catalog-original-logo" aria-hidden="true" style="left:2.083333333333333%;top:1.3671875%;width:27.34375%;height:8.59375%"><img src="assets/logo-light.png" alt="" width="640" height="314"></span></a></div></div>
-    <div id="komarnici"><span id="zavese" aria-hidden="true"></span><div class="gallery kat catalog-sheet" style="display:block;margin:12px 0 24px"><a href="assets/katalog/katalog-dodatna-oprema.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DUO TIM – komarnici, roletne, zavese i ilustrativni preseci profila"><img src="assets/katalog/katalog-dodatna-oprema.webp" alt="DUO TIM – komarnici, roletne, zavese i ilustrativni preseci profila" width="1536" height="1024" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;padding:0;background:#fff;transform:none;transition:none"><span class="catalog-original-logo" aria-hidden="true" style="left:2.083333333333333%;top:1.3671875%;width:26.692708333333332%;height:8.69140625%"><img src="assets/logo-light.png" alt="" width="640" height="314"></span></a></div></div>
+    <nav class="catalog-jumps" aria-label="DUO TIM kategorije"><a href="#prozori">Prozori i balkonska vrata</a> <a href="#ulazna">Ulazna vrata</a> <a href="#sobna">Sobna vrata</a> <a href="#garazna">Garažna vrata</a> <a href="#komarnici">Komarnici</a> <a href="#zavese">Roletne i zavese</a> <a href="#preseci-profila">Preseci profila</a> <a href="#alu-inox">Avramović Paneli</a></nav>
+    <section class="catalog-group" id="prozori" aria-labelledby="prozori-naslov">
+      <h3 id="prozori-naslov">Prozori i balkonska vrata</h3>
+      <p class="catalog-note">Ilustrativni prikazi.</p>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/detalji/prozori-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Dvokrilni prozor sa podeljenom roletnom"><img src="assets/katalog/detalji/prozori-01.webp" alt="Dvokrilni prozor sa podeljenom roletnom — ilustrativni prikaz" width="379" height="395" loading="lazy" decoding="async"><span class="kat-cap">Dvokrilni prozor sa podeljenom roletnom</span></a>
+        <a href="assets/katalog/detalji/prozori-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Dvokrilni prozor sa zajedničkom roletnom"><img src="assets/katalog/detalji/prozori-02.webp" alt="Dvokrilni prozor sa zajedničkom roletnom — ilustrativni prikaz" width="383" height="395" loading="lazy" decoding="async"><span class="kat-cap">Dvokrilni prozor sa zajedničkom roletnom</span></a>
+        <a href="assets/katalog/detalji/prozori-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Trodelni prozor"><img src="assets/katalog/detalji/prozori-03.webp" alt="Trodelni prozor — ilustrativni prikaz" width="516" height="395" loading="lazy" decoding="async"><span class="kat-cap">Trodelni prozor</span></a>
+        <a href="assets/katalog/detalji/prozori-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela dvokrilna balkonska vrata"><img src="assets/katalog/detalji/prozori-04.webp" alt="Bela dvokrilna balkonska vrata — ilustrativni prikaz" width="289" height="408" loading="lazy" decoding="async"><span class="kat-cap">Bela dvokrilna balkonska vrata</span></a>
+        <a href="assets/katalog/detalji/prozori-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamna dvokrilna balkonska vrata"><img src="assets/katalog/detalji/prozori-05.webp" alt="Tamna dvokrilna balkonska vrata — ilustrativni prikaz" width="295" height="408" loading="lazy" decoding="async"><span class="kat-cap">Tamna dvokrilna balkonska vrata</span></a>
+        <a href="assets/katalog/detalji/prozori-06.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Dvokrilna balkonska vrata u drvo-dekoru"><img src="assets/katalog/detalji/prozori-06.webp" alt="Dvokrilna balkonska vrata u drvo-dekoru — ilustrativni prikaz" width="299" height="408" loading="lazy" decoding="async"><span class="kat-cap">Dvokrilna balkonska vrata u drvo-dekoru</span></a>
+        <a href="assets/katalog/detalji/prozori-07.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Prozor otvoren na kip"><img src="assets/katalog/detalji/prozori-07.webp" alt="Prozor otvoren na kip — ilustrativni prikaz" width="258" height="408" loading="lazy" decoding="async"><span class="kat-cap">Prozor otvoren na kip</span></a>
+        <a href="assets/katalog/detalji/prozori-08.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamni jednokrilni prozor"><img src="assets/katalog/detalji/prozori-08.webp" alt="Tamni jednokrilni prozor — ilustrativni prikaz" width="242" height="408" loading="lazy" decoding="async"><span class="kat-cap">Tamni jednokrilni prozor</span></a>
+      </div>
+    </section>
 
-  </div>
-</section>
+    <section class="catalog-group" id="ulazna" aria-labelledby="ulazna-naslov">
+      <h3 id="ulazna-naslov">Ulazna vrata</h3>
+      <p class="catalog-note">Fotografije iz DUO TIM kataloga.</p>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/dt-011.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-011"><img src="assets/katalog/dt-011.webp" alt="DT-011 — fotografija ulaznih vrata" width="807" height="1044" loading="lazy" decoding="async"><span class="kat-cap">DT-011</span></a>
+        <a href="assets/katalog/dt-012.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-012"><img src="assets/katalog/dt-012.webp" alt="DT-012 — fotografija ulaznih vrata" width="437" height="814" loading="lazy" decoding="async"><span class="kat-cap">DT-012</span></a>
+        <a href="assets/katalog/dt-013.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-013"><img src="assets/katalog/dt-013.webp" alt="DT-013 — fotografija ulaznih vrata" width="610" height="860" loading="lazy" decoding="async"><span class="kat-cap">DT-013</span></a>
+        <a href="assets/katalog/dt-014.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-014"><img src="assets/katalog/dt-014.webp" alt="DT-014 — fotografija ulaznih vrata" width="391" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-014</span></a>
+        <a href="assets/katalog/dt-015.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-015"><img src="assets/katalog/dt-015.webp" alt="DT-015 — fotografija ulaznih vrata" width="380" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-015</span></a>
+        <a href="assets/katalog/dt-016.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-016"><img src="assets/katalog/dt-016.webp" alt="DT-016 — fotografija ulaznih vrata" width="403" height="629" loading="lazy" decoding="async"><span class="kat-cap">DT-016</span></a>
+        <a href="assets/katalog/dt-017.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-017"><img src="assets/katalog/dt-017.webp" alt="DT-017 — fotografija ulaznih vrata" width="438" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-017</span></a>
+        <a href="assets/katalog/dt-018.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-018"><img src="assets/katalog/dt-018.webp" alt="DT-018 — fotografija ulaznih vrata" width="622" height="568" loading="lazy" decoding="async"><span class="kat-cap">DT-018</span></a>
+        <a href="assets/katalog/dt-019.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-019"><img src="assets/katalog/dt-019.webp" alt="DT-019 — fotografija ulaznih vrata" width="426" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-019</span></a>
+        <a href="assets/katalog/dt-020.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-020"><img src="assets/katalog/dt-020.webp" alt="DT-020 — fotografija ulaznih vrata" width="542" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-020</span></a>
+      </div>
+    </section>
 
-  <section class="block" id="alu-inox" aria-labelledby="avramovic-naslov"><div class="wrap">
-<h2 id="avramovic-naslov">Avramović Paneli</h2>
-<p class="lead">Sarađujemo sa firmom Avramović Paneli i ugrađujemo njihove gotove modele.</p>
-<p class="kat-intro">Ilustrativni prikazi modela. <a href="https://avramovicpaneli.rs/avramovic-katalog.pdf" target="_blank" rel="noopener noreferrer">Originalni katalog proizvođača (PDF)</a>.</p>
-<div class="av-sheet"><header class="av-sheet-heading"><span class="av-sheet-brand">AVRAMOVIĆ PANELI</span><span class="av-sheet-title">VRATA SA SKRIVENIM KRILOM</span></header><div class="gallery kat av-sheet-grid"><a href="assets/katalog/ai/sk1.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk1.svg" alt="Avramović Paneli SK 01 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 01</span></a>
-<a href="assets/katalog/ai/sk2.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk2.svg" alt="Avramović Paneli SK 02 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 02</span></a>
-<a href="assets/katalog/ai/sk3.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk3.svg" alt="Avramović Paneli SK 03 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 03</span></a>
-<a href="assets/katalog/ai/sk4.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk4.svg" alt="Avramović Paneli SK 04 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 04</span></a>
-<a href="assets/katalog/ai/sk5.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk5.svg" alt="Avramović Paneli SK 05 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 05</span></a>
-<a href="assets/katalog/ai/sk6.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk6.svg" alt="Avramović Paneli SK 06 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 06</span></a>
-<a href="assets/katalog/ai/sk7.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk7.svg" alt="Avramović Paneli SK 07 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 07</span></a>
-<a href="assets/katalog/ai/sk8.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk8.svg" alt="Avramović Paneli SK 08 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 08</span></a>
-<a href="assets/katalog/ai/sk9.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk9.svg" alt="Avramović Paneli SK 09 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 09</span></a>
-<a href="assets/katalog/ai/sk10.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk10.svg" alt="Avramović Paneli SK 10 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 10</span></a>
-<a href="assets/katalog/ai/sk11.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk11.svg" alt="Avramović Paneli SK 11 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 11</span></a>
-<a href="assets/katalog/ai/sk12.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk12.svg" alt="Avramović Paneli SK 12 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 12</span></a>
-<a href="assets/katalog/ai/sk13.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk13.svg" alt="Avramović Paneli SK 13 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 13</span></a>
-<a href="assets/katalog/ai/sk14.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk14.svg" alt="Avramović Paneli SK 14 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 14</span></a></div></div>
-<div class="av-sheet"><header class="av-sheet-heading"><span class="av-sheet-brand">AVRAMOVIĆ PANELI</span><span class="av-sheet-title">VRATA SA SKRIVENIM KRILOM</span></header><div class="gallery kat av-sheet-grid"><a href="assets/katalog/ai/sk15.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk15.svg" alt="Avramović Paneli SK 15 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 15</span></a>
-<a href="assets/katalog/ai/sk16.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk16.svg" alt="Avramović Paneli SK 16 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 16</span></a>
-<a href="assets/katalog/ai/sk17.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk17.svg" alt="Avramović Paneli SK 17 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 17</span></a>
-<a href="assets/katalog/ai/sk18.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk18.svg" alt="Avramović Paneli SK 18 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 18</span></a>
-<a href="assets/katalog/ai/sk19.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk19.svg" alt="Avramović Paneli SK 19 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 19</span></a>
-<a href="assets/katalog/ai/sk20.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk20.svg" alt="Avramović Paneli SK 20 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 20</span></a>
-<a href="assets/katalog/ai/sk21.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk21.svg" alt="Avramović Paneli SK 21 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 21</span></a>
-<a href="assets/katalog/ai/sk22.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk22.svg" alt="Avramović Paneli SK 22 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 22</span></a>
-<a href="assets/katalog/ai/sk23.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk23.svg" alt="Avramović Paneli SK 23 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 23</span></a>
-<a href="assets/katalog/ai/sk24.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk24.svg" alt="Avramović Paneli SK 24 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 24</span></a>
-<a href="assets/katalog/ai/sk25.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk25.svg" alt="Avramović Paneli SK 25 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 25</span></a>
-<a href="assets/katalog/ai/sk26.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk26.svg" alt="Avramović Paneli SK 26 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 26</span></a>
-<a href="assets/katalog/ai/sk27.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk27.svg" alt="Avramović Paneli SK 27 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 27</span></a>
-<a href="assets/katalog/ai/sk28.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk28.svg" alt="Avramović Paneli SK 28 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 28</span></a></div></div>
-<div class="av-sheet"><header class="av-sheet-heading"><span class="av-sheet-brand">AVRAMOVIĆ PANELI</span><span class="av-sheet-title">VRATA SA SKRIVENIM KRILOM</span></header><div class="gallery kat av-sheet-grid"><a href="assets/katalog/ai/sk29.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk29.svg" alt="Avramović Paneli SK 29 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 29</span></a>
-<a href="assets/katalog/ai/sk30.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk30.svg" alt="Avramović Paneli SK 30 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 30</span></a>
-<a href="assets/katalog/ai/sk31.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk31.svg" alt="Avramović Paneli SK 31 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 31</span></a>
-<a href="assets/katalog/ai/sk32.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk32.svg" alt="Avramović Paneli SK 32 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 32</span></a>
-<a href="assets/katalog/ai/sk33.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk33.svg" alt="Avramović Paneli SK 33 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 33</span></a>
-<a href="assets/katalog/ai/sk34.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk34.svg" alt="Avramović Paneli SK 34 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 34</span></a>
-<a href="assets/katalog/ai/sk35.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk35.svg" alt="Avramović Paneli SK 35 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 35</span></a>
-<a href="assets/katalog/ai/sk36.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk36.svg" alt="Avramović Paneli SK 36 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 36</span></a>
-<a href="assets/katalog/ai/sk37.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk37.svg" alt="Avramović Paneli SK 37 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 37</span></a>
-<a href="assets/katalog/ai/sk38.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk38.svg" alt="Avramović Paneli SK 38 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 38</span></a>
-<a href="assets/katalog/ai/sk39.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk39.svg" alt="Avramović Paneli SK 39 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">SK 39</span></a>
-<a href="assets/katalog/ai/sk40.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk40.svg" alt="Avramović Paneli SK 40 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 40</span></a>
-<a href="assets/katalog/ai/sk41.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/sk41.svg" alt="Avramović Paneli SK 41 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">SK 41</span></a></div></div>
-<div class="av-sheet"><header class="av-sheet-heading"><span class="av-sheet-brand">AVRAMOVIĆ PANELI</span><span class="av-sheet-title">INOX PANELI</span></header><div class="gallery kat av-sheet-grid"><a href="assets/katalog/ai/in1.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in1.svg" alt="Avramović Paneli IN 01 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 01</span></a>
-<a href="assets/katalog/ai/in2.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in2.svg" alt="Avramović Paneli IN 02 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 02</span></a>
-<a href="assets/katalog/ai/in3.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in3.svg" alt="Avramović Paneli IN 03 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 03</span></a>
-<a href="assets/katalog/ai/in4.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in4.svg" alt="Avramović Paneli IN 04 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 04</span></a>
-<a href="assets/katalog/ai/in5.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in5.svg" alt="Avramović Paneli IN 05 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 05</span></a>
-<a href="assets/katalog/ai/in6.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in6.svg" alt="Avramović Paneli IN 06 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 06</span></a>
-<a href="assets/katalog/ai/in7.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in7.svg" alt="Avramović Paneli IN 07 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 07</span></a>
-<a href="assets/katalog/ai/in8.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in8.svg" alt="Avramović Paneli IN 08 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 08</span></a>
-<a href="assets/katalog/ai/in9.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in9.svg" alt="Avramović Paneli IN 09 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 09</span></a>
-<a href="assets/katalog/ai/in10.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in10.svg" alt="Avramović Paneli IN 10 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 10</span></a>
-<a href="assets/katalog/ai/in11.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in11.svg" alt="Avramović Paneli IN 11 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 11</span></a>
-<a href="assets/katalog/ai/in13.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in13.svg" alt="Avramović Paneli IN 13 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 13</span></a>
-<a href="assets/katalog/ai/in14.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in14.svg" alt="Avramović Paneli IN 14 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 14</span></a>
-<a href="assets/katalog/ai/in15.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in15.svg" alt="Avramović Paneli IN 15 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 15</span></a>
-<a href="assets/katalog/ai/in16.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in16.svg" alt="Avramović Paneli IN 16 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 16</span></a>
-<a href="assets/katalog/ai/in17.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in17.svg" alt="Avramović Paneli IN 17 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 17</span></a></div></div>
-<div class="av-sheet"><header class="av-sheet-heading"><span class="av-sheet-brand">AVRAMOVIĆ PANELI</span><span class="av-sheet-title">INOX PANELI</span></header><div class="gallery kat av-sheet-grid"><a href="assets/katalog/ai/in18.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in18.svg" alt="Avramović Paneli IN 18 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 18</span></a>
-<a href="assets/katalog/ai/in19.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in19.svg" alt="Avramović Paneli IN 19 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 19</span></a>
-<a href="assets/katalog/ai/in20.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in20.svg" alt="Avramović Paneli IN 20 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 20</span></a>
-<a href="assets/katalog/ai/in21.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in21.svg" alt="Avramović Paneli IN 21 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 21</span></a>
-<a href="assets/katalog/ai/in22.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in22.svg" alt="Avramović Paneli IN 22 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 22</span></a>
-<a href="assets/katalog/ai/in23.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in23.svg" alt="Avramović Paneli IN 23 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 23</span></a>
-<a href="assets/katalog/ai/in24.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in24.svg" alt="Avramović Paneli IN 24 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 24</span></a>
-<a href="assets/katalog/ai/in25.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in25.svg" alt="Avramović Paneli IN 25 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 25</span></a>
-<a href="assets/katalog/ai/in26.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in26.svg" alt="Avramović Paneli IN 26 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 26</span></a>
-<a href="assets/katalog/ai/in27.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in27.svg" alt="Avramović Paneli IN 27 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 27</span></a>
-<a href="assets/katalog/ai/in28.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in28.svg" alt="Avramović Paneli IN 28 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 28</span></a>
-<a href="assets/katalog/ai/in29.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in29.svg" alt="Avramović Paneli IN 29 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 29</span></a>
-<a href="assets/katalog/ai/in30.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in30.svg" alt="Avramović Paneli IN 30 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 30</span></a>
-<a href="assets/katalog/ai/in31.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in31.svg" alt="Avramović Paneli IN 31 – ilustrativni prikaz" loading="lazy" decoding="async" width="330" height="400"><span class="kat-cap">IN 31</span></a>
-<a href="assets/katalog/ai/in32.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in32.svg" alt="Avramović Paneli IN 32 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 32</span></a>
-<a href="assets/katalog/ai/in33.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/in33.svg" alt="Avramović Paneli IN 33 – ilustrativni prikaz" loading="lazy" decoding="async" width="230" height="400"><span class="kat-cap">IN 33</span></a></div></div>
-<div class="av-sheet"><header class="av-sheet-heading"><span class="av-sheet-brand">AVRAMOVIĆ PANELI</span><span class="av-sheet-title">INOX RUKOHVATI</span></header><div class="gallery kat av-sheet-grid"><a href="assets/katalog/ai/ruk-flat.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-flat.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Pravougaoni rukohvat, kosi nosači<br>500, 800, 1400 i 1800 mm</span></a>
-<a href="assets/katalog/ai/ruk-kos.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-kos.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Okrugli rukohvat, kosi nosači<br>500, 800, 1400 i 1800 mm</span></a>
-<a href="assets/katalog/ai/ruk-kv.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-kv.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Pravougaoni rukohvat, ravni nosači<br>500, 800, 1400 i 1800 mm</span></a>
-<a href="assets/katalog/ai/ruk-ok.svg" target="_blank" rel="noopener"><img src="assets/katalog/ai/ruk-ok.svg" alt="" loading="lazy" decoding="async" width="320" height="220"><span class="kat-cap">Okrugli rukohvat, ravni nosači<br>500, 800, 1400 i 1800 mm</span></a></div></div>
-</div></section>
+    <section class="catalog-group" id="sobna" aria-labelledby="sobna-naslov">
+      <h3 id="sobna-naslov">Sobna vrata</h3>
+      <p class="catalog-note">Ilustrativni prikazi.</p>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/detalji/sobna-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela sobna vrata"><img src="assets/katalog/detalji/sobna-01.webp" alt="Bela sobna vrata — ilustrativni prikaz" width="233" height="399" loading="lazy" decoding="async"><span class="kat-cap">Bela sobna vrata</span></a>
+        <a href="assets/katalog/detalji/sobna-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Sobna vrata sa dva staklena polja"><img src="assets/katalog/detalji/sobna-02.webp" alt="Sobna vrata sa dva staklena polja — ilustrativni prikaz" width="225" height="399" loading="lazy" decoding="async"><span class="kat-cap">Sobna vrata sa dva staklena polja</span></a>
+        <a href="assets/katalog/detalji/sobna-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamna sobna vrata sa profilacijom"><img src="assets/katalog/detalji/sobna-03.webp" alt="Tamna sobna vrata sa profilacijom — ilustrativni prikaz" width="221" height="399" loading="lazy" decoding="async"><span class="kat-cap">Tamna sobna vrata sa profilacijom</span></a>
+        <a href="assets/katalog/detalji/sobna-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Sobna vrata u svetlom drvo-dekoru"><img src="assets/katalog/detalji/sobna-04.webp" alt="Sobna vrata u svetlom drvo-dekoru — ilustrativni prikaz" width="237" height="399" loading="lazy" decoding="async"><span class="kat-cap">Sobna vrata u svetlom drvo-dekoru</span></a>
+        <a href="assets/katalog/detalji/sobna-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Braon sobna vrata sa profilacijom"><img src="assets/katalog/detalji/sobna-05.webp" alt="Braon sobna vrata sa profilacijom — ilustrativni prikaz" width="229" height="399" loading="lazy" decoding="async"><span class="kat-cap">Braon sobna vrata sa profilacijom</span></a>
+        <a href="assets/katalog/detalji/sobna-06.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela sobna vrata sa svetlim umetkom"><img src="assets/katalog/detalji/sobna-06.webp" alt="Bela sobna vrata sa svetlim umetkom — ilustrativni prikaz" width="229" height="399" loading="lazy" decoding="async"><span class="kat-cap">Bela sobna vrata sa svetlim umetkom</span></a>
+      </div>
+    </section>
+
+    <section class="catalog-group" id="garazna" aria-labelledby="garazna-naslov">
+      <h3 id="garazna-naslov">Garažna vrata</h3>
+      <p class="catalog-note">Ilustrativni prikazi.</p>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/detalji/garazna-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Garažna vrata sa četiri prozora"><img src="assets/katalog/detalji/garazna-01.webp" alt="Garažna vrata sa četiri prozora — ilustrativni prikaz" width="301" height="264" loading="lazy" decoding="async"><span class="kat-cap">Garažna vrata sa četiri prozora</span></a>
+        <a href="assets/katalog/detalji/garazna-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Unutrašnja strana garažnih vrata sa vođicama"><img src="assets/katalog/detalji/garazna-02.webp" alt="Unutrašnja strana garažnih vrata sa vođicama — ilustrativni prikaz" width="310" height="264" loading="lazy" decoding="async"><span class="kat-cap">Unutrašnja strana garažnih vrata sa vođicama</span></a>
+        <a href="assets/katalog/detalji/garazna-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamna segmentna garažna vrata"><img src="assets/katalog/detalji/garazna-03.webp" alt="Tamna segmentna garažna vrata — ilustrativni prikaz" width="281" height="264" loading="lazy" decoding="async"><span class="kat-cap">Tamna segmentna garažna vrata</span></a>
+        <a href="assets/katalog/detalji/garazna-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamna rolo garažna vrata"><img src="assets/katalog/detalji/garazna-04.webp" alt="Tamna rolo garažna vrata — ilustrativni prikaz" width="282" height="264" loading="lazy" decoding="async"><span class="kat-cap">Tamna rolo garažna vrata</span></a>
+        <a href="assets/katalog/detalji/garazna-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela garažna vrata sa prolaznim vratima"><img src="assets/katalog/detalji/garazna-05.webp" alt="Bela garažna vrata sa prolaznim vratima — ilustrativni prikaz" width="300" height="264" loading="lazy" decoding="async"><span class="kat-cap">Bela garažna vrata sa prolaznim vratima</span></a>
+      </div>
+    </section>
+
+    <section class="catalog-group" id="komarnici" aria-labelledby="komarnici-naslov">
+      <h3 id="komarnici-naslov">Komarnici</h3>
+      <p class="catalog-note">Ilustrativni prikazi.</p>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/detalji/komarnici-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Rolo komarnik"><img src="assets/katalog/detalji/komarnici-01.webp" alt="Rolo komarnik — ilustrativni prikaz" width="241" height="315" loading="lazy" decoding="async"><span class="kat-cap">Rolo komarnik</span></a>
+        <a href="assets/katalog/detalji/komarnici-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Plise komarnik"><img src="assets/katalog/detalji/komarnici-02.webp" alt="Plise komarnik — ilustrativni prikaz" width="211" height="315" loading="lazy" decoding="async"><span class="kat-cap">Plise komarnik</span></a>
+        <a href="assets/katalog/detalji/komarnici-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Fiksni komarnik"><img src="assets/katalog/detalji/komarnici-03.webp" alt="Fiksni komarnik — ilustrativni prikaz" width="204" height="315" loading="lazy" decoding="async"><span class="kat-cap">Fiksni komarnik</span></a>
+      </div>
+    </section>
+
+    <section class="catalog-group" id="zavese" aria-labelledby="zavese-naslov">
+      <h3 id="zavese-naslov">Roletne i zavese</h3>
+      <p class="catalog-note">Ilustrativni prikazi.</p>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/detalji/zavese-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Spoljna roletna"><img src="assets/katalog/detalji/zavese-01.webp" alt="Spoljna roletna — ilustrativni prikaz" width="244" height="315" loading="lazy" decoding="async"><span class="kat-cap">Spoljna roletna</span></a>
+        <a href="assets/katalog/detalji/zavese-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Rolo zavesa dan–noć"><img src="assets/katalog/detalji/zavese-02.webp" alt="Rolo zavesa dan–noć — ilustrativni prikaz" width="249" height="315" loading="lazy" decoding="async"><span class="kat-cap">Rolo zavesa dan–noć</span></a>
+        <a href="assets/katalog/detalji/zavese-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Trakasta zavesa"><img src="assets/katalog/detalji/zavese-03.webp" alt="Trakasta zavesa — ilustrativni prikaz" width="267" height="315" loading="lazy" decoding="async"><span class="kat-cap">Trakasta zavesa</span></a>
+      </div>
+    </section>
+
+    <section class="catalog-group" id="preseci-profila" aria-labelledby="preseci-profila-naslov">
+      <h3 id="preseci-profila-naslov">Preseci profila</h3>
+      <p class="catalog-note">Ilustrativni preseci. Izbor sistema i tehničke podatke potvrđujemo pri izradi ponude.</p>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/detalji/profili-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Svetli presek sa crvenom zaptivkom"><img src="assets/katalog/detalji/profili-01.webp" alt="Svetli presek sa crvenom zaptivkom — ilustrativni prikaz" width="220" height="300" loading="lazy" decoding="async"><span class="kat-cap">Svetli presek sa crvenom zaptivkom</span></a>
+        <a href="assets/katalog/detalji/profili-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Svetli presek sa tamnom zaptivkom"><img src="assets/katalog/detalji/profili-02.webp" alt="Svetli presek sa tamnom zaptivkom — ilustrativni prikaz" width="223" height="300" loading="lazy" decoding="async"><span class="kat-cap">Svetli presek sa tamnom zaptivkom</span></a>
+        <a href="assets/katalog/detalji/profili-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Presek u drvo-dekoru"><img src="assets/katalog/detalji/profili-03.webp" alt="Presek u drvo-dekoru — ilustrativni prikaz" width="222" height="300" loading="lazy" decoding="async"><span class="kat-cap">Presek u drvo-dekoru</span></a>
+        <a href="assets/katalog/detalji/profili-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamni presek"><img src="assets/katalog/detalji/profili-04.webp" alt="Tamni presek — ilustrativni prikaz" width="222" height="300" loading="lazy" decoding="async"><span class="kat-cap">Tamni presek</span></a>
+        <a href="assets/katalog/detalji/profili-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Svetli presek sa crnim okvirom stakla"><img src="assets/katalog/detalji/profili-05.webp" alt="Svetli presek sa crnim okvirom stakla — ilustrativni prikaz" width="229" height="300" loading="lazy" decoding="async"><span class="kat-cap">Svetli presek sa crnim okvirom stakla</span></a>
+      </div>
+    </section>
+    </div>
+  </section>
+
+  <section class="block" id="alu-inox" aria-labelledby="avramovic-naslov">
+    <div class="wrap">
+    <h2 id="avramovic-naslov">Avramović Paneli</h2>
+    <p class="lead">Sarađujemo sa firmom Avramović Paneli i ugrađujemo njihove modele.</p>
+    <p>Prikazi po oznakama iz <a href="https://avramovicpaneli.rs/avramovic-katalog.pdf" target="_blank" rel="noopener noreferrer">originalnog kataloga proizvođača (PDF)</a>. Dimenzije, okov, rukohvat, staklo i završnu obradu potvrđujemo pri izradi ponude.</p>
+    <nav class="catalog-jumps" aria-label="Avramović kategorije"><a href="#skriveno-krilo">Skriveno krilo</a> <a href="#inox-paneli">INOX paneli</a> <a href="#alu-paneli">ALU paneli</a></nav>
+    <section class="catalog-group" id="skriveno-krilo" aria-labelledby="skriveno-krilo-naslov">
+      <h3 id="skriveno-krilo-naslov">Vrata sa skrivenim krilom</h3>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/avramovic/sk-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 01"><img src="assets/katalog/avramovic/sk-01.webp" alt="SK 01 — prikaz iz kataloga Avramović Paneli" width="226" height="452" loading="lazy" decoding="async"><span class="kat-cap">SK 01</span></a>
+        <a href="assets/katalog/avramovic/sk-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 02"><img src="assets/katalog/avramovic/sk-02.webp" alt="SK 02 — prikaz iz kataloga Avramović Paneli" width="316" height="450" loading="lazy" decoding="async"><span class="kat-cap">SK 02</span></a>
+        <a href="assets/katalog/avramovic/sk-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 03"><img src="assets/katalog/avramovic/sk-03.webp" alt="SK 03 — prikaz iz kataloga Avramović Paneli" width="315" height="450" loading="lazy" decoding="async"><span class="kat-cap">SK 03</span></a>
+        <a href="assets/katalog/avramovic/sk-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 04"><img src="assets/katalog/avramovic/sk-04.webp" alt="SK 04 — prikaz iz kataloga Avramović Paneli" width="227" height="451" loading="lazy" decoding="async"><span class="kat-cap">SK 04</span></a>
+        <a href="assets/katalog/avramovic/sk-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 05"><img src="assets/katalog/avramovic/sk-05.webp" alt="SK 05 — prikaz iz kataloga Avramović Paneli" width="316" height="451" loading="lazy" decoding="async"><span class="kat-cap">SK 05</span></a>
+        <a href="assets/katalog/avramovic/sk-06.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 06"><img src="assets/katalog/avramovic/sk-06.webp" alt="SK 06 — prikaz iz kataloga Avramović Paneli" width="317" height="451" loading="lazy" decoding="async"><span class="kat-cap">SK 06</span></a>
+        <a href="assets/katalog/avramovic/sk-07.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 07"><img src="assets/katalog/avramovic/sk-07.webp" alt="SK 07 — prikaz iz kataloga Avramović Paneli" width="227" height="453" loading="lazy" decoding="async"><span class="kat-cap">SK 07</span></a>
+        <a href="assets/katalog/avramovic/sk-08.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 08"><img src="assets/katalog/avramovic/sk-08.webp" alt="SK 08 — prikaz iz kataloga Avramović Paneli" width="319" height="454" loading="lazy" decoding="async"><span class="kat-cap">SK 08</span></a>
+        <a href="assets/katalog/avramovic/sk-09.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 09"><img src="assets/katalog/avramovic/sk-09.webp" alt="SK 09 — prikaz iz kataloga Avramović Paneli" width="318" height="453" loading="lazy" decoding="async"><span class="kat-cap">SK 09</span></a>
+        <a href="assets/katalog/avramovic/sk-10.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 10"><img src="assets/katalog/avramovic/sk-10.webp" alt="SK 10 — prikaz iz kataloga Avramović Paneli" width="315" height="449" loading="lazy" decoding="async"><span class="kat-cap">SK 10</span></a>
+        <a href="assets/katalog/avramovic/sk-11.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 11"><img src="assets/katalog/avramovic/sk-11.webp" alt="SK 11 — prikaz iz kataloga Avramović Paneli" width="316" height="449" loading="lazy" decoding="async"><span class="kat-cap">SK 11</span></a>
+        <a href="assets/katalog/avramovic/sk-12.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 12"><img src="assets/katalog/avramovic/sk-12.webp" alt="SK 12 — prikaz iz kataloga Avramović Paneli" width="315" height="449" loading="lazy" decoding="async"><span class="kat-cap">SK 12</span></a>
+        <a href="assets/katalog/avramovic/sk-13.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 13"><img src="assets/katalog/avramovic/sk-13.webp" alt="SK 13 — prikaz iz kataloga Avramović Paneli" width="227" height="453" loading="lazy" decoding="async"><span class="kat-cap">SK 13</span></a>
+        <a href="assets/katalog/avramovic/sk-14.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 14"><img src="assets/katalog/avramovic/sk-14.webp" alt="SK 14 — prikaz iz kataloga Avramović Paneli" width="227" height="453" loading="lazy" decoding="async"><span class="kat-cap">SK 14</span></a>
+        <a href="assets/katalog/avramovic/sk-15.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 15"><img src="assets/katalog/avramovic/sk-15.webp" alt="SK 15 — prikaz iz kataloga Avramović Paneli" width="317" height="451" loading="lazy" decoding="async"><span class="kat-cap">SK 15</span></a>
+        <a href="assets/katalog/avramovic/sk-16.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 16"><img src="assets/katalog/avramovic/sk-16.webp" alt="SK 16 — prikaz iz kataloga Avramović Paneli" width="225" height="450" loading="lazy" decoding="async"><span class="kat-cap">SK 16</span></a>
+        <a href="assets/katalog/avramovic/sk-17.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 17"><img src="assets/katalog/avramovic/sk-17.webp" alt="SK 17 — prikaz iz kataloga Avramović Paneli" width="228" height="453" loading="lazy" decoding="async"><span class="kat-cap">SK 17</span></a>
+        <a href="assets/katalog/avramovic/sk-18.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 18"><img src="assets/katalog/avramovic/sk-18.webp" alt="SK 18 — prikaz iz kataloga Avramović Paneli" width="227" height="452" loading="lazy" decoding="async"><span class="kat-cap">SK 18</span></a>
+        <a href="assets/katalog/avramovic/sk-19.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 19"><img src="assets/katalog/avramovic/sk-19.webp" alt="SK 19 — prikaz iz kataloga Avramović Paneli" width="228" height="454" loading="lazy" decoding="async"><span class="kat-cap">SK 19</span></a>
+        <a href="assets/katalog/avramovic/sk-20.webp" target="_blank" rel="noopener" aria-label="Uvećaj: SK 20"><img src="assets/katalog/avramovic/sk-20.webp" alt="SK 20 — prikaz iz kataloga Avramović Paneli" width="229" height="454" loading="lazy" decoding="async"><span class="kat-cap">SK 20</span></a>
+      </div>
+    </section>
+
+    <section class="catalog-group" id="inox-paneli" aria-labelledby="inox-paneli-naslov">
+      <h3 id="inox-paneli-naslov">INOX paneli</h3>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/avramovic/in-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 01"><img src="assets/katalog/avramovic/in-01.webp" alt="IN 01 — prikaz iz kataloga Avramović Paneli" width="317" height="451" loading="lazy" decoding="async"><span class="kat-cap">IN 01</span></a>
+        <a href="assets/katalog/avramovic/in-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 02"><img src="assets/katalog/avramovic/in-02.webp" alt="IN 02 — prikaz iz kataloga Avramović Paneli" width="317" height="452" loading="lazy" decoding="async"><span class="kat-cap">IN 02</span></a>
+        <a href="assets/katalog/avramovic/in-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 03"><img src="assets/katalog/avramovic/in-03.webp" alt="IN 03 — prikaz iz kataloga Avramović Paneli" width="227" height="452" loading="lazy" decoding="async"><span class="kat-cap">IN 03</span></a>
+        <a href="assets/katalog/avramovic/in-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 04"><img src="assets/katalog/avramovic/in-04.webp" alt="IN 04 — prikaz iz kataloga Avramović Paneli" width="310" height="443" loading="lazy" decoding="async"><span class="kat-cap">IN 04</span></a>
+        <a href="assets/katalog/avramovic/in-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 05"><img src="assets/katalog/avramovic/in-05.webp" alt="IN 05 — prikaz iz kataloga Avramović Paneli" width="312" height="445" loading="lazy" decoding="async"><span class="kat-cap">IN 05</span></a>
+        <a href="assets/katalog/avramovic/in-06.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 06"><img src="assets/katalog/avramovic/in-06.webp" alt="IN 06 — prikaz iz kataloga Avramović Paneli" width="222" height="443" loading="lazy" decoding="async"><span class="kat-cap">IN 06</span></a>
+        <a href="assets/katalog/avramovic/in-07.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 07"><img src="assets/katalog/avramovic/in-07.webp" alt="IN 07 — prikaz iz kataloga Avramović Paneli" width="317" height="452" loading="lazy" decoding="async"><span class="kat-cap">IN 07</span></a>
+        <a href="assets/katalog/avramovic/in-08.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 08"><img src="assets/katalog/avramovic/in-08.webp" alt="IN 08 — prikaz iz kataloga Avramović Paneli" width="317" height="452" loading="lazy" decoding="async"><span class="kat-cap">IN 08</span></a>
+        <a href="assets/katalog/avramovic/in-09.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 09"><img src="assets/katalog/avramovic/in-09.webp" alt="IN 09 — prikaz iz kataloga Avramović Paneli" width="226" height="450" loading="lazy" decoding="async"><span class="kat-cap">IN 09</span></a>
+        <a href="assets/katalog/avramovic/in-10.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 10"><img src="assets/katalog/avramovic/in-10.webp" alt="IN 10 — prikaz iz kataloga Avramović Paneli" width="226" height="449" loading="lazy" decoding="async"><span class="kat-cap">IN 10</span></a>
+        <a href="assets/katalog/avramovic/in-11.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 11"><img src="assets/katalog/avramovic/in-11.webp" alt="IN 11 — prikaz iz kataloga Avramović Paneli" width="226" height="449" loading="lazy" decoding="async"><span class="kat-cap">IN 11</span></a>
+        <a href="assets/katalog/avramovic/in-12.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 12"><img src="assets/katalog/avramovic/in-12.webp" alt="IN 12 — prikaz iz kataloga Avramović Paneli" width="227" height="450" loading="lazy" decoding="async"><span class="kat-cap">IN 12</span></a>
+        <a href="assets/katalog/avramovic/in-13.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 13"><img src="assets/katalog/avramovic/in-13.webp" alt="IN 13 — prikaz iz kataloga Avramović Paneli" width="226" height="449" loading="lazy" decoding="async"><span class="kat-cap">IN 13</span></a>
+        <a href="assets/katalog/avramovic/in-14.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 14"><img src="assets/katalog/avramovic/in-14.webp" alt="IN 14 — prikaz iz kataloga Avramović Paneli" width="225" height="449" loading="lazy" decoding="async"><span class="kat-cap">IN 14</span></a>
+        <a href="assets/katalog/avramovic/in-15.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 15"><img src="assets/katalog/avramovic/in-15.webp" alt="IN 15 — prikaz iz kataloga Avramović Paneli" width="226" height="448" loading="lazy" decoding="async"><span class="kat-cap">IN 15</span></a>
+        <a href="assets/katalog/avramovic/in-16.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 16"><img src="assets/katalog/avramovic/in-16.webp" alt="IN 16 — prikaz iz kataloga Avramović Paneli" width="226" height="450" loading="lazy" decoding="async"><span class="kat-cap">IN 16</span></a>
+        <a href="assets/katalog/avramovic/in-17.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 17"><img src="assets/katalog/avramovic/in-17.webp" alt="IN 17 — prikaz iz kataloga Avramović Paneli" width="225" height="448" loading="lazy" decoding="async"><span class="kat-cap">IN 17</span></a>
+        <a href="assets/katalog/avramovic/in-18.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 18"><img src="assets/katalog/avramovic/in-18.webp" alt="IN 18 — prikaz iz kataloga Avramović Paneli" width="227" height="452" loading="lazy" decoding="async"><span class="kat-cap">IN 18</span></a>
+        <a href="assets/katalog/avramovic/in-19.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 19"><img src="assets/katalog/avramovic/in-19.webp" alt="IN 19 — prikaz iz kataloga Avramović Paneli" width="226" height="451" loading="lazy" decoding="async"><span class="kat-cap">IN 19</span></a>
+        <a href="assets/katalog/avramovic/in-20.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 20"><img src="assets/katalog/avramovic/in-20.webp" alt="IN 20 — prikaz iz kataloga Avramović Paneli" width="318" height="451" loading="lazy" decoding="async"><span class="kat-cap">IN 20</span></a>
+        <a href="assets/katalog/avramovic/in-21.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 21"><img src="assets/katalog/avramovic/in-21.webp" alt="IN 21 — prikaz iz kataloga Avramović Paneli" width="227" height="449" loading="lazy" decoding="async"><span class="kat-cap">IN 21</span></a>
+        <a href="assets/katalog/avramovic/in-22.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 22"><img src="assets/katalog/avramovic/in-22.webp" alt="IN 22 — prikaz iz kataloga Avramović Paneli" width="225" height="449" loading="lazy" decoding="async"><span class="kat-cap">IN 22</span></a>
+        <a href="assets/katalog/avramovic/in-23.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 23"><img src="assets/katalog/avramovic/in-23.webp" alt="IN 23 — prikaz iz kataloga Avramović Paneli" width="226" height="449" loading="lazy" decoding="async"><span class="kat-cap">IN 23</span></a>
+        <a href="assets/katalog/avramovic/in-24.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 24"><img src="assets/katalog/avramovic/in-24.webp" alt="IN 24 — prikaz iz kataloga Avramović Paneli" width="225" height="449" loading="lazy" decoding="async"><span class="kat-cap">IN 24</span></a>
+        <a href="assets/katalog/avramovic/in-25.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 25"><img src="assets/katalog/avramovic/in-25.webp" alt="IN 25 — prikaz iz kataloga Avramović Paneli" width="225" height="448" loading="lazy" decoding="async"><span class="kat-cap">IN 25</span></a>
+        <a href="assets/katalog/avramovic/in-26.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 26"><img src="assets/katalog/avramovic/in-26.webp" alt="IN 26 — prikaz iz kataloga Avramović Paneli" width="229" height="456" loading="lazy" decoding="async"><span class="kat-cap">IN 26</span></a>
+        <a href="assets/katalog/avramovic/in-27.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 27"><img src="assets/katalog/avramovic/in-27.webp" alt="IN 27 — prikaz iz kataloga Avramović Paneli" width="227" height="452" loading="lazy" decoding="async"><span class="kat-cap">IN 27</span></a>
+        <a href="assets/katalog/avramovic/in-28.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 28"><img src="assets/katalog/avramovic/in-28.webp" alt="IN 28 — prikaz iz kataloga Avramović Paneli" width="228" height="454" loading="lazy" decoding="async"><span class="kat-cap">IN 28</span></a>
+        <a href="assets/katalog/avramovic/in-29.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 29"><img src="assets/katalog/avramovic/in-29.webp" alt="IN 29 — prikaz iz kataloga Avramović Paneli" width="227" height="451" loading="lazy" decoding="async"><span class="kat-cap">IN 29</span></a>
+        <a href="assets/katalog/avramovic/in-30.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 30"><img src="assets/katalog/avramovic/in-30.webp" alt="IN 30 — prikaz iz kataloga Avramović Paneli" width="315" height="450" loading="lazy" decoding="async"><span class="kat-cap">IN 30</span></a>
+        <a href="assets/katalog/avramovic/in-31.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 31"><img src="assets/katalog/avramovic/in-31.webp" alt="IN 31 — prikaz iz kataloga Avramović Paneli" width="315" height="450" loading="lazy" decoding="async"><span class="kat-cap">IN 31</span></a>
+        <a href="assets/katalog/avramovic/in-32.webp" target="_blank" rel="noopener" aria-label="Uvećaj: IN 32"><img src="assets/katalog/avramovic/in-32.webp" alt="IN 32 — prikaz iz kataloga Avramović Paneli" width="316" height="450" loading="lazy" decoding="async"><span class="kat-cap">IN 32</span></a>
+      </div>
+    </section>
+
+    <section class="catalog-group" id="alu-paneli" aria-labelledby="alu-paneli-naslov">
+      <h3 id="alu-paneli-naslov">ALU paneli</h3>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/avramovic/al-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 01"><img src="assets/katalog/avramovic/al-01.webp" alt="AL 01 — prikaz iz kataloga Avramović Paneli" width="348" height="451" loading="lazy" decoding="async"><span class="kat-cap">AL 01</span></a>
+        <a href="assets/katalog/avramovic/al-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 02"><img src="assets/katalog/avramovic/al-02.webp" alt="AL 02 — prikaz iz kataloga Avramović Paneli" width="224" height="451" loading="lazy" decoding="async"><span class="kat-cap">AL 02</span></a>
+        <a href="assets/katalog/avramovic/al-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 03"><img src="assets/katalog/avramovic/al-03.webp" alt="AL 03 — prikaz iz kataloga Avramović Paneli" width="349" height="453" loading="lazy" decoding="async"><span class="kat-cap">AL 03</span></a>
+        <a href="assets/katalog/avramovic/al-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 04"><img src="assets/katalog/avramovic/al-04.webp" alt="AL 04 — prikaz iz kataloga Avramović Paneli" width="345" height="448" loading="lazy" decoding="async"><span class="kat-cap">AL 04</span></a>
+        <a href="assets/katalog/avramovic/al-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 05"><img src="assets/katalog/avramovic/al-05.webp" alt="AL 05 — prikaz iz kataloga Avramović Paneli" width="222" height="448" loading="lazy" decoding="async"><span class="kat-cap">AL 05</span></a>
+        <a href="assets/katalog/avramovic/al-06.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 06"><img src="assets/katalog/avramovic/al-06.webp" alt="AL 06 — prikaz iz kataloga Avramović Paneli" width="345" height="448" loading="lazy" decoding="async"><span class="kat-cap">AL 06</span></a>
+        <a href="assets/katalog/avramovic/al-07.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 07"><img src="assets/katalog/avramovic/al-07.webp" alt="AL 07 — prikaz iz kataloga Avramović Paneli" width="347" height="450" loading="lazy" decoding="async"><span class="kat-cap">AL 07</span></a>
+        <a href="assets/katalog/avramovic/al-08.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 08"><img src="assets/katalog/avramovic/al-08.webp" alt="AL 08 — prikaz iz kataloga Avramović Paneli" width="224" height="450" loading="lazy" decoding="async"><span class="kat-cap">AL 08</span></a>
+        <a href="assets/katalog/avramovic/al-09.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 09"><img src="assets/katalog/avramovic/al-09.webp" alt="AL 09 — prikaz iz kataloga Avramović Paneli" width="345" height="448" loading="lazy" decoding="async"><span class="kat-cap">AL 09</span></a>
+        <a href="assets/katalog/avramovic/al-10.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 10"><img src="assets/katalog/avramovic/al-10.webp" alt="AL 10 — prikaz iz kataloga Avramović Paneli" width="346" height="449" loading="lazy" decoding="async"><span class="kat-cap">AL 10</span></a>
+        <a href="assets/katalog/avramovic/al-11.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 11"><img src="assets/katalog/avramovic/al-11.webp" alt="AL 11 — prikaz iz kataloga Avramović Paneli" width="223" height="450" loading="lazy" decoding="async"><span class="kat-cap">AL 11</span></a>
+        <a href="assets/katalog/avramovic/al-12.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 12"><img src="assets/katalog/avramovic/al-12.webp" alt="AL 12 — prikaz iz kataloga Avramović Paneli" width="346" height="449" loading="lazy" decoding="async"><span class="kat-cap">AL 12</span></a>
+        <a href="assets/katalog/avramovic/al-13.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 13"><img src="assets/katalog/avramovic/al-13.webp" alt="AL 13 — prikaz iz kataloga Avramović Paneli" width="345" height="448" loading="lazy" decoding="async"><span class="kat-cap">AL 13</span></a>
+        <a href="assets/katalog/avramovic/al-14.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 14"><img src="assets/katalog/avramovic/al-14.webp" alt="AL 14 — prikaz iz kataloga Avramović Paneli" width="222" height="448" loading="lazy" decoding="async"><span class="kat-cap">AL 14</span></a>
+        <a href="assets/katalog/avramovic/al-15.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 15"><img src="assets/katalog/avramovic/al-15.webp" alt="AL 15 — prikaz iz kataloga Avramović Paneli" width="344" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 15</span></a>
+        <a href="assets/katalog/avramovic/al-16.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 16"><img src="assets/katalog/avramovic/al-16.webp" alt="AL 16 — prikaz iz kataloga Avramović Paneli" width="343" height="445" loading="lazy" decoding="async"><span class="kat-cap">AL 16</span></a>
+        <a href="assets/katalog/avramovic/al-17.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 17"><img src="assets/katalog/avramovic/al-17.webp" alt="AL 17 — prikaz iz kataloga Avramović Paneli" width="223" height="450" loading="lazy" decoding="async"><span class="kat-cap">AL 17</span></a>
+        <a href="assets/katalog/avramovic/al-18.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 18"><img src="assets/katalog/avramovic/al-18.webp" alt="AL 18 — prikaz iz kataloga Avramović Paneli" width="343" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 18</span></a>
+        <a href="assets/katalog/avramovic/al-19.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 19"><img src="assets/katalog/avramovic/al-19.webp" alt="AL 19 — prikaz iz kataloga Avramović Paneli" width="344" height="447" loading="lazy" decoding="async"><span class="kat-cap">AL 19</span></a>
+        <a href="assets/katalog/avramovic/al-20.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 20"><img src="assets/katalog/avramovic/al-20.webp" alt="AL 20 — prikaz iz kataloga Avramović Paneli" width="223" height="450" loading="lazy" decoding="async"><span class="kat-cap">AL 20</span></a>
+        <a href="assets/katalog/avramovic/al-21.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 21"><img src="assets/katalog/avramovic/al-21.webp" alt="AL 21 — prikaz iz kataloga Avramović Paneli" width="344" height="447" loading="lazy" decoding="async"><span class="kat-cap">AL 21</span></a>
+        <a href="assets/katalog/avramovic/al-22.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 22"><img src="assets/katalog/avramovic/al-22.webp" alt="AL 22 — prikaz iz kataloga Avramović Paneli" width="343" height="445" loading="lazy" decoding="async"><span class="kat-cap">AL 22</span></a>
+        <a href="assets/katalog/avramovic/al-23.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 23"><img src="assets/katalog/avramovic/al-23.webp" alt="AL 23 — prikaz iz kataloga Avramović Paneli" width="223" height="445" loading="lazy" decoding="async"><span class="kat-cap">AL 23</span></a>
+        <a href="assets/katalog/avramovic/al-24.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 24"><img src="assets/katalog/avramovic/al-24.webp" alt="AL 24 — prikaz iz kataloga Avramović Paneli" width="343" height="445" loading="lazy" decoding="async"><span class="kat-cap">AL 24</span></a>
+        <a href="assets/katalog/avramovic/al-25.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 25"><img src="assets/katalog/avramovic/al-25.webp" alt="AL 25 — prikaz iz kataloga Avramović Paneli" width="343" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 25</span></a>
+        <a href="assets/katalog/avramovic/al-26.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 26"><img src="assets/katalog/avramovic/al-26.webp" alt="AL 26 — prikaz iz kataloga Avramović Paneli" width="342" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 26</span></a>
+        <a href="assets/katalog/avramovic/al-27.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 27"><img src="assets/katalog/avramovic/al-27.webp" alt="AL 27 — prikaz iz kataloga Avramović Paneli" width="221" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 27</span></a>
+        <a href="assets/katalog/avramovic/al-28.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 28"><img src="assets/katalog/avramovic/al-28.webp" alt="AL 28 — prikaz iz kataloga Avramović Paneli" width="344" height="447" loading="lazy" decoding="async"><span class="kat-cap">AL 28</span></a>
+        <a href="assets/katalog/avramovic/al-29.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 29"><img src="assets/katalog/avramovic/al-29.webp" alt="AL 29 — prikaz iz kataloga Avramović Paneli" width="223" height="450" loading="lazy" decoding="async"><span class="kat-cap">AL 29</span></a>
+        <a href="assets/katalog/avramovic/al-30.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 30"><img src="assets/katalog/avramovic/al-30.webp" alt="AL 30 — prikaz iz kataloga Avramović Paneli" width="344" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 30</span></a>
+        <a href="assets/katalog/avramovic/al-31.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 31"><img src="assets/katalog/avramovic/al-31.webp" alt="AL 31 — prikaz iz kataloga Avramović Paneli" width="343" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 31</span></a>
+        <a href="assets/katalog/avramovic/al-32.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 32"><img src="assets/katalog/avramovic/al-32.webp" alt="AL 32 — prikaz iz kataloga Avramović Paneli" width="221" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 32</span></a>
+        <a href="assets/katalog/avramovic/al-33.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 33"><img src="assets/katalog/avramovic/al-33.webp" alt="AL 33 — prikaz iz kataloga Avramović Paneli" width="343" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 33</span></a>
+        <a href="assets/katalog/avramovic/al-34.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 34"><img src="assets/katalog/avramovic/al-34.webp" alt="AL 34 — prikaz iz kataloga Avramović Paneli" width="343" height="445" loading="lazy" decoding="async"><span class="kat-cap">AL 34</span></a>
+        <a href="assets/katalog/avramovic/al-35.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 35"><img src="assets/katalog/avramovic/al-35.webp" alt="AL 35 — prikaz iz kataloga Avramović Paneli" width="221" height="445" loading="lazy" decoding="async"><span class="kat-cap">AL 35</span></a>
+        <a href="assets/katalog/avramovic/al-36.webp" target="_blank" rel="noopener" aria-label="Uvećaj: AL 36"><img src="assets/katalog/avramovic/al-36.webp" alt="AL 36 — prikaz iz kataloga Avramović Paneli" width="343" height="446" loading="lazy" decoding="async"><span class="kat-cap">AL 36</span></a>
+      </div>
+    </section>
+    </div>
+  </section>
 
   <section class="block" aria-labelledby="dopuna-naslov">
     <div class="wrap">
@@ -303,72 +414,5 @@
 </footer>
 
 <script src="assets/site.js?v=20261128-stability" defer></script>
-<script>
-/* Prefer original catalog photographs once the matching upload manifest exists.
-   Preserve existing illustrations if the manifest or an image is unavailable. */
-(function () {
-  var base = 'assets/katalog/ai/';
-  fetch(base + 'originals.json', {cache:'no-cache'})
-    .then(function (r) { if (!r.ok) return null; return r.json(); })
-    .then(function (data) {
-      if (!data || !Array.isArray(data.models)) return;
-      var models = new Set(data.models.filter(function (v) { return typeof v === 'string' && /^(?:(?:sk|in)[0-9]{1,2}|ruk-(?:flat|kos|kv|ok))$/.test(v); }));
-      document.querySelectorAll('.gallery a[href^="assets/katalog/ai/"]').forEach(function (a) {
-        var match = a.getAttribute('href').match(/\/((?:sk|in)[0-9]{1,2}|ruk-(?:flat|kos|kv|ok))\.svg$/);
-        if (!match || !models.has(match[1])) return;
-        var img = a.querySelector('img');
-        if (!img) return;
-        var url = base + match[1] + '.webp';
-        var probe = new Image();
-        probe.onload = function () {
-          a.setAttribute('href', url);
-          img.setAttribute('src', url);
-          img.setAttribute('width', probe.naturalWidth);
-          img.setAttribute('height', probe.naturalHeight);
-          img.alt = img.alt ? img.alt.replace('ilustrativni prikaz', 'obrađen izrez originalnog kataloga') : a.textContent.trim();
-          a.title = 'Obrađen izrez originalnog kataloga';
-        };
-        probe.src = url;
-      });
-    }).catch(function () {});
-})();
-</script>
-<script>
-/* Compose the original brand mark over each catalog sheet. The source product pixels
-   outside the old logo rectangle are preserved. The lightbox and saved image use
-   the same composite. Keep the visible HTML logo overlay as a fallback. */
-(function(){
-  var sheets=document.querySelectorAll('.catalog-sheet > a');
-  var logo=new Image();
-  logo.onload=function(){
-    sheets.forEach(function(a){
-      var src=a.querySelector('img');
-      var overlay=a.querySelector('.catalog-original-logo');
-      if(!src||!overlay)return;
-      var base=new Image();
-      base.onload=function(){
-        try{
-          var c=document.createElement('canvas');c.width=base.naturalWidth;c.height=base.naturalHeight;
-          var ctx=c.getContext('2d');if(!ctx)return;
-          ctx.drawImage(base,0,0);
-          var x=parseFloat(overlay.style.left)*c.width/100,y=parseFloat(overlay.style.top)*c.height/100,w=parseFloat(overlay.style.width)*c.width/100,h=parseFloat(overlay.style.height)*c.height/100;
-          ctx.fillStyle='#fcfcfc';ctx.fillRect(x,y,w,h);
-          var pad=h*.04,scale=Math.min((w-2*pad)/logo.naturalWidth,(h-2*pad)/logo.naturalHeight);
-          ctx.drawImage(logo,x+pad,y+(h-logo.naturalHeight*scale)/2,logo.naturalWidth*scale,logo.naturalHeight*scale);
-          c.toBlob(function(blob){
-            if(!blob)return;
-            var url=URL.createObjectURL(blob),old=a.getAttribute('href');
-            a.setAttribute('href',url);src.src=url;overlay.hidden=true;overlay.style.display='none';
-            var lb=document.getElementById('lbImg');
-            if(lb&&(lb.getAttribute('src')===old||lb.src===base.src))lb.src=url;
-          },'image/webp',.94);
-        }catch(e){/* original logo overlay remains visible */}
-      };
-      base.src=a.getAttribute('href');
-    });
-  };
-  logo.src='assets/logo-light.png';
-})();
-</script>
 </body>
 </html>
