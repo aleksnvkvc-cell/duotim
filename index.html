@@ -116,7 +116,7 @@
 }
 </script>
 <link rel="stylesheet" href="assets/architecture.css?v=20261129-font">
-<link rel="stylesheet" href="assets/architecture-home.css?v=20261130-brushed-metal">
+<link rel="stylesheet" href="assets/architecture-home.css?v=20261203-slideshow">
 </head>
 <body id="vrh">
 
@@ -174,8 +174,69 @@
 <!-- Adapted from 21st.dev Featured Project Hero by ibrandify: https://21st.dev/@ibrandify/components/featured-project-hero . Vanilla HTML/CSS/JS with optional GSAP motion. -->
 <section class="arch-hero fph" aria-labelledby="home-title"><div class="wrap">
 <div class="fph-header"><div><p class="eyebrow">Vlaški Do · Stolarija po meri</p><h1 id="home-title">ALU i PVC<br>stolarija po <span class="accent">meri</span></h1></div><div class="fph-intro"><p class="lead">Od merenja i izbora profila do izrade i montaže. Prozori, vrata i sistemi zaštite za vaš dom ili poslovni prostor. Radimo u Žabarima, Kučevu, Požarevcu i okolini.</p><div class="arch-actions"><a class="btn btn-primary" href="kontakt.html#upit">Zatražite ponudu <span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="katalog.html">Katalog</a><a class="btn btn-secondary" href="tel:+381652764244">Pozovite</a></div></div></div>
-<div class="fph-bar"><p class="eyebrow">Izvedeni radovi</p><div class="fph-controls"><button hidden type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Animacije: isključene</button><a href="radovi.html">Cela galerija →</a></div></div>
-<div class="fph-tabs" hidden><button type="button" id="project-tab-0" data-project="0"><span aria-hidden="true">01</span>Rolo garažna vrata</button><button type="button" id="project-tab-1" data-project="1"><span aria-hidden="true">02</span>Dvokrilni PVC prozori</button><button type="button" id="project-tab-2" data-project="2"><span aria-hidden="true">03</span>Ulazna vrata</button></div><div class="fph-panels"><article class="fph-panel" id="project-panel-0"><figure class="fph-visual"><img src="assets/gallery/g8-t.webp" alt="Dva ugrađena antracit rolo garažna vrata" width="1400" height="1061" fetchpriority="high"></figure><div class="fph-info"><p class="fph-meta">Žabari <span aria-hidden="true">/</span> Garažna vrata</p><h2>Rolo garažna vrata</h2><p class="fph-summary">Dva garažna otvora sa rolo vratima u antracit boji.</p><div class="fph-index">RAD <strong>01</strong> / 03</div><a class="btn btn-secondary" href="katalog.html#garazna">Pogledajte modele →</a></div></article><article class="fph-panel" id="project-panel-1"><figure class="fph-visual"><img src="assets/gallery/g12-t.webp" alt="Dva ugrađena bela dvokrilna PVC prozora" width="1400" height="1050" loading="lazy"></figure><div class="fph-info"><p class="fph-meta">Aleksandrovac <span aria-hidden="true">/</span> PVC prozori</p><h2>Dvokrilni PVC prozori</h2><p class="fph-summary">Dva bela dvokrilna prozora, ugrađena na postojećem objektu.</p><div class="fph-index">RAD <strong>02</strong> / 03</div><a class="btn btn-secondary" href="katalog.html#prozori">Pogledajte modele →</a></div></article><article class="fph-panel" id="project-panel-2"><figure class="fph-visual"><img src="assets/gallery/g3-t.webp" alt="Ulazna vrata u dekoru oraha sa bočnim staklom" width="857" height="1400" loading="lazy"></figure><div class="fph-info"><p class="fph-meta">Požarevac <span aria-hidden="true">/</span> Ulazna vrata</p><h2>Ulazna vrata</h2><p class="fph-summary">Ulazna vrata u dekoru oraha sa bočnim staklom i horizontalnim umecima.</p><div class="fph-index">RAD <strong>03</strong> / 03</div><a class="btn btn-secondary" href="katalog.html#ulazna">Pogledajte modele →</a></div></article></div></div></section>
+<section class="fph-works" aria-labelledby="featured-works">
+  <div class="fph-bar">
+    <h2 class="eyebrow" id="featured-works">Izvedeni radovi</h2>
+    <a href="radovi.html">Cela galerija <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="fph-panels">
+    <article class="fph-panel">
+      <figure class="fph-visual"><img src="assets/gallery/g8-t.webp" alt="Dva ugrađena antracit rolo garažna vrata" width="640" height="485" fetchpriority="high"></figure>
+      <div class="fph-info">
+        <p class="fph-meta">Žabari <span aria-hidden="true">/</span> Garažna vrata</p>
+        <h3>Rolo garažna vrata</h3>
+        <p class="fph-summary">Dva garažna otvora sa rolo vratima u antracit boji.</p>
+        <a class="btn btn-secondary" href="katalog.html#garazna">Pogledajte modele <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="fph-panel" inert>
+      <figure class="fph-visual"><img src="assets/gallery/g12-t.webp" alt="Dva ugrađena bela dvokrilna PVC prozora" width="640" height="480" loading="lazy" decoding="async"></figure>
+      <div class="fph-info">
+        <p class="fph-meta">Aleksandrovac <span aria-hidden="true">/</span> PVC prozori</p>
+        <h3>Dvokrilni PVC prozori</h3>
+        <p class="fph-summary">Dva bela dvokrilna prozora, ugrađena na postojećem objektu.</p>
+        <a class="btn btn-secondary" href="katalog.html#prozori">Pogledajte modele <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="fph-panel" inert>
+      <figure class="fph-visual"><img src="assets/gallery/g3-t.webp" alt="Ulazna vrata u dekoru oraha sa bočnim staklom" width="640" height="1046" loading="lazy" decoding="async"></figure>
+      <div class="fph-info">
+        <p class="fph-meta">Požarevac <span aria-hidden="true">/</span> Ulazna vrata</p>
+        <h3>Ulazna vrata u dekoru oraha</h3>
+        <p class="fph-summary">Ulazna vrata sa bočnim staklom i horizontalnim umecima.</p>
+        <a class="btn btn-secondary" href="katalog.html#ulazna">Pogledajte modele <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="fph-panel" inert>
+      <figure class="fph-visual"><img src="assets/gallery/g4-t.webp" alt="Bele roletne na prozoru i balkonskim vratima" width="640" height="853" loading="lazy" decoding="async"></figure>
+      <div class="fph-info">
+        <p class="fph-meta">Prugovo <span aria-hidden="true">/</span> Roletne</p>
+        <h3>Bele spoljne roletne</h3>
+        <p class="fph-summary">Roletne ugrađene na prozoru i balkonskim vratima.</p>
+        <a class="btn btn-secondary" href="katalog.html#zavese">Pogledajte modele <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="fph-panel" inert>
+      <figure class="fph-visual"><img src="assets/gallery/g5-t.webp" alt="PVC vrata sa plise komarnikom" width="640" height="853" loading="lazy" decoding="async"></figure>
+      <div class="fph-info">
+        <p class="fph-meta">Žabari <span aria-hidden="true">/</span> Komarnici</p>
+        <h3>Plise komarnik</h3>
+        <p class="fph-summary">Plise komarnik ugrađen na PVC vratima.</p>
+        <a class="btn btn-secondary" href="katalog.html#komarnici">Pogledajte modele <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="fph-panel" inert>
+      <figure class="fph-visual"><img src="assets/gallery/g6-t.webp" alt="Bela dvokrilna garažna vrata sa prozorima na vrhu" width="640" height="853" loading="lazy" decoding="async"></figure>
+      <div class="fph-info">
+        <p class="fph-meta">Garažna vrata</p>
+        <h3>Dvokrilna garažna vrata</h3>
+        <p class="fph-summary">Bela garažna vrata sa prozorima u gornjem delu.</p>
+        <a class="btn btn-secondary" href="katalog.html#garazna">Pogledajte modele <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+</div></section>
 <section class="process" aria-label="Način rada"><div class="wrap process-grid"><div class="process-item"><span class="num">01</span><span>Merenje</span></div><div class="process-item"><span class="num">02</span><span>Predračun</span></div><div class="process-item"><span class="num">03</span><span>Izrada po meri</span></div><div class="process-item"><span class="num">04</span><span>Montaža</span></div></div></section>
 <section class="section" aria-labelledby="offer"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">Ponuda</p><h2 id="offer">Stolarija za svaki otvor</h2></div><p>Izaberite vrstu proizvoda i pogledajte dostupne modele u katalogu.</p></div><div class="offering">
 <a class="offer" href="katalog.html#prozori"><h3>Prozori i balkonska vrata <span aria-hidden="true">→</span></h3><p>PVC i ALU sistemi, različite dimenzije i rasporedi krila.</p></a>
@@ -220,6 +281,6 @@
 </footer>
 
 <script src="assets/site.js?v=20261128-stability" defer></script>
-<script src="assets/featured-project-hero.js?v=20261129" defer></script>
+<script src="assets/featured-project-hero.js?v=20261203-slideshow" defer></script>
 </body>
 </html>

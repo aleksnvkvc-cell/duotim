@@ -1,65 +1,87 @@
-(()=>{
-  const tabs=document.querySelector('.fph-tabs');
-  const buttons=[...tabs.querySelectorAll('button')];
-  const panels=[...document.querySelectorAll('.fph-panel')];
-  const toggle=document.getElementById('motion-toggle');
-  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const introNodes=[...document.querySelectorAll('.fph-header > div, .identity img')];
-  let active=-1, engine=null, enabled=false, userDisabled=false;
-  try{userDisabled=localStorage.getItem('duotim-motion')==='off';}catch(_){}
-  let introTween=null, panelTween=null;
-  function resetMotion(){
-    if(introTween){introTween.revert();introTween=null;}
-    if(panelTween){panelTween.revert();panelTween=null;}
+(() => {
+  const works = document.querySelector('.fph-works');
+  const panels = [...works.querySelectorAll('.fph-panel')];
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const delay = 6000;
+  let active = 0;
+  let timer;
+  let visible = false;
+  let hovered = false;
+
+  function show(index) {
+    panels[active].inert = true;
+    panels[index].inert = false;
+    active = index;
   }
-  function updateMotion(){
-    enabled=Boolean(engine)&&!preference.matches&&!userDisabled;
-    if(!enabled)resetMotion();
-    toggle.hidden=!engine;
-    toggle.disabled=preference.matches;
-    toggle.setAttribute('aria-pressed',String(enabled));
-    toggle.textContent=enabled?'Animacije: uključene':'Animacije: isključene';
-    toggle.title=preference.matches?'Poštujemo podešavanje uređaja za smanjeno kretanje.':'';
+
+  function canRotate() {
+    return visible && !document.hidden && !hovered &&
+      !works.matches(':focus-within') && !preference.matches;
   }
-  toggle.addEventListener('click',()=>{userDisabled=enabled;try{localStorage.setItem('duotim-motion',userDisabled?'off':'on');}catch(_){}updateMotion();});
-  if(preference.addEventListener)preference.addEventListener('change',updateMotion);
-  else preference.addListener(updateMotion);
-  tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Izaberite izvedeni rad');tabs.setAttribute('aria-orientation','horizontal');
-  buttons.forEach((b,i)=>{
-    b.setAttribute('role','tab');b.setAttribute('aria-controls',panels[i].id);
-    panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',b.id);panels[i].tabIndex=0;
-    b.addEventListener('click',()=>select(i));
-    b.addEventListener('keydown',e=>{
-      if(e.altKey||e.ctrlKey||e.metaKey)return;let n;
-      if(e.key==='ArrowRight')n=(i+1)%buttons.length;
-      else if(e.key==='ArrowLeft')n=(i+buttons.length-1)%buttons.length;
-      else if(e.key==='Home')n=0;else if(e.key==='End')n=buttons.length-1;else return;
-      e.preventDefault();select(n);buttons[n].focus();
-    });
+
+  function schedule() {
+    window.clearTimeout(timer);
+    if (!canRotate()) return;
+    timer = window.setTimeout(() => {
+      if (!canRotate()) return;
+      for (let offset = 1; offset < panels.length; offset++) {
+        const next = (active + offset) % panels.length;
+        const image = panels[next].querySelector('img');
+        if (image.complete && image.naturalWidth) {
+          show(next);
+          break;
+        }
+      }
+      schedule();
+    }, delay);
+  }
+
+  works.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') {
+      hovered = true;
+      schedule();
+    }
   });
-  function select(index){
-    if(active===index)return;
-    if(panelTween){panelTween.revert();panelTween=null;}
-    buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});
-    const wasSelected=active>=0;active=index;
-    if(wasSelected&&enabled){
-      // Change selection immediately; GSAP only decorates the newly visible panel.
-      const targets=panels[index].querySelectorAll('.fph-visual,.fph-info');
-      panelTween=engine.fromTo(targets,{opacity:.72,y:7},{opacity:1,y:0,duration:.32,stagger:.045,ease:'power2.out',overwrite:'auto',clearProps:'opacity,transform'});
-    }
-  }
-  select(0);tabs.hidden=false;
-  // Load the core asynchronously. If the CDN fails, tab navigation still works.
-  const started=performance.now();
-  const script=document.createElement('script');
-  script.src='https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js';
-  script.async=true;
-  script.addEventListener('load',()=>{
-    if(!window.gsap)return;engine=window.gsap;updateMotion();
-    // Avoid a late entrance effect if the page is already being read.
-    if(enabled&&performance.now()-started<1100&&window.scrollY<24&&!document.hidden){
-      introTween=engine.fromTo(introNodes,{opacity:.86,y:8},{opacity:1,y:0,duration:.42,stagger:.065,ease:'power2.out',clearProps:'opacity,transform'});
-    }
+  works.addEventListener('pointerleave', () => {
+    hovered = false;
+    schedule();
+  });
+  works.addEventListener('focusin', schedule);
+  works.addEventListener('focusout', () => window.setTimeout(schedule, 0));
+  document.addEventListener('visibilitychange', schedule);
+  preference.addEventListener('change', () => {
+    if (preference.matches) show(0);
+    schedule();
+  });
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  });
+  observer.observe(works.querySelector('.fph-panels'));
+
+  // Preserve the existing optional introduction animation.
+  let introDisabled = preference.matches;
+  try {
+    introDisabled ||= localStorage.getItem('duotim-motion') === 'off';
+  } catch {}
+  if (introDisabled) return;
+
+  const started = performance.now();
+  const script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js';
+  script.async = true;
+  script.addEventListener('load', () => {
+    if (!window.gsap || preference.matches || performance.now() - started >= 1100 ||
+        window.scrollY >= 24 || document.hidden) return;
+    const nodes = document.querySelectorAll('.fph-header > div, .identity img');
+    const intro = window.gsap.fromTo(nodes, { opacity: .86, y: 8 }, {
+      opacity: 1, y: 0, duration: .42, stagger: .065, ease: 'power2.out',
+      clearProps: 'opacity,transform'
+    });
+    preference.addEventListener('change', event => {
+      if (event.matches) intro.revert();
+    }, { once: true });
   });
   document.head.appendChild(script);
 })();
