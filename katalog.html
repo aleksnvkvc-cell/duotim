@@ -81,6 +81,13 @@
 .catalog-group .catalog-grid a:focus-visible,.catalog-jumps a:focus-visible{outline:2px solid #fbb400;outline-offset:3px}
 .catalog-jumps{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:1rem}
 .catalog-jumps a{text-decoration:underline}
+.catalog-duotim .catalog-group{padding-top:1rem;border-top:1px solid var(--line,#70757a)}
+.catalog-duotim .catalog-group h3{font-size:clamp(1.25rem,2vw,1.65rem)}
+.catalog-duotim .catalog-note{max-width:72ch}
+.catalog-duotim .catalog-grid:not(.catalog-models) img{aspect-ratio:4/3}
+.catalog-model-image{display:block;width:100%;background:#fff;padding:8px}
+.catalog-group .catalog-models .catalog-model-image img{aspect-ratio:4/5;padding:0}
+.catalog-group .catalog-models .kat-cap{font-weight:700;font-variant-numeric:tabular-nums}
 @media(min-width:600px){.catalog-group .gallery.kat.catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1080px){.catalog-group .gallery.kat.catalog-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
@@ -154,78 +161,97 @@
 
   
 
-  <section class="block" aria-labelledby="duotim-katalog-naslov">
+  <section class="block catalog-duotim" aria-labelledby="duotim-katalog-naslov">
     <div class="wrap">
     <h2 id="duotim-katalog-naslov">DUO TIM – katalog proizvoda</h2>
     <nav class="catalog-jumps" aria-label="DUO TIM kategorije"><a href="#prozori">Prozori i balkonska vrata</a> <a href="#ulazna">Ulazna vrata</a> <a href="#sobna">Sobna vrata</a> <a href="#garazna">Garažna vrata</a> <a href="#komarnici">Komarnici</a> <a href="#zavese">Roletne i zavese</a> <a href="#preseci-profila">Sistemi profila</a> <a href="#alu-inox">Avramović Paneli</a></nav>
     <section class="catalog-group" id="prozori" aria-labelledby="prozori-naslov">
       <h3 id="prozori-naslov">Prozori i balkonska vrata</h3>
-      <p class="catalog-note">Fotografije izvedenih PVC prozora. Balkonska vrata i raspored krila dogovaramo prema otvoru.</p>
+      <p class="catalog-note">Uporedite raspored krila, balkonska vrata i izvedbe sa roletnom. Prikazi su ilustrativni. Smer otvaranja i podelu potvrđujemo prema otvoru.</p>
       <div class="gallery kat catalog-grid">
-        <a href="assets/gallery/g7.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Beli dvokrilni PVC prozor na kući od cigle"><img src="assets/gallery/g7-t.webp" alt="Beli dvokrilni PVC prozor na kući od cigle" width="640" height="853" loading="lazy" decoding="async"><span class="kat-cap">Beli dvokrilni PVC prozor na kući od cigle</span></a>
-        <a href="assets/gallery/g12.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Dva bela dvokrilna PVC prozora na kući od cigle"><img src="assets/gallery/g12-t.webp" alt="Dva bela dvokrilna PVC prozora na kući od cigle" width="640" height="480" loading="lazy" decoding="async"><span class="kat-cap">Dva bela dvokrilna PVC prozora na kući od cigle</span></a>
-        <a href="assets/gallery/beli-jednokrilni-prozor.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Jednokrilni PVC prozor"><img src="assets/gallery/beli-jednokrilni-prozor-t.jpg" alt="Jednokrilni PVC prozor" width="420" height="560" loading="lazy" decoding="async"><span class="kat-cap">Jednokrilni PVC prozor</span></a>
-        <a href="assets/gallery/dvokrilni-prozor-iznutra.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Beli dvokrilni PVC prozor, pogled iznutra"><img src="assets/gallery/dvokrilni-prozor-iznutra-t.jpg" alt="Beli dvokrilni PVC prozor, pogled iznutra" width="420" height="560" loading="lazy" decoding="async"><span class="kat-cap">Beli dvokrilni PVC prozor, pogled iznutra</span></a>
+        <a href="assets/katalog/detalji/prozori-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Dvokrilni prozor sa podeljenom roletnom"><img src="assets/katalog/detalji/prozori-01.webp" alt="Dvokrilni prozor sa podeljenom roletnom — ilustrativni prikaz" width="379" height="395" loading="lazy" decoding="async"><span class="kat-cap">Dvokrilni prozor sa podeljenom roletnom</span></a>
+        <a href="assets/katalog/detalji/prozori-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Dvokrilni prozor sa zajedničkom roletnom"><img src="assets/katalog/detalji/prozori-02.webp" alt="Dvokrilni prozor sa zajedničkom roletnom — ilustrativni prikaz" width="383" height="395" loading="lazy" decoding="async"><span class="kat-cap">Dvokrilni prozor sa zajedničkom roletnom</span></a>
+        <a href="assets/katalog/detalji/prozori-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Trodelni prozor"><img src="assets/katalog/detalji/prozori-03.webp" alt="Trodelni prozor — ilustrativni prikaz" width="516" height="395" loading="lazy" decoding="async"><span class="kat-cap">Trodelni prozor</span></a>
+        <a href="assets/katalog/detalji/prozori-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela dvokrilna balkonska vrata"><img src="assets/katalog/detalji/prozori-04.webp" alt="Bela dvokrilna balkonska vrata — ilustrativni prikaz" width="289" height="408" loading="lazy" decoding="async"><span class="kat-cap">Bela dvokrilna balkonska vrata</span></a>
+        <a href="assets/katalog/detalji/prozori-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamna dvokrilna balkonska vrata"><img src="assets/katalog/detalji/prozori-05.webp" alt="Tamna dvokrilna balkonska vrata — ilustrativni prikaz" width="295" height="408" loading="lazy" decoding="async"><span class="kat-cap">Tamna dvokrilna balkonska vrata</span></a>
+        <a href="assets/katalog/detalji/prozori-06.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Dvokrilna balkonska vrata u drvo-dekoru"><img src="assets/katalog/detalji/prozori-06.webp" alt="Dvokrilna balkonska vrata u drvo-dekoru — ilustrativni prikaz" width="299" height="408" loading="lazy" decoding="async"><span class="kat-cap">Dvokrilna balkonska vrata u drvo-dekoru</span></a>
+        <a href="assets/katalog/detalji/prozori-07.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Prozor otvoren na kip"><img src="assets/katalog/detalji/prozori-07.webp" alt="Prozor otvoren na kip — ilustrativni prikaz" width="258" height="408" loading="lazy" decoding="async"><span class="kat-cap">Prozor otvoren na kip</span></a>
+        <a href="assets/katalog/detalji/prozori-08.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamni jednokrilni prozor"><img src="assets/katalog/detalji/prozori-08.webp" alt="Tamni jednokrilni prozor — ilustrativni prikaz" width="242" height="408" loading="lazy" decoding="async"><span class="kat-cap">Tamni jednokrilni prozor</span></a>
       </div>
     </section>
 
     <section class="catalog-group" id="ulazna" aria-labelledby="ulazna-naslov">
       <h3 id="ulazna-naslov">Ulazna vrata</h3>
-      <p class="catalog-note">Izvorne fotografije iz DUO TIM kataloga. Neke fotografije prikazuju samo deo vrata. Dimenzije, okov i završnu obradu potvrđujemo u ponudi.</p>
-      <div class="gallery kat catalog-grid">
-        <a href="assets/katalog/dt-011.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-011"><img src="assets/katalog/dt-011.webp" alt="DT-011" width="807" height="1044" loading="lazy" decoding="async"><span class="kat-cap">DT-011</span></a>
-        <a href="assets/katalog/dt-012.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-012"><img src="assets/katalog/dt-012.webp" alt="DT-012" width="437" height="814" loading="lazy" decoding="async"><span class="kat-cap">DT-012</span></a>
-        <a href="assets/katalog/dt-013.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-013"><img src="assets/katalog/dt-013.webp" alt="DT-013" width="610" height="860" loading="lazy" decoding="async"><span class="kat-cap">DT-013</span></a>
-        <a href="assets/katalog/dt-014.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-014"><img src="assets/katalog/dt-014.webp" alt="DT-014" width="391" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-014</span></a>
-        <a href="assets/katalog/dt-015.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-015"><img src="assets/katalog/dt-015.webp" alt="DT-015" width="380" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-015</span></a>
-        <a href="assets/katalog/dt-016.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-016"><img src="assets/katalog/dt-016.webp" alt="DT-016" width="403" height="629" loading="lazy" decoding="async"><span class="kat-cap">DT-016</span></a>
-        <a href="assets/katalog/dt-017.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-017"><img src="assets/katalog/dt-017.webp" alt="DT-017" width="438" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-017</span></a>
-        <a href="assets/katalog/dt-018.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-018"><img src="assets/katalog/dt-018.webp" alt="DT-018" width="622" height="568" loading="lazy" decoding="async"><span class="kat-cap">DT-018</span></a>
-        <a href="assets/katalog/dt-019.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-019"><img src="assets/katalog/dt-019.webp" alt="DT-019" width="426" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-019</span></a>
-        <a href="assets/katalog/dt-020.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-020"><img src="assets/katalog/dt-020.webp" alt="DT-020" width="542" height="614" loading="lazy" decoding="async"><span class="kat-cap">DT-020</span></a>
+      <p class="catalog-note">Kataloški detalji DT-011–DT-020. Uvećanje prikazuje izvor za svaku oznaku. Kod fotografija koje prikazuju deo krila, ostatak konfiguracije potvrđujemo u ponudi.</p>
+      <div class="gallery kat catalog-grid catalog-models">
+        <a href="assets/katalog/dt-011.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-011"><span class="catalog-model-image"><img src="assets/katalog/dt-011.webp" alt="DT-011 — fotografija ulaznih vrata" width="807" height="1044" loading="lazy" decoding="async"></span><span class="kat-cap">DT-011</span></a>
+        <a href="assets/katalog/dt-012.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-012"><span class="catalog-model-image"><img src="assets/katalog/dt-012.webp" alt="DT-012 — fotografija ulaznih vrata" width="437" height="814" loading="lazy" decoding="async"></span><span class="kat-cap">DT-012</span></a>
+        <a href="assets/katalog/dt-013.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-013"><span class="catalog-model-image"><img src="assets/katalog/dt-013.webp" alt="DT-013 — fotografija ulaznih vrata" width="610" height="860" loading="lazy" decoding="async"></span><span class="kat-cap">DT-013</span></a>
+        <a href="assets/katalog/dt-014.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-014"><span class="catalog-model-image"><img src="assets/katalog/dt-014.webp" alt="DT-014 — fotografija ulaznih vrata" width="391" height="614" loading="lazy" decoding="async"></span><span class="kat-cap">DT-014</span></a>
+        <a href="assets/katalog/dt-015.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-015"><span class="catalog-model-image"><img src="assets/katalog/dt-015.webp" alt="DT-015 — fotografija ulaznih vrata" width="380" height="614" loading="lazy" decoding="async"></span><span class="kat-cap">DT-015</span></a>
+        <a href="assets/katalog/dt-016.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-016"><span class="catalog-model-image"><img src="assets/katalog/dt-016.webp" alt="DT-016 — fotografija ulaznih vrata" width="403" height="629" loading="lazy" decoding="async"></span><span class="kat-cap">DT-016</span></a>
+        <a href="assets/katalog/dt-017.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-017"><span class="catalog-model-image"><img src="assets/katalog/dt-017.webp" alt="DT-017 — fotografija ulaznih vrata" width="438" height="614" loading="lazy" decoding="async"></span><span class="kat-cap">DT-017</span></a>
+        <a href="assets/katalog/dt-018.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-018"><span class="catalog-model-image"><img src="assets/katalog/dt-018.webp" alt="DT-018 — fotografija ulaznih vrata" width="622" height="568" loading="lazy" decoding="async"></span><span class="kat-cap">DT-018</span></a>
+        <a href="assets/katalog/dt-019.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-019"><span class="catalog-model-image"><img src="assets/katalog/dt-019.webp" alt="DT-019 — fotografija ulaznih vrata" width="426" height="614" loading="lazy" decoding="async"></span><span class="kat-cap">DT-019</span></a>
+        <a href="assets/katalog/dt-020.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-020"><span class="catalog-model-image"><img src="assets/katalog/dt-020.webp" alt="DT-020 — fotografija ulaznih vrata" width="542" height="614" loading="lazy" decoding="async"></span><span class="kat-cap">DT-020</span></a>
       </div>
     </section>
 
     <section class="catalog-group" id="sobna" aria-labelledby="sobna-naslov">
       <h3 id="sobna-naslov">Sobna vrata</h3>
-      <p class="catalog-note">Primer ugrađenih sobnih vrata. Dekor, staklo i smer otvaranja biramo pri izradi ponude.</p>
+      <p class="catalog-note">Ilustrativni prikazi punih i zastakljenih vrata. Dekor, staklo i smer otvaranja biraju se prema prostoriji.</p>
       <div class="gallery kat catalog-grid">
-        <a href="assets/gallery/bela-vrata-geometrijske-linije.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Sobna PVC vrata"><img src="assets/gallery/bela-vrata-geometrijske-linije-t.jpg" alt="Sobna PVC vrata" width="420" height="560" loading="lazy" decoding="async"><span class="kat-cap">Sobna PVC vrata</span></a>
+        <a href="assets/katalog/detalji/sobna-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela sobna vrata"><img src="assets/katalog/detalji/sobna-01.webp" alt="Bela sobna vrata — ilustrativni prikaz" width="233" height="399" loading="lazy" decoding="async"><span class="kat-cap">Bela sobna vrata</span></a>
+        <a href="assets/katalog/detalji/sobna-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Sobna vrata sa dva staklena polja"><img src="assets/katalog/detalji/sobna-02.webp" alt="Sobna vrata sa dva staklena polja — ilustrativni prikaz" width="225" height="399" loading="lazy" decoding="async"><span class="kat-cap">Sobna vrata sa dva staklena polja</span></a>
+        <a href="assets/katalog/detalji/sobna-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamna sobna vrata sa profilacijom"><img src="assets/katalog/detalji/sobna-03.webp" alt="Tamna sobna vrata sa profilacijom — ilustrativni prikaz" width="221" height="399" loading="lazy" decoding="async"><span class="kat-cap">Tamna sobna vrata sa profilacijom</span></a>
+        <a href="assets/katalog/detalji/sobna-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Sobna vrata u svetlom drvo-dekoru"><img src="assets/katalog/detalji/sobna-04.webp" alt="Sobna vrata u svetlom drvo-dekoru — ilustrativni prikaz" width="237" height="399" loading="lazy" decoding="async"><span class="kat-cap">Sobna vrata u svetlom drvo-dekoru</span></a>
+        <a href="assets/katalog/detalji/sobna-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Braon sobna vrata sa profilacijom"><img src="assets/katalog/detalji/sobna-05.webp" alt="Braon sobna vrata sa profilacijom — ilustrativni prikaz" width="229" height="399" loading="lazy" decoding="async"><span class="kat-cap">Braon sobna vrata sa profilacijom</span></a>
+        <a href="assets/katalog/detalji/sobna-06.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela sobna vrata sa svetlim umetkom"><img src="assets/katalog/detalji/sobna-06.webp" alt="Bela sobna vrata sa svetlim umetkom — ilustrativni prikaz" width="229" height="399" loading="lazy" decoding="async"><span class="kat-cap">Bela sobna vrata sa svetlim umetkom</span></a>
       </div>
     </section>
 
     <section class="catalog-group" id="garazna" aria-labelledby="garazna-naslov">
       <h3 id="garazna-naslov">Garažna vrata</h3>
-      <p class="catalog-note">Fotografije izvedenih rolo i dvokrilnih vrata. Za segmentna vrata i dodatne opcije <a href="kontakt.html#upit">pošaljite upit</a>.</p>
+      <p class="catalog-note">Ilustrativni prikazi segmentnih i rolo izvedbi, sa opcijama poput prozora ili prolaznih vrata. Dostupnost opcija zavisi od sistema.</p>
       <div class="gallery kat catalog-grid">
-        <a href="assets/gallery/g8.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Rolo garažna vrata"><img src="assets/gallery/g8-t.webp" alt="Rolo garažna vrata" width="640" height="485" loading="lazy" decoding="async"><span class="kat-cap">Rolo garažna vrata</span></a>
-        <a href="assets/gallery/g6.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Bela dvokrilna garažna vrata sa prozorima na vrhu"><img src="assets/gallery/g6-t.webp" alt="Bela dvokrilna garažna vrata sa prozorima na vrhu" width="640" height="853" loading="lazy" decoding="async"><span class="kat-cap">Bela dvokrilna garažna vrata sa prozorima na vrhu</span></a>
-        <a href="assets/gallery/bela-dvokrilna-vrata.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: PVC garažna vrata"><img src="assets/gallery/bela-dvokrilna-vrata-t.jpg" alt="PVC garažna vrata" width="462" height="560" loading="lazy" decoding="async"><span class="kat-cap">PVC garažna vrata</span></a>
+        <a href="assets/katalog/detalji/garazna-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Garažna vrata sa četiri prozora"><img src="assets/katalog/detalji/garazna-01.webp" alt="Garažna vrata sa četiri prozora — ilustrativni prikaz" width="301" height="264" loading="lazy" decoding="async"><span class="kat-cap">Garažna vrata sa četiri prozora</span></a>
+        <a href="assets/katalog/detalji/garazna-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Unutrašnja strana garažnih vrata sa vođicama"><img src="assets/katalog/detalji/garazna-02.webp" alt="Unutrašnja strana garažnih vrata sa vođicama — ilustrativni prikaz" width="310" height="264" loading="lazy" decoding="async"><span class="kat-cap">Unutrašnja strana garažnih vrata sa vođicama</span></a>
+        <a href="assets/katalog/detalji/garazna-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamna segmentna garažna vrata"><img src="assets/katalog/detalji/garazna-03.webp" alt="Tamna segmentna garažna vrata — ilustrativni prikaz" width="281" height="264" loading="lazy" decoding="async"><span class="kat-cap">Tamna segmentna garažna vrata</span></a>
+        <a href="assets/katalog/detalji/garazna-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamna rolo garažna vrata"><img src="assets/katalog/detalji/garazna-04.webp" alt="Tamna rolo garažna vrata — ilustrativni prikaz" width="282" height="264" loading="lazy" decoding="async"><span class="kat-cap">Tamna rolo garažna vrata</span></a>
+        <a href="assets/katalog/detalji/garazna-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela garažna vrata sa prolaznim vratima"><img src="assets/katalog/detalji/garazna-05.webp" alt="Bela garažna vrata sa prolaznim vratima — ilustrativni prikaz" width="300" height="264" loading="lazy" decoding="async"><span class="kat-cap">Bela garažna vrata sa prolaznim vratima</span></a>
       </div>
     </section>
 
     <section class="catalog-group" id="komarnici" aria-labelledby="komarnici-naslov">
       <h3 id="komarnici-naslov">Komarnici</h3>
-      <p class="catalog-note">Fotografije ugrađenih komarnika. Dostupnost rolo, plise i fiksne izvedbe potvrđujemo prema otvoru.</p>
+      <p class="catalog-note">Ilustrativni prikazi rolo, plise i fiksnih komarnika. Izvedbu biramo prema otvoru i načinu korišćenja.</p>
       <div class="gallery kat catalog-grid">
-        <a href="assets/gallery/g5.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: PVC vrata sa plise komarnikom"><img src="assets/gallery/g5-t.webp" alt="PVC vrata sa plise komarnikom" width="640" height="853" loading="lazy" decoding="async"><span class="kat-cap">PVC vrata sa plise komarnikom</span></a>
-        <a href="assets/gallery/prozor-sa-komarnikom.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Beli prozor sa komarnikom na zidu od cigle"><img src="assets/gallery/prozor-sa-komarnikom-t.jpg" alt="Beli prozor sa komarnikom na zidu od cigle" width="420" height="560" loading="lazy" decoding="async"><span class="kat-cap">Beli prozor sa komarnikom na zidu od cigle</span></a>
+        <a href="assets/katalog/detalji/komarnici-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Rolo komarnik"><img src="assets/katalog/detalji/komarnici-01.webp" alt="Rolo komarnik — ilustrativni prikaz" width="241" height="315" loading="lazy" decoding="async"><span class="kat-cap">Rolo komarnik</span></a>
+        <a href="assets/katalog/detalji/komarnici-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Plise komarnik"><img src="assets/katalog/detalji/komarnici-02.webp" alt="Plise komarnik — ilustrativni prikaz" width="211" height="315" loading="lazy" decoding="async"><span class="kat-cap">Plise komarnik</span></a>
+        <a href="assets/katalog/detalji/komarnici-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Fiksni komarnik"><img src="assets/katalog/detalji/komarnici-03.webp" alt="Fiksni komarnik — ilustrativni prikaz" width="204" height="315" loading="lazy" decoding="async"><span class="kat-cap">Fiksni komarnik</span></a>
       </div>
     </section>
 
     <section class="catalog-group" id="zavese" aria-labelledby="zavese-naslov">
       <h3 id="zavese-naslov">Roletne i zavese</h3>
-      <p class="catalog-note">Fotografije ugrađenih spoljnih roletni. Za rolo, dan–noć i trakaste zavese <a href="kontakt.html#upit">pošaljite upit</a>.</p>
+      <p class="catalog-note">Ilustrativni prikazi spoljne roletne, rolo zavese dan–noć i trakaste zavese.</p>
       <div class="gallery kat catalog-grid">
-        <a href="assets/gallery/g4.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Bele roletne na prozoru i balkonskim vratima"><img src="assets/gallery/g4-t.webp" alt="Bele roletne na prozoru i balkonskim vratima" width="640" height="853" loading="lazy" decoding="async"><span class="kat-cap">Bele roletne na prozoru i balkonskim vratima</span></a>
-        <a href="assets/gallery/prugovo-roletne-2.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Bele roletne na dva prozora, bočni pogled"><img src="assets/gallery/prugovo-roletne-2-t.jpg" alt="Bele roletne na dva prozora, bočni pogled" width="420" height="560" loading="lazy" decoding="async"><span class="kat-cap">Bele roletne na dva prozora, bočni pogled</span></a>
-        <a href="assets/gallery/prugovo-roletne-3.jpg" target="_blank" rel="noopener" aria-label="Uvećaj: Bele roletne na dva prozora, pogled spreda"><img src="assets/gallery/prugovo-roletne-3-t.jpg" alt="Bele roletne na dva prozora, pogled spreda" width="420" height="560" loading="lazy" decoding="async"><span class="kat-cap">Bele roletne na dva prozora, pogled spreda</span></a>
+        <a href="assets/katalog/detalji/zavese-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Spoljna roletna"><img src="assets/katalog/detalji/zavese-01.webp" alt="Spoljna roletna — ilustrativni prikaz" width="244" height="315" loading="lazy" decoding="async"><span class="kat-cap">Spoljna roletna</span></a>
+        <a href="assets/katalog/detalji/zavese-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Rolo zavesa dan–noć"><img src="assets/katalog/detalji/zavese-02.webp" alt="Rolo zavesa dan–noć — ilustrativni prikaz" width="249" height="315" loading="lazy" decoding="async"><span class="kat-cap">Rolo zavesa dan–noć</span></a>
+        <a href="assets/katalog/detalji/zavese-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Trakasta zavesa"><img src="assets/katalog/detalji/zavese-03.webp" alt="Trakasta zavesa — ilustrativni prikaz" width="267" height="315" loading="lazy" decoding="async"><span class="kat-cap">Trakasta zavesa</span></a>
       </div>
     </section>
 
     <section class="catalog-group" id="preseci-profila" aria-labelledby="preseci-profila-naslov">
       <h3 id="preseci-profila-naslov">Sistemi profila</h3>
-      <p class="catalog-note">PVC sisteme biramo iz programa <a href="profili.html#decco">Decco</a> i <a href="profili.html#salamander">Salamander</a>, a aluminijumske iz programa <a href="profili.html#elvial">Elvial</a>. Tačan sistem, dubinu profila i paket stakla potvrđujemo u ponudi.</p>
+      <p class="catalog-note">Ilustrativni preseci. Konkretne sisteme pogledajte na stranici profila: <a href="profili.html#decco">Decco</a>, <a href="profili.html#salamander">Salamander</a> i <a href="profili.html#elvial">Elvial</a>.</p>
+      <div class="gallery kat catalog-grid">
+        <a href="assets/katalog/detalji/profili-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Svetli presek sa crvenom zaptivkom"><img src="assets/katalog/detalji/profili-01.webp" alt="Svetli presek sa crvenom zaptivkom — ilustrativni prikaz" width="220" height="300" loading="lazy" decoding="async"><span class="kat-cap">Svetli presek sa crvenom zaptivkom</span></a>
+        <a href="assets/katalog/detalji/profili-02.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Svetli presek sa tamnom zaptivkom"><img src="assets/katalog/detalji/profili-02.webp" alt="Svetli presek sa tamnom zaptivkom — ilustrativni prikaz" width="223" height="300" loading="lazy" decoding="async"><span class="kat-cap">Svetli presek sa tamnom zaptivkom</span></a>
+        <a href="assets/katalog/detalji/profili-03.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Presek u drvo-dekoru"><img src="assets/katalog/detalji/profili-03.webp" alt="Presek u drvo-dekoru — ilustrativni prikaz" width="222" height="300" loading="lazy" decoding="async"><span class="kat-cap">Presek u drvo-dekoru</span></a>
+        <a href="assets/katalog/detalji/profili-04.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Tamni presek"><img src="assets/katalog/detalji/profili-04.webp" alt="Tamni presek — ilustrativni prikaz" width="222" height="300" loading="lazy" decoding="async"><span class="kat-cap">Tamni presek</span></a>
+        <a href="assets/katalog/detalji/profili-05.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Svetli presek sa crnim okvirom stakla"><img src="assets/katalog/detalji/profili-05.webp" alt="Svetli presek sa crnim okvirom stakla — ilustrativni prikaz" width="229" height="300" loading="lazy" decoding="async"><span class="kat-cap">Svetli presek sa crnim okvirom stakla</span></a>
+      </div>
     </section>
     </div>
   </section>
