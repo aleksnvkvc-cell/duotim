@@ -1649,3 +1649,8 @@ html{scroll-padding-top:60px}
   body > header .menu-btn{width:44px;height:44px}
   body > header .mobile-nav{max-height:calc(100dvh - 48px)}
 }
+
+/* Map appearance follows the visitor clock independently of the site theme. */
+html[data-map-theme="day"] :is(.map,.tb-map-frame) iframe{filter:none;color-scheme:light}
+html[data-map-theme="night"] :is(.map,.tb-map-frame) iframe{filter:invert(90%) hue-rotate(180deg);color-scheme:light}
+#alu-inox[hidden]{display:none!important}

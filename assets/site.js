@@ -73,7 +73,9 @@
   }
 
   // gallery lightbox: click opens, arrows/keys/swipe move, Esc or backdrop closes
-  var items = document.querySelectorAll('.gallery a');
+  var items = Array.prototype.filter.call(document.querySelectorAll('.gallery a'), function (a) {
+    return !a.closest('[hidden]');
+  });
   var lb = document.getElementById('lightbox');
   if (items.length && lb) {
     var lbImg = document.getElementById('lbImg');
