@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="sr-Latn" data-theme="dark">
+<html lang="sr-Latn" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/theme.js?v=1"></script>
 <title>Katalog prozora, vrata i komarnika | Duo Tim</title>
 <meta name="description" content="Katalog Duo Tim: prozori i balkonska vrata, ulazna, sobna i garažna vrata, komarnici, rolo i trakaste zavese.">
 <link rel="canonical" href="https://aleksnvkvc-cell.github.io/duotim/katalog.html">
@@ -81,11 +82,8 @@
 .catalog-group .catalog-grid a:focus-visible,.catalog-jumps a:focus-visible{outline:2px solid #fbb400;outline-offset:3px}
 .catalog-jumps{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:1rem}
 .catalog-jumps a{text-decoration:underline}
-main.catalog-page{--catalog-background:#e3e6ea;--text:#22282f;--muted:#454e58;--line:#b4bbc3;--accent-ink:#654b00;background:var(--catalog-background);color:var(--text)}
 main.catalog-page .page-head,main.catalog-page section.block{background:transparent;color:inherit}
 main.catalog-page .page-head::before,main.catalog-page section.block::before{display:none}
-:root[data-theme="dark"] main.catalog-page .page-title{color:var(--text)}
-main.catalog-page .catalog-jumps a{color:#303b46}
 main.catalog-page .catalog-group .catalog-grid a{background:var(--catalog-background);isolation:isolate}
 main.catalog-page .catalog-group .catalog-grid img{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;mix-blend-mode:multiply}
 main.catalog-page + .lb img{border-radius:0}
@@ -93,6 +91,7 @@ main.catalog-page + .lb img{border-radius:0}
 @media(min-width:1080px){.catalog-group .gallery.kat.catalog-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="assets/architecture.css?v=20261129-font">
+<link rel="stylesheet" href="assets/theme.css?v=1">
 </head>
 <body>
 
@@ -125,6 +124,7 @@ main.catalog-page + .lb img{border-radius:0}
       </ul>
     </nav>
     <div class="actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Tamna tema" aria-pressed="false" title="Pređi na tamnu temu"><span aria-hidden="true">💡</span></button>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobileNav">
         <span class="emoji menu-open" aria-hidden="true">📋</span><span class="emoji menu-close" aria-hidden="true">❌</span>
       </button>
