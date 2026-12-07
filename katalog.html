@@ -91,12 +91,6 @@ main.catalog-page .catalog-group .catalog-grid img{background:transparent;border
 main.catalog-page + .lb img{border-radius:0}
 @media(min-width:600px){.catalog-group .gallery.kat.catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1080px){.catalog-group .gallery.kat.catalog-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.catalog-brand{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding-block:.75rem 1rem;border-bottom:2px solid #d39b06}
-.catalog-brand img{width:clamp(104px,15vw,150px);height:auto}
-.catalog-brand h2{margin:0;color:var(--text)}
-.catalog-duotim .catalog-jumps{margin-block:1rem 1.5rem}
-.catalog-duotim .catalog-group{margin-block:1.75rem 2.25rem}
-.catalog-duotim .catalog-category-title{padding:.5rem .7rem;border-inline-start:4px solid #d39b06;background:linear-gradient(90deg,#e4e8ec,transparent);font-size:clamp(1.2rem,2vw,1.55rem)}
 </style>
 <link rel="stylesheet" href="assets/architecture.css?v=20261129-font">
 </head>
@@ -168,15 +162,12 @@ main.catalog-page + .lb img{border-radius:0}
 
   
 
-  <section class="block catalog-duotim" aria-labelledby="duotim-katalog-naslov">
+  <section class="block" aria-labelledby="duotim-katalog-naslov">
     <div class="wrap">
-    <div class="catalog-brand">
-      <img src="assets/logo-light-sm.png" alt="DUO TIM" width="240" height="118" decoding="async">
-      <h2 id="duotim-katalog-naslov">Katalog proizvoda</h2>
-    </div>
+    <h2 id="duotim-katalog-naslov">DUO TIM – katalog proizvoda</h2>
     <nav class="catalog-jumps" aria-label="DUO TIM kategorije"><a href="#prozori">Prozori i balkonska vrata</a> <a href="#ulazna">Ulazna vrata</a> <a href="#sobna">Sobna vrata</a> <a href="#garazna">Garažna vrata</a> <a href="#komarnici">Komarnici</a> <a href="#zavese">Roletne i zavese</a> <a href="#preseci-profila">Preseci profila</a></nav>
     <section class="catalog-group" id="prozori" aria-labelledby="prozori-naslov">
-      <h3 class="catalog-category-title" id="prozori-naslov">Prozori i balkonska vrata</h3>
+      <h3 id="prozori-naslov">Prozori i balkonska vrata</h3>
       <p class="catalog-note">Ilustrativni prikazi.</p>
       <div class="gallery kat catalog-grid">
         <a href="assets/katalog/detalji-v2/prozori-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Dvokrilni prozor sa podeljenom roletnom"><img src="assets/katalog/detalji-v2/prozori-01.webp" alt="Dvokrilni prozor sa podeljenom roletnom — ilustrativni prikaz" width="384" height="512" loading="lazy" decoding="async"><span class="kat-cap">Dvokrilni prozor sa podeljenom roletnom</span></a>
@@ -191,7 +182,7 @@ main.catalog-page + .lb img{border-radius:0}
     </section>
 
     <section class="catalog-group" id="ulazna" aria-labelledby="ulazna-naslov">
-      <h3 class="catalog-category-title" id="ulazna-naslov">Ulazna vrata</h3>
+      <h3 id="ulazna-naslov">Ulazna vrata</h3>
       <p class="catalog-note">Prerađeni ilustrativni prikazi prema DUO TIM katalogu. Detalje modela i okova potvrdite prilikom poručivanja.</p>
       <div class="gallery kat catalog-grid">
         <a href="assets/katalog/dt-011-studio.webp" target="_blank" rel="noopener" aria-label="Uvećaj: DT-011"><img src="assets/katalog/dt-011-studio.webp" alt="DT-011 — prerađeni ilustrativni prikaz ulaznih vrata" width="1083" height="1400" loading="lazy" decoding="async"><span class="kat-cap">DT-011</span></a>
@@ -208,7 +199,7 @@ main.catalog-page + .lb img{border-radius:0}
     </section>
 
     <section class="catalog-group" id="sobna" aria-labelledby="sobna-naslov">
-      <h3 class="catalog-category-title" id="sobna-naslov">Sobna vrata</h3>
+      <h3 id="sobna-naslov">Sobna vrata</h3>
       <p class="catalog-note">Ilustrativni prikazi.</p>
       <div class="gallery kat catalog-grid">
         <a href="assets/katalog/detalji/sobna-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Bela sobna vrata"><img src="assets/katalog/detalji/sobna-01.webp" alt="Bela sobna vrata — ilustrativni prikaz" width="233" height="399" loading="lazy" decoding="async"><span class="kat-cap">Bela sobna vrata</span></a>
@@ -221,7 +212,7 @@ main.catalog-page + .lb img{border-radius:0}
     </section>
 
     <section class="catalog-group" id="garazna" aria-labelledby="garazna-naslov">
-      <h3 class="catalog-category-title" id="garazna-naslov">Garažna vrata</h3>
+      <h3 id="garazna-naslov">Garažna vrata</h3>
       <p class="catalog-note">Ilustrativni prikazi.</p>
       <div class="gallery kat catalog-grid">
         <a href="assets/katalog/detalji-v2/garazna-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Garažna vrata sa četiri prozora"><img src="assets/katalog/detalji-v2/garazna-01.webp" alt="Garažna vrata sa četiri prozora — ilustrativni prikaz" width="512" height="512" loading="lazy" decoding="async"><span class="kat-cap">Garažna vrata sa četiri prozora</span></a>
@@ -233,7 +224,7 @@ main.catalog-page + .lb img{border-radius:0}
     </section>
 
     <section class="catalog-group" id="komarnici" aria-labelledby="komarnici-naslov">
-      <h3 class="catalog-category-title" id="komarnici-naslov">Komarnici</h3>
+      <h3 id="komarnici-naslov">Komarnici</h3>
       <p class="catalog-note">Ilustrativni prikazi.</p>
       <div class="gallery kat catalog-grid">
         <a href="assets/katalog/detalji-v2/komarnici-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Rolo komarnik"><img src="assets/katalog/detalji-v2/komarnici-01.webp" alt="Rolo komarnik — ilustrativni prikaz" width="724" height="724" loading="lazy" decoding="async"><span class="kat-cap">Rolo komarnik</span></a>
@@ -243,7 +234,7 @@ main.catalog-page + .lb img{border-radius:0}
     </section>
 
     <section class="catalog-group" id="zavese" aria-labelledby="zavese-naslov">
-      <h3 class="catalog-category-title" id="zavese-naslov">Roletne i zavese</h3>
+      <h3 id="zavese-naslov">Roletne i zavese</h3>
       <p class="catalog-note">Ilustrativni prikazi.</p>
       <div class="gallery kat catalog-grid">
         <a href="assets/katalog/detalji/zavese-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Spoljna roletna"><img src="assets/katalog/detalji/zavese-01.webp" alt="Spoljna roletna — ilustrativni prikaz" width="244" height="315" loading="lazy" decoding="async"><span class="kat-cap">Spoljna roletna</span></a>
@@ -253,7 +244,7 @@ main.catalog-page + .lb img{border-radius:0}
     </section>
 
     <section class="catalog-group" id="preseci-profila" aria-labelledby="preseci-profila-naslov">
-      <h3 class="catalog-category-title" id="preseci-profila-naslov">Preseci profila</h3>
+      <h3 id="preseci-profila-naslov">Preseci profila</h3>
       <p class="catalog-note">Ilustrativni preseci. Izbor sistema i tehničke podatke potvrđujemo pri izradi ponude.</p>
       <div class="gallery kat catalog-grid">
         <a href="assets/katalog/detalji/profili-01.webp" target="_blank" rel="noopener" aria-label="Uvećaj: Svetli presek sa crvenom zaptivkom"><img src="assets/katalog/detalji/profili-01.webp" alt="Svetli presek sa crvenom zaptivkom — ilustrativni prikaz" width="220" height="300" loading="lazy" decoding="async"><span class="kat-cap">Svetli presek sa crvenom zaptivkom</span></a>
