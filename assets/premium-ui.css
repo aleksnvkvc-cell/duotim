@@ -7,3 +7,16 @@ main :is(.offer,.profile,.card,.gallery a) {transition:box-shadow .22s ease,outl
 @media(hover:hover) and (pointer:fine){main :is(.offer,.profile,.card,.gallery a):hover {box-shadow:0 8px 22px #0002;outline:1px solid #fbb400;outline-offset:-1px;}}
 main :is(input,select,textarea):focus-visible {outline-offset:1px;}
 @media(prefers-reduced-motion:reduce){main :is(.offer,.profile,.card,.gallery a){transition:none;}}
+
+/* Original vanilla CSS effects, inspired by modern UI patterns. */
+.identity {background-size:100% 100%,200% 100%;background-position:center,50% center;}
+main .gallery a {position:relative;}
+main .gallery a:focus-visible {outline-offset:3px;}
+main .contact-list .tap {text-underline-offset:4px;}
+main .konf-fields :is(input,select),main .upit-grid :is(input,textarea,select){max-width:100%;box-sizing:border-box;}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+main .offer h3 span {display:inline-block;transition:transform .2s ease;}
+main .offer:hover h3 span {transform:translateX(4px);}
+.identity {animation:metal-light 12s ease-in-out infinite alternate;}
+@keyframes metal-light {from{background-position:center,0% center;}to{background-position:center,100% center;}}
+}
