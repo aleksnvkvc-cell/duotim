@@ -20,3 +20,47 @@ main .offer:hover h3 span {transform:translateX(4px);}
 .identity {animation:metal-light 12s ease-in-out infinite alternate;}
 @keyframes metal-light {from{background-position:center,0% center;}to{background-position:center,100% center;}}
 }
+
+/* Real work photography gives the open sections a visual anchor. */
+.arch-home .offer-photo {width:100%;height:clamp(190px,20vw,270px);object-fit:cover;object-position:center;margin-bottom:18px;border-bottom:2px solid #fbb400;}
+.arch-home .offer[href$="#ulazna"] .offer-photo {object-position:50% 45%;}
+.arch-home .offer[href$="#sobna"] .offer-photo,
+.arch-home .offer[href$="#zavese"] .offer-photo {object-fit:contain;background:#dce0e3;}
+.arch-home .offering .offer {border-top:0;padding-top:0;}
+.arch-home .offering .offer:hover {box-shadow:none;outline:none;}
+.arch-home .process.process-photo {background:linear-gradient(90deg,rgba(20,24,28,.90),rgba(20,24,28,.82)),url('gallery/g8-t.webp') center 56%/cover;color:#fff;border-color:#53585e;}
+.arch-home .process-photo .process-grid {padding-block:36px;}
+.arch-home .process-photo .num {color:#fbb400;}
+.arch-home .process-photo .process-item {border-color:#80858b;}
+.arch-home .profile-story {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;}
+.arch-home .profile-detail img {width:100%;height:340px;object-fit:cover;object-position:center 36%;border-top:3px solid #fbb400;}
+.arch-home .profile-detail figcaption {font-size:14px;color:var(--muted);padding-top:10px;}
+.arch-home .profile-story .profiles {gap:20px;}
+.arch-home .profile-story .profile img {max-width:100%;}
+
+/* A dark scrim keeps white headings readable in both site themes. */
+main .page-head.photo-heading {position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(42px,6vw,88px);margin-bottom:28px;background:#25282c;background-image:linear-gradient(90deg,rgba(20,24,28,.94),rgba(20,24,28,.82) 46%,rgba(20,24,28,.60)),var(--heading-photo);background-size:cover;background-position:center,70% 45%;color:#fff;}
+main .page-head.photo-heading::before,main .page-head.photo-heading::after {display:none;}
+main .page-head.photo-heading .wrap {position:relative;z-index:1;}
+main .page-head.photo-heading .page-title {color:#fff;text-shadow:none;}
+main .page-head.photo-heading :is(p,.sub) {color:#f0f2f4;max-width:60ch;}
+main.catalog-page .page-head.photo-heading {background-color:#25282c;color:#fff;}
+@media(max-width:800px){
+ .arch-home .profile-story {grid-template-columns:1fr;gap:24px;}
+ .arch-home .profile-detail img {height:280px;}
+ .arch-home .profile-story .profiles {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+}
+@media(max-width:560px){
+ .arch-home .offer-photo {height:190px;margin-bottom:12px;}
+ .arch-home .process-photo .process-grid {padding-block:16px;}
+ .arch-home .profile-story .profiles {grid-template-columns:1fr;}
+ .arch-home .profile-story .profile {display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 18px;align-items:center;}
+ .arch-home .profile-story .profile img {grid-row:1/3;width:120px;}
+ .arch-home .profile-story .profile h3 {margin-top:0;}
+ main .page-head.photo-heading {padding-block:38px;background-position:center,65% center;}
+}
+
+.photo-heading--garage {--heading-photo:url('gallery/g8-t.webp');}
+.photo-heading--windows {--heading-photo:url('gallery/g12-t.webp');}
+.photo-heading--door {--heading-photo:url('gallery/g3-t.webp');}
+.photo-heading--detail {--heading-photo:url('gallery/g9-t.webp');}
