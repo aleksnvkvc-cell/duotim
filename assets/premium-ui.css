@@ -64,3 +64,15 @@ main.catalog-page .page-head.photo-heading {background-color:#25282c;color:#fff;
 .photo-heading--windows {--heading-photo:url('gallery/g12-t.webp');}
 .photo-heading--door {--heading-photo:url('gallery/g3-t.webp');}
 .photo-heading--detail {--heading-photo:url('gallery/g9-t.webp');}
+
+/* Homepage hero: the original garage installation, behind the introduction. */
+.arch-home .arch-hero.fph {padding-top:0;}
+.arch-home .fph-header {position:relative;isolation:isolate;padding-block:clamp(42px,5vw,76px);}
+.arch-home .fph-header::before {content:"";position:absolute;z-index:-1;inset-block:0;left:50%;width:100vw;transform:translateX(-50%);background:#25282c;background-image:linear-gradient(90deg,rgba(20,24,28,.93),rgba(20,24,28,.82) 48%,rgba(20,24,28,.70)),url('gallery/g8.jpg');background-size:cover;background-position:center,center 58%;border-bottom:2px solid #fbb400;pointer-events:none;}
+.arch-home .fph-header h1 {color:#fff;}
+.arch-home .fph-header h1 .accent,.arch-home .fph-header .eyebrow {color:#fbb400;}
+.arch-home .fph-header .eyebrow::before {background:#fbb400;}
+.arch-home .fph-header .lead {color:#f0f2f4;}
+:root[data-theme] .arch-home .fph-header .btn-secondary {color:#fff;border-color:#c9cbd0;background:rgba(20,24,28,.5);}
+:root[data-theme] .arch-home .fph-header :is(a,button):focus-visible {outline:3px solid #fbb400;outline-offset:4px;}
+@media(max-width:720px){.arch-home .fph-header {padding-block:36px;}.arch-home .fph-header::before {background-position:center,60% center;}}
