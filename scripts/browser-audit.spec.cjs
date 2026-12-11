@@ -81,3 +81,21 @@ test('realistic Three.js presentation renders automatically',async()=>{
  }
  }finally{await browser.close();}
 });
+
+test('AR / VR starts only by user action and handles denied sessions',async()=>{
+ const {chromium}=require('@playwright/test');
+ const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+ const page=await browser.newPage({viewport:{width:360,height:900}});
+ await page.addInitScript(()=>{window.xrRequests=0;Object.defineProperty(navigator,'xr',{configurable:true,value:{isSessionSupported:async()=>true,requestSession:async()=>{window.xrRequests++;throw new Error('Session denied for test');}}});});
+ await page.goto('http://localhost:8765/ar-vr.html');
+ await expect(page.locator('#xr-stage canvas')).toBeVisible({timeout:30000});
+ await expect(page.locator('#xr-ar')).toBeEnabled();
+ expect(await page.evaluate(()=>window.xrRequests)).toBe(0);
+ await page.locator('#xr-ar').click();
+ await expect(page.locator('#xr-status')).toContainText('Sesija nije pokrenuta');
+ expect(await page.evaluate(()=>window.xrRequests)).toBe(1);
+ await expect(page.locator('#xr-vr')).toBeEnabled();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(362);
+ }finally{await browser.close();}
+});
