@@ -78,3 +78,25 @@ main.catalog-page .page-head.photo-heading {background-color:#25282c;color:#fff;
 :root[data-theme] .arch-home .fph-header .btn-secondary {color:#fff;border-color:#c9cbd0;background:rgba(20,24,28,.5);}
 :root[data-theme] .arch-home .fph-header :is(a,button):focus-visible {outline:3px solid #fbb400;outline-offset:4px;}
 @media(max-width:720px){.arch-home .fph-header {padding-block:36px;}.arch-home .fph-header::before {inset-block-start:-20px;clip-path:polygon(0 0,50% 20px,100% 0,100% 100%,0 100%);background-position:center,60% center;}}
+
+/* Screen-height sections grow naturally when their content needs more room. */
+:root {--section-screen:calc(100svh - 46px);}
+main > section:not(.arch-hero):not([hidden]),
+main .catalog-group:not([hidden]),
+.arch-home .fph-works {
+ min-height:var(--section-screen);
+ box-sizing:border-box;
+ align-content:center;
+}
+.arch-home .fph-header {
+ min-height:calc(100svh - 235px);
+ align-items:center;
+ align-content:center;
+ box-sizing:border-box;
+}
+@media(max-width:800px){:root {--section-screen:calc(100svh - 50px);}}
+@media(max-width:720px){.arch-home .fph-header {min-height:calc(100svh - 220px);}}
+@media print {
+ main > section:not(.arch-hero):not([hidden]),main .catalog-group:not([hidden]),
+ .arch-home .fph-works,.arch-home .fph-header {min-height:0;}
+}
