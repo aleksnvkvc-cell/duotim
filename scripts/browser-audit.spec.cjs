@@ -50,3 +50,29 @@ for(const width of [360,768,1440]) test('closing stage fits one screen at '+widt
  expect(sizes).toHaveLength(1);
  for(const size of sizes) expect(size.height).toBeLessThanOrEqual(size.available+2);
 });
+
+test('hero 3D fallback works when the library cannot load',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.route('**/three@*/**',route=>route.abort());
+ await page.goto('http://localhost:8765/index.html');
+ await page.locator('#hero-three-load').click();
+ await expect(page.locator('#hero-three-status')).toContainText('trenutno nije dostupan');
+ await expect(page.locator('#hero-three-load')).toBeEnabled();
+ await expect(page.getByRole('link',{name:'Zatražite ponudu'})).toBeVisible();
+});
+
+test('hero Three.js opens and rotates the window',async()=>{
+ const {chromium}=require('@playwright/test');
+ const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+ const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:1440,height:900}});
+ await page.goto('http://localhost:8765/index.html');
+ await page.locator('#hero-three-load').click();
+ await expect(page.locator('#hero-three-view canvas')).toBeVisible({timeout:30000});
+ await page.locator('#hero-three-open').click();
+ await expect(page.locator('#hero-three-open')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#hero-three-turn').click();
+ await page.locator('#hero-three-open').click();
+ await expect(page.locator('#hero-three-open')).toHaveAttribute('aria-pressed','false');
+ }finally{await browser.close();}
+});
