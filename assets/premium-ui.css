@@ -184,32 +184,3 @@ main .catalog-group:not([hidden]),
  .arch-home .closing-simple-grid {grid-template-columns:1fr;gap:24px;}
  .arch-home .closing-simple .calculator-video video {max-height:calc(var(--section-screen) - 280px);}
 }
-
-/* Three.js product demonstration, with an accessible static fallback. */
-.hero-three {margin-bottom:18px;}
-#hero-three-view {position:relative;height:clamp(170px,25svh,230px);display:grid;place-items:center;}
-#hero-three-view canvas {display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;}
-#hero-three-controls {display:flex;gap:8px;flex-wrap:wrap;}
-#hero-three-controls[hidden] {display:none;}
-.hero-three button {min-height:44px;padding:8px 12px;border:1px solid #c9cbd0;background:rgba(20,24,28,.6);color:#fff;font:600 14px var(--font-ui);cursor:pointer;}
-.hero-three button[hidden] {display:none;}
-.hero-three button:disabled {cursor:wait;}
-#hero-three-status,.hero-three-note {font-size:12px;line-height:1.4;color:#e4e7eb;margin-top:6px;}
-@media(max-width:720px){.hero-three {margin-bottom:16px;}#hero-three-view {height:190px;}}
-@media print{.hero-three{display:none;}}
-
-.page-three-grid {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;}
-.page-head .hero-three {color:var(--text);margin:0;}
-.page-head #hero-three-view {height:clamp(190px,30svh,290px);}
-.page-head .hero-three button {background:#25282c;color:#fff;border-color:#a1a5aa;}
-.page-head #hero-three-status,.page-head .hero-three-note {color:var(--muted);}
-.photo-heading .hero-three #hero-three-status,.photo-heading .hero-three .hero-three-note {color:#f0f2f4;}
-@media(max-width:720px){.page-three-grid {grid-template-columns:1fr;}.page-head #hero-three-view {height:190px;}}
-
-/* Quiet product presentation: no viewer controls or drag affordances. */
-#hero-three-view {overflow:hidden;}
-#hero-three-view canvas {cursor:default!important;pointer-events:none;}
-#hero-three-view .three-fallback {display:block;width:100%;height:100%;object-fit:contain;}
-#hero-three-view.is-ready .three-fallback {display:none;}
-#hero-three-view.is-ready canvas {grid-area:1/1;}
-.hero-three-note {font-size:11px;letter-spacing:.03em;opacity:.75;}
