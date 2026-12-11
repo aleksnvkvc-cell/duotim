@@ -3,10 +3,10 @@
 header nav a {text-underline-offset:6px;}
 header nav a:hover {text-decoration:underline;text-decoration-color:#fbb400;}
 main :is(a,button,input,select,textarea):focus-visible {outline:2px solid #fbb400;outline-offset:3px;}
-main :is(.offer,.profile,.card,.gallery a) {transition:box-shadow .22s ease,outline-color .22s ease;}
-@media(hover:hover) and (pointer:fine){main :is(.offer,.profile,.card,.gallery a):hover {box-shadow:0 8px 22px #0002;outline:1px solid #fbb400;outline-offset:-1px;}}
+main :is(a.offer,a.card,.gallery a) {transition:box-shadow .22s ease,outline-color .22s ease;}
+@media(hover:hover) and (pointer:fine){main :is(a.offer,a.card,.gallery a):hover {box-shadow:0 8px 22px #0002;outline:1px solid #fbb400;outline-offset:-1px;}}
 main :is(input,select,textarea):focus-visible {outline-offset:1px;}
-@media(prefers-reduced-motion:reduce){main :is(.offer,.profile,.card,.gallery a){transition:none;}}
+@media(prefers-reduced-motion:reduce){main :is(a.offer,a.card,.gallery a){transition:none;}}
 
 /* Original vanilla CSS effects, inspired by modern UI patterns. */
 .identity {background-size:100% 100%,200% 100%;background-position:center,50% center;}
