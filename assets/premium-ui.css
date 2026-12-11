@@ -22,7 +22,7 @@ main .offer:hover h3 span {transform:translateX(4px);}
 }
 
 /* Real work photography gives the open sections a visual anchor. */
-.arch-home .offer-photo {width:100%;height:clamp(190px,20vw,270px);object-fit:cover;object-position:center;margin-bottom:18px;border-bottom:2px solid #fbb400;}
+.arch-home .offer-photo {width:100%;height:clamp(190px,20vw,270px);object-fit:contain;object-position:center;margin-bottom:18px;border-bottom:2px solid #fbb400;}
 .arch-home .offer[href$="#ulazna"] .offer-photo {object-position:50% 45%;}
 .arch-home .offer[href$="#sobna"] .offer-photo,
 .arch-home .offer[href$="#zavese"] .offer-photo {object-fit:contain;background:#dce0e3;}
@@ -145,7 +145,7 @@ main .catalog-group:not([hidden]),
 .arch-home .closing-map {margin-top:8px;}
 .arch-home .calculator-video video {max-height:calc(var(--section-screen) - 220px);}
 @media(min-width:1000px){
- .arch-home .offering .offer img {height:clamp(90px,16svh,160px);object-fit:cover;}
+ .arch-home .offering .offer img {height:clamp(90px,16svh,160px);object-fit:contain;}
  .arch-home .profile-detail img {height:clamp(220px,40svh,340px);}
  .arch-home .fph-visual img {height:clamp(220px,48svh,460px);}
 }
