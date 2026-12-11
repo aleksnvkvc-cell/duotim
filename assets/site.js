@@ -51,17 +51,19 @@
   else desktop.addListener(onDesktop);
 
   // Google Maps links: app on phone, web on desktop
-  var ADDR = 'Đure Jakšića 24, 12371 Vlaški Do';
+  var ADDR = 'Đure Jakšića 24, 12370 Vlaški Do, opština Žabari';
+  // Address point: OSM node 11736666619, ref:RS:kucni_broj 3867057.
+  var COORDS = '44.488137,21.212991';
   var ua = navigator.userAgent || '';
   var gmapsUrl, gmapsTarget;
   if (/Android/i.test(ua)) {
-    gmapsUrl = 'geo:0,0?q=' + encodeURIComponent(ADDR);
+    gmapsUrl = 'geo:' + COORDS + '?q=' + COORDS + '(' + encodeURIComponent('Duo Tim, ' + ADDR) + ')';
     gmapsTarget = '_self';
   } else if (/iPhone|iPad|iPod/i.test(ua)) {
-    gmapsUrl = 'https://maps.google.com/?q=' + encodeURIComponent(ADDR);
+    gmapsUrl = 'https://maps.google.com/?q=' + COORDS;
     gmapsTarget = '_blank';
   } else {
-    gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ADDR);
+    gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + COORDS;
     gmapsTarget = '_blank';
   }
   var gmapsLinks = document.querySelectorAll('[data-gmaps]');
