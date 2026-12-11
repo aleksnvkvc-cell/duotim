@@ -7,9 +7,12 @@ load.addEventListener('click',async()=>{
   try{
     const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
     const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-    const scene=new T.Scene();scene.background=new T.Color(0x485463);
+    const {setupRealism,roundedBox}=await import('./three-realism.js?v=1');
+    const scene=new T.Scene();scene.background=new T.Color(0x25282c);
+    const disposeStudio=setupRealism(T,renderer,scene,{groundY:-1.9});
+    window.addEventListener('pagehide',disposeStudio,{once:true});
     const camera=new T.PerspectiveCamera(38,1,.1,100);camera.position.set(5,3,8);camera.lookAt(0,0,0);
-    const light=new T.DirectionalLight(0xffffff,3);light.position.set(4,5,6);scene.add(light,new T.HemisphereLight(0xffffff,0x344466,2));
+
     turn=new T.Group();scene.add(turn);turn.rotation.y=.25;
     let hinges=[];
     draw=()=>{if(view.hidden)return;const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.zoom=Math.min(1,camera.aspect);camera.updateProjectionMatrix();renderer.render(scene,camera);};
@@ -19,10 +22,10 @@ load.addEventListener('click',async()=>{
       const materials=new Set();turn.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)materials.add(o.material);});materials.forEach(m=>m.dispose());turn.clear();hinges=[];opened=false;
       const rawW=Math.max(30,Math.min(400,+value('kW')||100)),rawH=Math.max(30,Math.min(300,+value('kH')||100)),scale=3.5/Math.max(rawW,rawH),w=rawW*scale,h=rawH*scale;
       const t=Math.min(w,h)*.065,alu=value('kMat')==='ALU',color=value('kBoja');
-      const frame=new T.MeshStandardMaterial({color,metalness:alu ? .55 : .08,roughness:alu ? .35 : .65});
-      const glass=new T.MeshStandardMaterial({color:0x90b9ce,transparent:true,opacity:.55,roughness:.15});
+      const frame=new T.MeshStandardMaterial({color,metalness:alu ? .75 : 0,roughness:alu ? .27 : .32,envMapIntensity:.8});
+      const glass=new T.MeshPhysicalMaterial({color:0xe6f3f7,roughness:.055,transmission:.88,thickness:.04,ior:1.5,envMapIntensity:1.3,clearcoat:1,side:T.DoubleSide});
       const metal=new T.MeshStandardMaterial({color:0x9ba2a8,metalness:.7,roughness:.3});
-      const box=(parent,mat,a,b,c,x,y,z=0)=>{const m=new T.Mesh(new T.BoxGeometry(Math.max(.001,a),Math.max(.001,b),c),mat);m.position.set(x,y,z);parent.add(m);};
+      const box=(parent,mat,a,b,c,x,y,z=0)=>{const m=new T.Mesh(roundedBox(T,Math.max(.001,a),Math.max(.001,b),c),mat);m.position.set(x,y,z);m.castShadow=mat!==glass;m.receiveShadow=true;parent.add(m);};
       const depth=alu ? .16 : .23;
       for(const sign of [-1,1]){box(turn,frame,t,h,depth,sign*(w-t)/2,0);box(turn,frame,w,t,depth,0,sign*(h-t)/2);}
       const type=value('kVrsta'),gar=type==='Garažna vrata',door=type==='Vrata';
@@ -50,8 +53,7 @@ load.addEventListener('click',async()=>{
     $('model-action').addEventListener('click',()=>{opened=!opened;hinges.forEach(({g,dir,tilt})=>{g.rotation.y=opened&&!tilt?dir*1.05:0;g.rotation.x=opened&&tilt?-.22:0;});$('model-action').setAttribute('aria-pressed',String(opened));draw();});
     $('model-rotate').addEventListener('click',()=>{turn.rotation.y+=Math.PI/4;draw();});
     $('model-2d').addEventListener('click',()=>{view.hidden=true;svg.style.display='';load.hidden=false;for(const id of ['model-action','model-rotate','model-2d'])$(id).hidden=true;});
-    let x=null;const canvas=renderer.domElement;canvas.style.touchAction='pan-y';canvas.style.width='100%';canvas.style.height='100%';
-    canvas.addEventListener('pointerdown',e=>{x=e.clientX;canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(x===null)return;turn.rotation.y+=(e.clientX-x)*.012;x=e.clientX;draw();});canvas.addEventListener('lostpointercapture',()=>x=null);
+    const canvas=renderer.domElement;canvas.style.width='100%';canvas.style.height='100%';
     view.append(canvas);view.hidden=false;svg.style.display='none';load.hidden=true;for(const id of ['model-action','model-rotate','model-2d'])$(id).hidden=false;
     $('konf').addEventListener('input',refresh);$('konf').addEventListener('change',refresh);new ResizeObserver(draw).observe(view);initialized=true;refresh();status.textContent='Ilustrativni 3D prikaz; nije proizvodni nacrt.';
   }catch(e){view.hidden=true;svg.style.display='';load.hidden=false;status.textContent='3D nije dostupan. Koristite 2D crtež.';}finally{load.disabled=false;}
