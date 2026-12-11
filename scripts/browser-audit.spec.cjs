@@ -76,3 +76,24 @@ test('hero Three.js opens and rotates the window',async()=>{
  await expect(page.locator('#hero-three-open')).toHaveAttribute('aria-pressed','false');
  }finally{await browser.close();}
 });
+
+test('Three.js controls are present across the website',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const name of ['index','usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
+ await page.goto('http://localhost:8765/'+name+'.html');
+ await expect(page.locator('#hero-three-view')).toHaveCount(1);
+ await expect(page.locator('#hero-three-load')).toBeVisible();
+ await expect(page.locator('#hero-three-controls')).toBeHidden();
+ }
+});
+
+test('Three.js loads automatically on a secondary page',async()=>{
+ const {chromium}=require('@playwright/test');
+ const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+ await page.goto('http://localhost:8765/katalog.html');
+ await expect(page.locator('#hero-three-view canvas')).toBeVisible({timeout:30000});
+ await expect(page.locator('#hero-three-load')).toBeHidden();
+ }finally{await browser.close();}
+});

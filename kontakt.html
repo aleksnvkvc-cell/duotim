@@ -148,7 +148,7 @@
 #konf .konf-draw [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="assets/theme.css?v=1">
-<link rel="stylesheet" href="assets/premium-ui.css?v=20261211-fit-screen">
+<link rel="stylesheet" href="assets/premium-ui.css?v=20261211-three-site">
 </head>
 <body>
 
@@ -206,10 +206,10 @@
 <main>
 
   <section class="page-head photo-heading photo-heading--door">
-    <div class="wrap">
+    <div class="wrap"><div class="page-three-grid"><div>
       <h1 class="page-title">Kontakt i upit za stolariju</h1>
       <p class="lead">Pozovite nas, pošaljite poruku ili svratite na adresu.</p>
-    </div>
+    </div><div class="hero-three"><div id="hero-three-view"><button id="hero-three-load" type="button">🪟 Prikaži prozor u 3D</button></div><div id="hero-three-controls" hidden><button id="hero-three-open" type="button" aria-pressed="false">🪟 Otvori krila</button><button id="hero-three-turn" type="button">↻ Rotiraj</button></div><p id="hero-three-status" role="status">Ilustrativni 3D prikaz prozora.</p><p class="hero-three-note">Ilustrativni model; nije proizvodni nacrt.</p></div></div></div>
   </section>
 
   <section class="block">
@@ -575,5 +575,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/premium-ui.js?v=1"></script>
 <script defer src="assets/screen-sections.js?v=1"></script>
+<script type="module" src="assets/hero-three.js?v=2"></script>
 </body>
 </html>

@@ -186,14 +186,22 @@ main .catalog-group:not([hidden]),
 }
 
 /* Three.js product demonstration, with an accessible static fallback. */
-.arch-home .hero-three {margin-bottom:18px;}
-.arch-home #hero-three-view {position:relative;height:clamp(170px,25svh,230px);display:grid;place-items:center;}
-.arch-home #hero-three-view canvas {display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;}
-.arch-home #hero-three-controls {display:flex;gap:8px;flex-wrap:wrap;}
-.arch-home #hero-three-controls[hidden] {display:none;}
-.arch-home .hero-three button {min-height:44px;padding:8px 12px;border:1px solid #c9cbd0;background:rgba(20,24,28,.6);color:#fff;font:600 14px var(--font-ui);cursor:pointer;}
-.arch-home .hero-three button[hidden] {display:none;}
-.arch-home .hero-three button:disabled {cursor:wait;}
-.arch-home #hero-three-status,.arch-home .hero-three-note {font-size:12px;line-height:1.4;color:#e4e7eb;margin-top:6px;}
-@media(max-width:720px){.arch-home .hero-three {margin-bottom:16px;}.arch-home #hero-three-view {height:190px;}}
-@media print{.arch-home .hero-three{display:none;}}
+.hero-three {margin-bottom:18px;}
+#hero-three-view {position:relative;height:clamp(170px,25svh,230px);display:grid;place-items:center;}
+#hero-three-view canvas {display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;}
+#hero-three-controls {display:flex;gap:8px;flex-wrap:wrap;}
+#hero-three-controls[hidden] {display:none;}
+.hero-three button {min-height:44px;padding:8px 12px;border:1px solid #c9cbd0;background:rgba(20,24,28,.6);color:#fff;font:600 14px var(--font-ui);cursor:pointer;}
+.hero-three button[hidden] {display:none;}
+.hero-three button:disabled {cursor:wait;}
+#hero-three-status,.hero-three-note {font-size:12px;line-height:1.4;color:#e4e7eb;margin-top:6px;}
+@media(max-width:720px){.hero-three {margin-bottom:16px;}#hero-three-view {height:190px;}}
+@media print{.hero-three{display:none;}}
+
+.page-three-grid {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;}
+.page-head .hero-three {color:var(--text);margin:0;}
+.page-head #hero-three-view {height:clamp(190px,30svh,290px);}
+.page-head .hero-three button {background:#25282c;color:#fff;border-color:#a1a5aa;}
+.page-head #hero-three-status,.page-head .hero-three-note {color:var(--muted);}
+.photo-heading .hero-three #hero-three-status,.photo-heading .hero-three .hero-three-note {color:#f0f2f4;}
+@media(max-width:720px){.page-three-grid {grid-template-columns:1fr;}.page-head #hero-three-view {height:190px;}}

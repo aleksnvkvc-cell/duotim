@@ -92,7 +92,7 @@ main.catalog-page + .lb img{border-radius:0}
 </style>
 <link rel="stylesheet" href="assets/architecture.css?v=20261129-font">
 <link rel="stylesheet" href="assets/theme.css?v=1">
-<link rel="stylesheet" href="assets/premium-ui.css?v=20261211-fit-screen">
+<link rel="stylesheet" href="assets/premium-ui.css?v=20261211-three-site">
 </head>
 <body>
 
@@ -150,7 +150,7 @@ main.catalog-page + .lb img{border-radius:0}
 <main class="catalog-page">
 
   <section class="page-head photo-heading photo-heading--garage">
-    <div class="wrap">
+    <div class="wrap"><div class="page-three-grid"><div>
       <h1 class="page-title">Katalog stolarije po meri</h1>
       <p class="lead">Pogledajte modele prozora i vrata iz kataloga, kao i vrste komarnika i zavesa. Izaberite sliku za veći prikaz. Tačan izgled, dimenzije i okov potvrđujemo pri izradi ponude.</p>
       <div id="boje" role="region" aria-labelledby="profili-katalog-naslov" style="margin:24px 0 16px">
@@ -158,7 +158,7 @@ main.catalog-page + .lb img{border-radius:0}
       
       </div>
       
-    </div>
+    </div><div class="hero-three"><div id="hero-three-view"><button id="hero-three-load" type="button">🪟 Prikaži prozor u 3D</button></div><div id="hero-three-controls" hidden><button id="hero-three-open" type="button" aria-pressed="false">🪟 Otvori krila</button><button id="hero-three-turn" type="button">↻ Rotiraj</button></div><p id="hero-three-status" role="status">Ilustrativni 3D prikaz prozora.</p><p class="hero-three-note">Ilustrativni model; nije proizvodni nacrt.</p></div></div></div>
   </section>
 
   
@@ -427,5 +427,6 @@ main.catalog-page + .lb img{border-radius:0}
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/premium-ui.js?v=1"></script>
 <script defer src="assets/screen-sections.js?v=1"></script>
+<script type="module" src="assets/hero-three.js?v=2"></script>
 </body>
 </html>

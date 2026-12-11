@@ -53,5 +53,5 @@ async function start(){
 }
 load.addEventListener('click',start);
 if(!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();start();}},{threshold:.1});observer.observe(host);
+ const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();start();}},{rootMargin:'150px',threshold:0});observer.observe(host);
 }
