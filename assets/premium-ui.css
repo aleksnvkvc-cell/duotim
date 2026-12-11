@@ -112,3 +112,14 @@ main .catalog-group:not([hidden]),
 .arch-home .closing-contacts a {text-underline-offset:4px;}
 .arch-home .closing-map {display:inline-block;margin-top:16px;padding-block:10px;font-weight:700;}
 @media(max-width:720px){.arch-home .contact-grid {grid-template-columns:1fr;}}
+
+.arch-home .quote-demo {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);border-top:1px solid currentColor;padding-top:32px;}
+.arch-home .quote-demo h3 {font-size:26px;line-height:1.2;}
+.arch-home .quote-demo-fields {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;}
+.arch-home .quote-demo label {display:grid;gap:6px;font-weight:600;}
+.arch-home .quote-demo :is(input,select) {width:100%;min-width:0;min-height:46px;padding:10px;border:1px solid #555;background:#fff;color:#25282c;font:inherit;border-radius:0;}
+.arch-home .quote-demo-note {font-size:14px;}
+.arch-home .quote-demo-message {border-left:2px solid currentColor;padding-left:24px;}
+#quote-demo-text {white-space:pre-line;overflow-wrap:anywhere;}
+#quote-demo-status {font-weight:700;}
+@media(max-width:720px){.arch-home .quote-demo {grid-template-columns:1fr;}.arch-home .quote-demo-message {border-left:0;border-top:1px solid currentColor;padding:24px 0 0;}}
