@@ -100,3 +100,6 @@ main .catalog-group:not([hidden]),
  main > section:not(.arch-hero):not([hidden]),main .catalog-group:not([hidden]),
  .arch-home .fph-works,.arch-home .fph-header {min-height:0;}
 }
+
+/* Keep the closing contact invitation compact. */
+.arch-home > .contact-strip {min-height:0;}
