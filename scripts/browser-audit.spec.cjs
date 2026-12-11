@@ -32,3 +32,12 @@ test('contact edit delete and validation',async({page})=>{
  await expect(page.locator('#kList li')).toHaveCount(0);
  await expect(page.locator('textarea[name=poruka]')).toHaveValue('');
 });
+
+test('homepage sections fit a desktop screen',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('http://localhost:8765/index.html');
+ await page.locator('script[src*="screen-sections"]').waitFor({state:'attached'});
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.style.getPropertyValue('--section-screen'))).not.toBe('');
+ const sizes=await page.locator('main.arch-home > section:not(.arch-hero), .arch-home .fph-works').evaluateAll(nodes=>nodes.map(el=>({section:el.getAttribute('aria-labelledby')||el.className,height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height})));
+ for(const size of sizes){expect(size.height,size.section).toBeGreaterThanOrEqual(size.available-2);expect(size.height,size.section).toBeLessThanOrEqual(size.available+2);}
+});

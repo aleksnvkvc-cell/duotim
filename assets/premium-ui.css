@@ -133,3 +133,23 @@ main .catalog-group:not([hidden]),
 .arch-home .calculator-video video {display:block;width:100%;height:auto;max-height:55svh;background:#25282c;object-fit:contain;}
 .arch-home .calculator-video figcaption {padding-top:10px;font-size:14px;line-height:1.5;}
 @media(max-width:720px){.arch-home .closing-video-heading {display:block;}.arch-home .closing-video-heading .btn {margin-top:18px;}.arch-home .calculator-video video {max-height:none;}}
+
+/* Keep each visible homepage stage within the available screen on roomy displays. */
+.arch-home .fph-header {min-height:var(--hero-screen,calc(100svh - 235px));}
+.arch-home > :is(.section,.contact-strip) {padding-block:clamp(24px,4svh,40px);}
+.arch-home .fph-works {padding-block:24px;}
+.arch-home .fph-bar {margin-top:0;}
+.arch-home .closing-contacts p {margin-top:12px;line-height:1.5;}
+.arch-home .closing-mini-map {height:clamp(130px,20svh,180px);margin-top:16px;}
+.arch-home .closing-contacts {padding-top:16px;}
+.arch-home .closing-map {margin-top:8px;}
+.arch-home .calculator-video video {max-height:calc(var(--section-screen) - 220px);}
+@media(min-width:1000px){
+ .arch-home .offering .offer img {height:clamp(90px,16svh,160px);object-fit:cover;}
+ .arch-home .profile-detail img {height:clamp(220px,40svh,340px);}
+ .arch-home .fph-visual img {height:clamp(220px,48svh,460px);}
+}
+@media(max-width:720px){
+ .arch-home .calculator-video video {max-height:none;}
+ .arch-home .fph-header {min-height:var(--hero-screen,calc(100svh - 220px));}
+}
