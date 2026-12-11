@@ -101,5 +101,14 @@ main .catalog-group:not([hidden]),
  .arch-home .fph-works,.arch-home .fph-header {min-height:0;}
 }
 
-/* Keep the closing contact invitation compact. */
-.arch-home > .contact-strip {min-height:0;}
+/* A full closing section with practical contact and measurement details. */
+.arch-home > .contact-strip {padding-block:clamp(40px,7vw,96px);}
+.arch-home .contact-grid {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);}
+.arch-home .contact-kicker {font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;}
+.arch-home .contact-strip .btn {margin-top:28px;}
+.arch-home .closing-contacts {border-top:2px solid currentColor;padding-top:24px;overflow-wrap:anywhere;}
+.arch-home .closing-contacts h3 {font-size:clamp(23px,2.5vw,32px);line-height:1.2;}
+.arch-home .closing-contacts p {margin-top:20px;line-height:1.8;}
+.arch-home .closing-contacts a {text-underline-offset:4px;}
+.arch-home .closing-map {display:inline-block;margin-top:16px;padding-block:10px;font-weight:700;}
+@media(max-width:720px){.arch-home .contact-grid {grid-template-columns:1fr;}}
