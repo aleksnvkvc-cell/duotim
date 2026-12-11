@@ -153,3 +153,24 @@ main .catalog-group:not([hidden]),
  .arch-home .calculator-video video {max-height:none;}
  .arch-home .fph-header {min-height:var(--hero-screen,calc(100svh - 220px));}
 }
+
+/* Closing contact and video stages each occupy one available screen. */
+.arch-home > .contact-strip {min-height:var(--section-screen);}
+.arch-home .closing-video .calculator-video video {max-height:calc(var(--section-screen) - 240px);}
+@media(max-width:720px){
+ .arch-home > .contact-strip {padding-block:20px;}
+ .arch-home .contact-grid {gap:14px;}
+ .arch-home .contact-strip h2 {font-size:32px;line-height:1.05;}
+ .arch-home .contact-strip p {font-size:14px;line-height:1.4;margin-top:8px;}
+ .arch-home .contact-kicker {margin-bottom:10px;font-size:12px;}
+ .arch-home .contact-strip .btn {margin-top:14px;min-height:44px;padding:10px 14px;font-size:14px;}
+ .arch-home .closing-contacts {padding-top:12px;}
+ .arch-home .closing-contacts h3 {font-size:20px;}
+ .arch-home .closing-contacts p {margin-top:8px;line-height:1.4;}
+ .arch-home .closing-mini-map {height:120px;margin-top:12px;}
+ .arch-home .closing-map {margin-top:4px;padding-block:8px;min-height:44px;}
+ .arch-home .closing-video-heading {margin-bottom:16px;}
+ .arch-home .closing-video .calculator-video video {max-height:calc(var(--section-screen) - 280px);}
+ .arch-home .calculator-video figcaption {font-size:12px;line-height:1.4;}
+}
+@media print{.arch-home > .contact-strip{min-height:0;}}
