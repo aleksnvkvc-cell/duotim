@@ -123,3 +123,6 @@ main .catalog-group:not([hidden]),
 #quote-demo-text {white-space:pre-line;overflow-wrap:anywhere;}
 #quote-demo-status {font-weight:700;}
 @media(max-width:720px){.arch-home .quote-demo {grid-template-columns:1fr;}.arch-home .quote-demo-message {border-left:0;border-top:1px solid currentColor;padding:24px 0 0;}}
+
+.arch-home .closing-mini-map {display:block;width:100%;height:220px;border:0;margin-top:22px;}
+.arch-home .quote-demo-message .btn {white-space:normal;text-align:center;max-width:100%;}
