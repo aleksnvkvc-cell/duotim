@@ -174,3 +174,13 @@ main .catalog-group:not([hidden]),
  .arch-home .calculator-video figcaption {font-size:12px;line-height:1.4;}
 }
 @media print{.arch-home > .contact-strip{min-height:0;}}
+
+/* One clear next step closes the homepage. */
+.arch-home .closing-simple-grid {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;}
+.arch-home .closing-simple p {max-width:40ch;}
+.arch-home .closing-simple .calculator-video {width:100%;margin:0;min-width:0;}
+.arch-home .closing-simple .calculator-video video {max-height:calc(var(--section-screen) - 130px);}
+@media(max-width:720px){
+ .arch-home .closing-simple-grid {grid-template-columns:1fr;gap:24px;}
+ .arch-home .closing-simple .calculator-video video {max-height:calc(var(--section-screen) - 280px);}
+}

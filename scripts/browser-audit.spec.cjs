@@ -42,11 +42,11 @@ test('homepage sections fit a desktop screen',async({page})=>{
  for(const size of sizes){expect(size.height,size.section).toBeGreaterThanOrEqual(size.available-2);expect(size.height,size.section).toBeLessThanOrEqual(size.available+2);}
 });
 
-for(const width of [360,768,1440]) test('closing stages use two screens at '+width,async({page})=>{
+for(const width of [360,768,1440]) test('closing stage fits one screen at '+width,async({page})=>{
  await page.setViewportSize({width,height:900});
  await page.goto('http://localhost:8765/index.html');
  await expect.poll(()=>page.evaluate(()=>document.documentElement.style.getPropertyValue('--section-screen'))).not.toBe('');
  const sizes=await page.locator('.arch-home > .contact-strip').evaluateAll(nodes=>nodes.map(el=>({height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height})));
- expect(sizes).toHaveLength(2);
+ expect(sizes).toHaveLength(1);
  for(const size of sizes) expect(size.height).toBeLessThanOrEqual(size.available+2);
 });
