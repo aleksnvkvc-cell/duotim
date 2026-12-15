@@ -1,60 +1,50 @@
-/* Universal Duo Tim brushed-metal finish, shared by every public page. */
-:root {
+/* Universal Duo Tim theme: graphite brushed metal, with a silver logo band. */
+:root,:root[data-theme="light"],:root[data-theme="dark"] {
+ --bg:#25282c;--surface:#303439;--text:#f5f5f3;--muted:#c9cbd0;
+ --line:#777e86;--accent:#fbb400;--accent-ink:#fbb400;--accent-detail:#fbb400;
+ --accent-text:#1d2022;--field-border:#a1a5aa;--footer-bg:#1b1e21;
+ --nav-bg:#c5c7c9;--nav-link:#202326;
  --metal-grain:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.025) 1px 2px,transparent 2px 4px);
- --metal-content:linear-gradient(115deg,#d4d8dc 0%,#e8ebee 42%,#cbd0d5 100%);
+ --metal-content:linear-gradient(rgba(29,32,36,.69),rgba(29,32,36,.69)),url('hero-brushed-metal.webp');
  --metal-silver:linear-gradient(100deg,#b6b9bc 0%,#dedfe0 45%,#c5c7c9 100%);
- --metal-plain:#e3e6ea;
 }
-:root[data-theme="dark"] {
- --metal-content:linear-gradient(115deg,#25282c 0%,#393e44 42%,#25282c 100%);
- --metal-plain:#25282c;
-}
-:root[data-theme] body {
- background-color:var(--bg);background-image:var(--metal-grain),var(--metal-content);
-}
+:root[data-theme] body,
 :root[data-theme] main,
 :root[data-theme] main.arch-home,
 :root[data-theme] main.catalog-page {
- background-color:var(--bg);background-image:var(--metal-grain),var(--metal-content);
+ background-color:#25282c;background-image:var(--metal-grain),var(--metal-content);
+ background-position:center;background-size:auto,cover,cover;color:#f5f5f3;
 }
-:root[data-theme] body > header {
+:root[data-theme] main.arch-home {
+ --bg:#25282c;--ink:#f5f5f3;--muted:#c9cbd0;--deep:#1b1e21;
+ --surface:#303439;--line:#777e86;--gold:#fbb400;color-scheme:dark;
+}
+:root[data-theme] body > header,
+:root[data-theme] .arch-home .identity {
  background-color:#c5c7c9;background-image:var(--metal-grain),var(--metal-silver);
+ background-position:center;background-size:auto,cover;
 }
-:root[data-theme] .arch-home .fph-header::before {
- background-color:#c5c7c9;background-image:var(--metal-grain),var(--metal-silver);
- background-size:auto,cover;background-position:center;
-}
-:root[data-theme] .arch-home .fph-header h1,
-:root[data-theme] .arch-home .fph-header .lead {color:#22282f;}
-:root[data-theme] .arch-home .fph-header h1 .accent,
-:root[data-theme] .arch-home .fph-header .eyebrow {color:#755300;}
-:root[data-theme] .arch-home .fph-header .eyebrow::before {background:#a67500;}
+:root[data-theme] .arch-home .identity {animation:none;}
+:root[data-theme] .arch-home .identity img {filter:none;}
+/* The photographic home hero is supplied by premium-ui.css without theme overrides. */
 :root[data-theme] .arch-home .fph-header .btn-secondary {
- color:#22282f;border-color:#555f69;background:rgba(255,255,255,.25);
+ color:#fff;border-color:#c9cbd0;background:rgba(20,24,28,.5);
 }
-:root[data-theme] .arch-home .fph-header :is(a,button):focus-visible {
- outline-color:#654b00;
-}
-/* Continue the shared brushed-metal finish through featured work. */
-:root[data-theme] .arch-home .fph-works {
- background-color:var(--bg);background-image:var(--metal-grain),var(--metal-content);
-}
-/* Existing secondary-page hero layout and imagery remain in place under a silver finish. */
-:root[data-theme] main .page-head {
- background-color:#c5c7c9;
- background-image:var(--metal-grain),var(--metal-silver);
- color:#22282f;
-}
+:root[data-theme] .arch-home .fph-works,
+:root[data-theme] main .page-head,
 :root[data-theme] main .page-head.photo-heading {
- background-image:var(--metal-grain),linear-gradient(100deg,rgba(182,185,188,.96),rgba(222,223,224,.92) 45%,rgba(197,199,201,.90)),var(--heading-photo);
- background-size:auto,cover,cover;
+ background-color:#25282c;background-image:var(--metal-grain),var(--metal-content);
+ background-position:center;background-size:auto,cover,cover;color:#f5f5f3;
 }
 :root[data-theme] main .page-head .page-title,
-:root[data-theme] main .page-head :is(p,.sub) {color:#22282f;text-shadow:none;}
-:root[data-theme] main .page-head a {color:#654b00;}
-:root[data-theme] main .page-head :focus-visible {outline-color:#654b00;}
+:root[data-theme] main .page-head :is(p,.sub) {color:#f5f5f3;text-shadow:none;}
+:root[data-theme] main .page-head a {color:#fbb400;}
+:root[data-theme] main .page-head :focus-visible {outline-color:#fbb400;}
+:root[data-theme] .arch-home .btn-secondary {color:#f5f5f3;border-color:#a1a5aa;}
+:root[data-theme] body > footer,
+:root[data-theme] body > footer .social a {color:#c9cbd0;background-color:#1b1e21;}
 @media print {
- :root[data-theme] body,:root[data-theme] main,
- :root[data-theme] .arch-home .fph-header::before,
- :root[data-theme] main .page-head {background:#fff;color:#22282f;}
+ :root[data-theme] body,:root[data-theme] main,:root[data-theme] main .page-head {
+ background:#fff;color:#22282f;
+ }
 }
