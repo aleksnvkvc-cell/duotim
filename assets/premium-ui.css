@@ -242,3 +242,22 @@ main .catalog-group:not([hidden]),
  .arch-home .offering .offer {grid-template-columns:100px minmax(0,1fr);}
  .arch-home .offering .offer img.offer-photo {max-height:135px;}
 }
+
+/* Main project photograph with three smaller work previews to its right. */
+.arch-home .fph-display {display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.28fr);gap:24px;align-items:center;margin-top:16px;}
+.arch-home .fph-panels {min-width:0;margin-top:0;}
+.arch-home .fph-display .fph-panel {grid-template-columns:1fr;gap:16px;}
+.arch-home .fph-display .fph-visual img {height:clamp(220px,38svh,360px);}
+.arch-home .fph-display .fph-info h3 {font-size:clamp(27px,2.8vw,38px);}
+.arch-home .fph-display .fph-meta {margin-bottom:6px;}
+.arch-home .fph-display .fph-summary {margin:8px 0 12px;max-width:65ch;}
+.arch-home .fph-thumbnails {display:grid;gap:14px;}
+.arch-home .fph-thumbnails button {display:block;width:100%;padding:0;background:transparent;border:1px solid var(--line);cursor:pointer;}
+.arch-home .fph-thumbnails button[aria-pressed="true"] {border-color:#fbb400;}
+.arch-home .fph-thumbnails img {display:block;width:100%;height:clamp(80px,15svh,135px);object-fit:contain;}
+@media(max-width:720px){
+ .arch-home .fph-display {grid-template-columns:1fr;gap:18px;}
+ .arch-home .fph-thumbnails {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+ .arch-home .fph-thumbnails img {height:100px;}
+ .arch-home .fph-display .fph-visual img {height:clamp(200px,60vw,320px);}
+}
