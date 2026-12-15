@@ -213,3 +213,32 @@ main .catalog-group:not([hidden]),
 }
 @media(max-width:1000px){.arch-home .offering {column-count:2;column-gap:24px;}}
 @media(max-width:560px){.arch-home .offering {column-count:1;}.arch-home .offering .offer {margin-bottom:28px;}}
+
+/* Six open product rows fit one desktop screen; photographs keep their proportions. */
+.arch-home .offering {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ column-count:auto;gap:18px 36px;
+}
+.arch-home .offering .offer {
+ display:grid;grid-template-columns:minmax(80px,148px) minmax(0,1fr);
+ grid-template-rows:auto auto;column-gap:20px;row-gap:6px;
+ align-content:center;align-items:center;margin:0;padding:0;min-height:0;
+}
+.arch-home .offering .offer img.offer-photo {
+ grid-column:1;grid-row:1/3;justify-self:center;align-self:center;
+ width:auto;height:auto;max-width:100%;
+ max-height:clamp(90px,calc((var(--section-screen) - 260px)/3),200px);
+ margin:0;object-fit:contain;
+}
+.arch-home .offering .offer h3 {grid-column:2;margin:0;font-size:clamp(19px,1.65vw,23px);align-self:end;}
+.arch-home .offering .offer p {grid-column:2;margin:0;align-self:start;}
+@media(max-width:1000px){
+ .arch-home .offering {gap:18px 24px;}
+ .arch-home .offering .offer {grid-template-columns:90px minmax(0,1fr);column-gap:14px;}
+ .arch-home .offering .offer img.offer-photo {max-height:150px;}
+}
+@media(max-width:720px){
+ .arch-home .offering {grid-template-columns:1fr;gap:20px;}
+ .arch-home .offering .offer {grid-template-columns:100px minmax(0,1fr);}
+ .arch-home .offering .offer img.offer-photo {max-height:135px;}
+}
