@@ -35,9 +35,9 @@
 :root[data-theme] .arch-home .fph-header :is(a,button):focus-visible {
  outline-color:#654b00;
 }
-/* Preserve the approved work section below the hero, including its plain surface. */
+/* Continue the shared brushed-metal finish through featured work. */
 :root[data-theme] .arch-home .fph-works {
- background:var(--metal-plain);
+ background-color:var(--bg);background-image:var(--metal-grain),var(--metal-content);
 }
 /* Existing secondary-page hero layout and imagery remain in place under a silver finish. */
 :root[data-theme] main .page-head {
