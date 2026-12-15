@@ -184,3 +184,13 @@ main .catalog-group:not([hidden]),
  .arch-home .closing-simple-grid {grid-template-columns:1fr;gap:24px;}
  .arch-home .closing-simple .calculator-video video {max-height:calc(var(--section-screen) - 280px);}
 }
+
+/* Gold halftone triangle: largest dots at the bottom-left corner. */
+.arch-home .fph-header::after {
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ left:calc((100% - 100vw)/2);bottom:2px;
+ width:clamp(140px,22vw,310px);aspect-ratio:1;
+ background:url('hero-gold-dots.svg') left bottom/contain no-repeat;
+}
+@media(max-width:720px){.arch-home .fph-header::after {width:135px;opacity:.75;}}
+@media print{.arch-home .fph-header::after {display:none;}}
