@@ -38,7 +38,7 @@ test('homepage sections fit a desktop screen',async({page})=>{
  await page.goto('http://localhost:8765/index.html');
  await page.locator('script[src*="screen-sections"]').waitFor({state:'attached'});
  await expect.poll(()=>page.evaluate(()=>document.documentElement.style.getPropertyValue('--section-screen'))).not.toBe('');
- const sizes=await page.locator('main.arch-home > section:not(.arch-hero), .arch-home .fph-works').evaluateAll(nodes=>nodes.map(el=>({section:el.getAttribute('aria-labelledby')||el.className,height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height})));
+ const sizes=await page.locator('main.arch-home > section:not(.arch-hero):not([aria-labelledby="offer"]), .arch-home .fph-works').evaluateAll(nodes=>nodes.map(el=>({section:el.getAttribute('aria-labelledby')||el.className,height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height})));
  for(const size of sizes){expect(size.height,size.section).toBeGreaterThanOrEqual(size.available-2);expect(size.height,size.section).toBeLessThanOrEqual(size.available+2);}
 });
 
@@ -49,4 +49,16 @@ for(const width of [360,768,1440]) test('closing stage fits one screen at '+widt
  const sizes=await page.locator('.arch-home > .contact-strip').evaluateAll(nodes=>nodes.map(el=>({height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height})));
  expect(sizes).toHaveLength(1);
  for(const size of sizes) expect(size.height).toBeLessThanOrEqual(size.available+2);
+});
+
+test('offer photos preserve intrinsic proportions',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('http://localhost:8765/index.html');
+ const images=page.locator('.offering .offer-photo');
+ for(const image of await images.all()){
+ await image.scrollIntoViewIfNeeded();
+ await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ const values=await image.evaluate(img=>({actual:img.clientWidth/img.clientHeight,natural:img.naturalWidth/img.naturalHeight}));
+ expect(Math.abs(values.actual-values.natural)).toBeLessThan(.02);
+ }
 });

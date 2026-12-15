@@ -194,3 +194,22 @@ main .catalog-group:not([hidden]),
 }
 @media(max-width:720px){.arch-home .fph-header::after {width:135px;opacity:.75;}}
 @media print{.arch-home .fph-header::after {display:none;}}
+
+/* Top-left halftone; natural image proportions in a flowing offer layout. */
+.arch-home .fph-header::after {
+ top:0;bottom:auto;transform:scaleY(-1);transform-origin:center;
+}
+.arch-home .offering {
+ display:block;column-count:3;column-gap:32px;
+}
+.arch-home .offering .offer {
+ display:inline-block;vertical-align:top;width:100%;
+ break-inside:avoid;margin:0 0 30px;padding:0;
+}
+.arch-home .offering .offer img.offer-photo {
+ display:block;width:auto;max-width:100%;height:auto;
+ object-fit:contain;object-position:center;margin:0 auto 16px;
+ background:transparent;border-bottom:0;
+}
+@media(max-width:1000px){.arch-home .offering {column-count:2;column-gap:24px;}}
+@media(max-width:560px){.arch-home .offering {column-count:1;}.arch-home .offering .offer {margin-bottom:28px;}}
