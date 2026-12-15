@@ -48,3 +48,6 @@
  background:#fff;color:#22282f;
  }
 }
+
+/* Catalog product sheets retain their original readable image surface. */
+:root[data-theme] main.catalog-page .catalog-group .catalog-grid img {background:#e3e6ea;mix-blend-mode:normal;}
