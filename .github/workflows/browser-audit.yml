@@ -11,3 +11,4 @@ jobs:
       - run: npm install --no-save @playwright/test
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test scripts/browser-audit.spec.cjs --reporter=list
+      - run: npx playwright test scripts/screen-fit.spec.cjs --reporter=list

@@ -75,6 +75,10 @@
   document.getElementById('kAdd')?.addEventListener('click',()=>requestAnimationFrame(()=>document.getElementById('upit')?.scrollIntoView({block:'start',behavior:'instant'})));
  }
  // Wait for real font metrics; first-screen layout already comes from inline CSS.
- const ready=()=>document.fonts?document.fonts.ready.then(start):start();
+ function ready(){
+  const sheet=document.querySelector('link[href*="-fast.min.css"]');
+  const styles=(!sheet||sheet.media==='all')?Promise.resolve():new Promise(resolve=>{sheet.addEventListener('load',resolve,{once:true});sheet.addEventListener('error',resolve,{once:true});});
+  styles.then(()=>document.fonts?document.fonts.ready:undefined).then(start);
+ }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();
