@@ -1,0 +1,12 @@
+/* Entry-page image delivery: same photographs and finishes, sized for the screen. */
+:root {
+ --metal-content:linear-gradient(rgba(29,32,36,.69),rgba(29,32,36,.69)),image-set(url('fast/brushed-metal.avif') type('image/avif'),url('hero-brushed-metal.webp') type('image/webp'));
+}
+.arch-home .fph-header::before {
+ background-image:linear-gradient(90deg,rgba(20,24,28,.93),rgba(20,24,28,.82) 48%,rgba(20,24,28,.70)),image-set(url('fast/hero-desktop.avif') type('image/avif'),url('fast/hero-desktop.webp') type('image/webp'));
+}
+@media(max-width:720px){
+ .arch-home .fph-header::before {
+  background-image:linear-gradient(90deg,rgba(20,24,28,.93),rgba(20,24,28,.82) 48%,rgba(20,24,28,.70)),image-set(url('fast/hero-mobile.avif') type('image/avif'),url('fast/hero-mobile.webp') type('image/webp'));
+ }
+}

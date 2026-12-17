@@ -74,21 +74,18 @@
   } catch {}
   if (introDisabled) return;
 
-  const started = performance.now();
-  const script = document.createElement('script');
-  script.src = 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js';
-  script.async = true;
-  script.addEventListener('load', () => {
-    if (!window.gsap || preference.matches || performance.now() - started >= 1100 ||
-        window.scrollY >= 24 || document.hidden) return;
-    const nodes = document.querySelectorAll('.fph-header > div, .identity img');
-    const intro = window.gsap.fromTo(nodes, { opacity: .86 }, {
-      opacity: 1, duration: .42, stagger: .065, ease: 'power2.out',
-      clearProps: 'opacity,transform'
+  // The small optional fade uses the browser instead of downloading GSAP.
+  const nodes = document.querySelectorAll('.fph-header > div, .identity img');
+  const animations = [];
+  if (!document.hidden && window.scrollY < 24) {
+    nodes.forEach((node,index) => {
+      if (typeof node.animate !== 'function') return;
+      animations.push(node.animate([{opacity:.86},{opacity:1}], {
+        duration:420,delay:index*65,easing:'cubic-bezier(.2,.7,.3,1)'
+      }));
     });
-    preference.addEventListener('change', event => {
-      if (event.matches) intro.revert();
-    }, { once: true });
+  }
+  preference.addEventListener('change', event => {
+    if (event.matches) animations.forEach(animation => animation.cancel());
   });
-  document.head.appendChild(script);
 })();

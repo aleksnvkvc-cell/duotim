@@ -72,3 +72,21 @@ for(const size of [{width:1280,height:720},{width:1440,height:900}]) test('compl
  const dimensions=await section.evaluate(el=>({height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height}));
  expect(dimensions.height).toBeLessThanOrEqual(dimensions.available+2);
 });
+
+// Deferred styles must not be required to render the real first screen.
+for(const width of [360,1440]) for(const name of ['index','kontakt']) test('critical screen survives delayed styles '+name+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const url='http://localhost:8765/'+name+'.html';
+ const selector='body > header, .arch-home > .identity, .fph-header, main > .page-head';
+ const measure=()=>page.locator(selector).evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};}));
+ await page.goto(url);
+ await page.evaluate(()=>document.fonts.ready);
+ const normal=await measure();
+ await page.route('**/*-fast.min.css*',route=>route.abort());
+ await page.reload();
+ await page.evaluate(()=>document.fonts.ready);
+ await expect(page.locator('h1')).toBeVisible();
+ const critical=await measure();
+ expect(critical.length).toBe(normal.length);
+ critical.forEach((rect,i)=>Object.keys(rect).forEach(key=>expect(Math.abs(rect[key]-normal[i][key]),name+' '+key).toBeLessThan(1)));
+});

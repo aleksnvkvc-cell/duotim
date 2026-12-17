@@ -34,3 +34,5 @@ Use Barlow as the single text font family throughout the site, with weights 400â
 
 ## Optimized entry pages
 The homepage and contact page load generated CSS bundles and self-hosted Barlow fonts. After changing shared styles, run `npm ci && npm run build:styles` and commit both generated `assets/*-fast.min.css` files. Preserve the source CSS files used by other pages. Responsive photo derivatives under `assets/fast` must preserve the approved source photographs and proportions.
+
+Entry bundles also generate inline first-screen styles in index.html and kontakt.html; commit those HTML outputs after rebuilding. Preserve the deferred stylesheet fallback for visitors without JavaScript and the local fonts, and test the first screen when the deferred stylesheet is unavailable. The optional intro fade now uses native Web Animations, avoiding an external animation download.
