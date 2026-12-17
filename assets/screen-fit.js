@@ -6,7 +6,7 @@
  const fits=stage=>{
   const wrap=stage.querySelector(':scope > .wrap');if(!wrap)return stage.scrollHeight<=stage.clientHeight+2;
   const style=getComputedStyle(stage),space=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
-  return wrap.getBoundingClientRect().height<=space+1;
+  return Math.max(wrap.getBoundingClientRect().height,wrap.scrollHeight)<=space-8;
  };
  function controller(host){
   const stage=host.closest('.screen-stage');if(!stage)return;
@@ -45,9 +45,9 @@
  }
  function refresh(){
   if(busy)return;busy=true;
-  const header=document.querySelector('body > header');root.style.setProperty('--screen-header',Math.ceil(header?.getBoundingClientRect().height||0)+'px');
+  const header=document.querySelector('body > header');const headHeight=Math.ceil(header?.getBoundingClientRect().height||0);root.style.setProperty('--screen-header',headHeight+'px');root.style.setProperty('--section-screen',`calc(100svh - ${headHeight}px)`);
   const review=document.getElementById('pregled-stavki'),list=document.getElementById('kList');if(review&&list)review.hidden=!list.children.length;
-  const count=document.getElementById('pripremljene-stavke');if(count&&list)count.textContent=list.children.length?'Pripremljeno stavki: '+list.children.length+'.':'';
+  const count=document.getElementById('pripremljene-stavke');if(count&&list)count.textContent=list.children.length?'Pripremljeno stavki: '+list.children.length+'.':'';const reviewLink=document.querySelector('#konf a[href="#pregled-stavki"]');if(reviewLink&&list)reviewLink.hidden=!list.children.length;
   controllers.forEach(api=>api.rebuild());
   root.dataset.screenFit='ready';busy=false;
  }
@@ -56,8 +56,10 @@
  function hash(){if(location.hash.length<2)return;const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)reveal(el,true);}
  function start(){
   root.classList.add('screen-ready');
+  document.querySelectorAll('[data-screen-collection] img').forEach(image=>{const w=+image.getAttribute('width'),h=+image.getAttribute('height');if(w&&h)image.style.aspectRatio=w+' / '+h;image.addEventListener('load',schedule,{once:true});});
   document.querySelectorAll('[data-screen-collection]').forEach(controller);
   refresh();hash();
+  const sizes=new ResizeObserver(schedule);document.querySelectorAll('.screen-stage > .wrap,body > header').forEach(el=>sizes.observe(el));
   window.addEventListener('resize',schedule);window.addEventListener('hashchange',hash);
   document.querySelectorAll('.faq details').forEach(el=>el.addEventListener('toggle',schedule));
   const config=document.querySelector('#konf .konf-body'),list=document.getElementById('kList');
