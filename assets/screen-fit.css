@@ -149,3 +149,9 @@ html {scroll-padding-top:var(--screen-header);}
 .screen-ready main [id] {scroll-margin-top:0!important;}
 /* Remove legacy decorative overlays from the new open content stages. */
 .screen-ready main .screen-stage::before,.screen-ready main .screen-stage::after {display:none;}
+/* Featured work remains a vertical heading + display, not a flex row. */
+.screen-ready main.arch-home .fph-works.screen-stage {display:block;align-content:center;}
+@media(max-height:700px) and (max-width:720px){
+ .arch-home .fph-works .fph-visual {height:110px;}
+ .arch-home .fph-works .fph-visual img {max-height:110px;}
+}

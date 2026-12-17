@@ -109,3 +109,11 @@ for(const width of [360,1440]) for(const name of ['index','kontakt']) test('crit
  critical.forEach((rect,i)=>Object.keys(rect).forEach(key=>expect(Math.abs(rect[key]-normal[i][key]),name+' '+key).toBeLessThan(1)));
 });
 
+
+for(const width of [360,1440]) test('featured heading stays above the work display '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('http://localhost:8765/index.html');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const boxes=await page.locator('.fph-works').evaluate(el=>{const bar=el.querySelector('.fph-bar').getBoundingClientRect(),display=el.querySelector('.fph-display').getBoundingClientRect();return {headingBottom:bar.bottom,displayTop:display.top};});
+ expect(boxes.headingBottom).toBeLessThanOrEqual(boxes.displayTop+1);
+});
