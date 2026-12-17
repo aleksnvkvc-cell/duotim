@@ -49,8 +49,21 @@
  }
 }
 
-/* Catalog product sheets retain their original readable image surface. */
-:root[data-theme] main.catalog-page .catalog-group .catalog-grid img {background:#e3e6ea;mix-blend-mode:normal;}
+/* Open catalogue presentation, matching the homepage offer photographs. */
+:root[data-theme] main.catalog-page .catalog-group,
+:root[data-theme] main.catalog-page .catalog-group .catalog-grid,
+:root[data-theme] main.catalog-page .catalog-group .catalog-grid a {
+ background:transparent;border:0;box-shadow:none;
+}
+:root[data-theme] main.catalog-page .catalog-group .catalog-grid a {isolation:auto;}
+:root[data-theme] main.catalog-page .catalog-group .catalog-grid img {
+ background:transparent;mix-blend-mode:normal;border:0;box-shadow:none;
+ mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);
+ mask-composite:intersect;
+}
+@media print {
+ :root[data-theme] main.catalog-page .catalog-group .catalog-grid img {mask-image:none;}
+}
 
 /* Continue the page finish through featured work, without a separate panel. */
 :root[data-theme] .arch-home .fph-works {background:transparent;border:0;box-shadow:none;}
