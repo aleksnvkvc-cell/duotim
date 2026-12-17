@@ -1,7 +1,7 @@
 (()=>{'use strict';
  const root=document.documentElement;
  if(!document.querySelector('main[data-screen-layout]'))return;
- const controllers=[],observed=[];const measured=new WeakMap();let busy=false,frame=0,sequence=0;
+ const controllers=[],observed=[];const measured=new WeakMap();let busy=false,pending=false,initial=true,frame=0,sequence=0;
  const activeItems=host=>[...host.children].filter(el=>!el.hidden&&el.style.display!=='none');
  const fits=stage=>{
   const wrap=stage.querySelector(':scope > .wrap');if(!wrap)return stage.scrollHeight<=stage.clientHeight+2;
@@ -45,13 +45,19 @@
   controllers.push(api);return api;
  }
  function refresh(){
-  if(busy)return;busy=true;
+  if(busy){pending=true;return;}busy=true;
   const header=document.querySelector('body > header');const headHeight=Math.ceil(header?.getBoundingClientRect().height||0);root.style.setProperty('--screen-header',headHeight+'px');root.style.setProperty('--section-screen',`calc(100svh - ${headHeight}px)`);
   const review=document.getElementById('pregled-stavki'),list=document.getElementById('kList');if(review&&list)review.hidden=!list.children.length;
   const count=document.getElementById('pripremljene-stavke');if(count&&list)count.textContent=list.children.length?'Pripremljeno stavki: '+list.children.length+'.':'';const reviewLink=document.querySelector('#konf a[href="#pregled-stavki"]');if(reviewLink&&list)reviewLink.hidden=!list.children.length;
-  controllers.forEach(api=>api.rebuild());
-  observed.forEach(el=>{const box=el.getBoundingClientRect();measured.set(el,{width:box.width,height:box.height});});
-  root.dataset.screenFit='ready';busy=false;
+  let index=0;
+  function step(){
+   if(index<controllers.length){controllers[index++].rebuild();requestAnimationFrame(step);return;}
+   observed.forEach(el=>{const box=el.getBoundingClientRect();measured.set(el,{width:box.width,height:box.height});});
+   root.dataset.screenFit='ready';busy=false;
+   if(initial){initial=false;hash();}
+   if(pending){pending=false;schedule();}
+  }
+  step();
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh);}
  function reveal(el,scroll=false){controllers.forEach(api=>{if(api.host.contains(el))api.reveal(el);});if(scroll)el.closest('.screen-stage')?.scrollIntoView({block:'start',behavior:'instant'});}
@@ -60,7 +66,7 @@
   root.classList.add('screen-ready');
   document.querySelectorAll('[data-screen-collection] img').forEach(image=>{const w=+image.getAttribute('width'),h=+image.getAttribute('height');if(w&&h)image.style.aspectRatio=w+' / '+h;image.addEventListener('load',schedule,{once:true});});
   document.querySelectorAll('[data-screen-collection]').forEach(controller);
-  refresh();hash();
+  refresh();
   const sizes=new ResizeObserver(entries=>{let changed=false;entries.forEach(entry=>{const box=entry.target.getBoundingClientRect(),old=measured.get(entry.target);if(old&&(Math.abs(old.width-box.width)>1||Math.abs(old.height-box.height)>1))changed=true;measured.set(entry.target,{width:box.width,height:box.height});});if(changed)schedule();});document.querySelectorAll('.screen-stage > .wrap,body > header').forEach(el=>{observed.push(el);const box=el.getBoundingClientRect();measured.set(el,{width:box.width,height:box.height});sizes.observe(el);});
   window.addEventListener('resize',schedule);window.addEventListener('hashchange',hash);
   document.querySelectorAll('.faq details').forEach(el=>el.addEventListener('toggle',schedule));
