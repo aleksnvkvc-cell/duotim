@@ -140,3 +140,7 @@ main [id] {scroll-margin-top:calc(var(--screen-header) + 8px);}
 
 #pripremljene-stavke:empty {display:none;}
 #pripremljene-stavke {font-size:14px;line-height:1.4;margin:0;}
+/* Avoid nested scroll containers so the masthead stays attached to the viewport. */
+:root[data-theme],:root[data-theme] body {overflow-x:clip;overflow-y:visible;overflow-anchor:none;}
+.screen-ready main .screen-stage {overflow:visible;}
+.arch-home .arch-hero.fph {padding-bottom:0;}

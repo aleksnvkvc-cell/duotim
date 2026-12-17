@@ -23,6 +23,7 @@
   function render(index){
    page=Math.max(0,Math.min(index,pages.length-1));show(pages[page]||[]);
    status.textContent=(page+1)+' / '+Math.max(1,pages.length);prev.disabled=page===0;next.disabled=page>=pages.length-1;
+   if(document.activeElement===next&&next.disabled&&!prev.disabled)prev.focus({preventScroll:true});else if(document.activeElement===prev&&prev.disabled&&!next.disabled)next.focus({preventScroll:true});
    nav.hidden=pages.length<2;host.dataset.screenPage=String(page+1);host.dataset.screenPages=String(pages.length);
   }
   function rebuild(){
