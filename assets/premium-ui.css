@@ -337,3 +337,21 @@ main .catalog-group:not([hidden]),
  .arch-home .fph-display .fph-visual {grid-column:1;grid-row:1;height:320px;}
  .arch-home .fph-display .fph-visual img {max-height:320px;}
 }
+
+/* Keep the introduction clear of the halftone and align the gallery heading. */
+.arch-home .fph-header .eyebrow {padding-inline-start:clamp(40px,5vw,72px);}
+.arch-home .fph-bar {display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.22fr);gap:32px;align-items:center;}
+.arch-home .fph-bar > a {justify-self:center;text-align:center;white-space:nowrap;}
+/* Let the page's metal finish continue through the work showcase. */
+:root[data-theme] .arch-home .fph-works {background:transparent;border:0;box-shadow:none;}
+.arch-home .fph-panels,.arch-home .fph-panel {background:transparent;border:0;box-shadow:none;}
+/* Feather the catalogue sheets into the finish without recolouring products. */
+.arch-home .offering .offer img.offer-photo {
+ mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);
+ mask-composite:intersect;
+}
+@media(max-width:1000px){.arch-home .fph-bar {grid-template-columns:minmax(0,1fr) 120px;gap:20px;}}
+@media(max-width:720px){
+ .arch-home .fph-header .eyebrow {padding-inline-start:32px;}
+ .arch-home .fph-bar {grid-template-columns:minmax(0,1fr) auto;gap:16px;}
+}
