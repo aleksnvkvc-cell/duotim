@@ -68,3 +68,15 @@
 
 /* Continue the page finish through featured work, without a separate panel. */
 :root[data-theme] .arch-home .fph-works {background:transparent;border:0;box-shadow:none;}
+
+/* Render the approved masthead in HTML so loading scripts cannot shift the hero. */
+:root[data-theme] .flyer-unified-header {position:relative;top:auto;border-bottom:2px solid var(--accent);}
+.flyer-unified-header > .topbar {background:#25272a!important;color:#fff!important;z-index:2;border:0;}
+.flyer-unified-header > .topbar a {color:inherit!important;}
+.flyer-unified-header > .topbar .wrap {padding:5px 0!important;}
+.flyer-unified-header > .bar {height:auto;min-height:48px;justify-content:flex-end;}
+@media(min-width:801px){.flyer-unified-header .bar > nav > ul {gap:clamp(10px,2vw,26px);}}
+@media(max-width:800px){
+ .flyer-unified-header > .topbar .wrap {gap:2px 10px!important;}
+ .flyer-unified-header > .bar {min-height:44px;}
+}

@@ -16,4 +16,5 @@ test('accessibility and runtime diagnostics',async({page})=>{
   }
  }finally{server.kill();fs.writeFileSync('axe-report.json',JSON.stringify(report,null,2));}
  expect(report.flatMap(x=>x.errors)).toEqual([]);
+ expect(report.flatMap(x=>x.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>({page:x.page,...v})))).toEqual([]);
 });

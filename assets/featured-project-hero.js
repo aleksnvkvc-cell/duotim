@@ -1,5 +1,6 @@
 (() => {
   const works = document.querySelector('.fph-works');
+  if (!works) return;
   const panels = [...works.querySelectorAll('.fph-panel')];
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const delay = 6000;
@@ -81,8 +82,8 @@
     if (!window.gsap || preference.matches || performance.now() - started >= 1100 ||
         window.scrollY >= 24 || document.hidden) return;
     const nodes = document.querySelectorAll('.fph-header > div, .identity img');
-    const intro = window.gsap.fromTo(nodes, { opacity: .86, y: 8 }, {
-      opacity: 1, y: 0, duration: .42, stagger: .065, ease: 'power2.out',
+    const intro = window.gsap.fromTo(nodes, { opacity: .86 }, {
+      opacity: 1, duration: .42, stagger: .065, ease: 'power2.out',
       clearProps: 'opacity,transform'
     });
     preference.addEventListener('change', event => {
