@@ -12,9 +12,9 @@ async function build(){
 for(const page of ['index','kontakt']){
  const file=path.join(root,page+'.html');
  let html=fs.readFileSync(file,'utf8').replace(/<!-- ENTRY_CRITICAL_START -->[\s\S]*?<!-- ENTRY_CRITICAL_END -->/,'<!-- ENTRY_CRITICAL_START --><!-- ENTRY_CRITICAL_END -->');
- const files=['site.css','architecture.css',...(page==='index'?['architecture-home.css']:[]),'theme.css','premium-ui.css','universal-metal.css','entry-performance.css'];
+ const files=['site.css','architecture.css',...(page==='index'?['architecture-home.css']:[]),'theme.css','premium-ui.css','universal-metal.css','entry-performance.css','screen-fit.css'];
  const source=font+'\n'+files.map(file=>fs.readFileSync(path.join(root,'assets',file),'utf8')).join('\n');
- const result=await new PurgeCSS().purge({content:[{raw:html,extension:'html'},path.join(root,'assets','*.js')],css:[{raw:source}],safelist:{...iconSafelist,standard:[/^open$/, /^is-/, /^active$/, /^face$/, /^konf/, /^win-/, /^map-/, /^tb-/, /^back-to-top$/, /^flyer-/, /^day$/, /^night$/],deep:[/^lb$/, /^konf/, /^map/, /^mobile-nav/]}});
+ const result=await new PurgeCSS().purge({content:[{raw:html,extension:'html'},path.join(root,'assets','*.js')],css:[{raw:source}],safelist:{...iconSafelist,standard:[/^screen-/, /^open$/, /^is-/, /^active$/, /^face$/, /^konf/, /^win-/, /^map-/, /^tb-/, /^back-to-top$/, /^flyer-/, /^day$/, /^night$/],deep:[/^lb$/, /^konf/, /^map/, /^mobile-nav/]}});
  const code=minify(result[0].css);
  fs.writeFileSync(path.join(root,'assets',page+'-fast.min.css'),code);
  // Extract selectors for the real first-screen markup; keep every responsive rule.
@@ -24,7 +24,7 @@ for(const page of ['index','kontakt']){
   $('main').children().not('.identity,.arch-hero').remove();
   $('.arch-hero .fph-works').remove();
  }else $('main').children().not('.page-head').remove();
- const criticalResult=await new PurgeCSS().purge({content:[{raw:$.html(),extension:'html'}],css:[{raw:source}],safelist:{greedy:[/emoji/,/mobile-nav/],standard:[/^open$/]}});
+ const criticalResult=await new PurgeCSS().purge({content:[{raw:$.html(),extension:'html'}],css:[{raw:source}],safelist:{greedy:[/emoji/,/mobile-nav/,/screen-ready/,/screen-stage/],standard:[/^open$/, /^screen-ready$/]}});
  // CSS moves from assets/ into HTML, so its image/font URLs need their original base.
  const critical=minify(criticalResult[0].css.replace(/url\((['"]?)(?!data:|https?:|\/|#)([^)'"\s]+)\1\)/g,(_,quote,url)=>`url(${quote}assets/${url}${quote})`)).toString();
  html=html.replace('<!-- ENTRY_CRITICAL_START --><!-- ENTRY_CRITICAL_END -->','<!-- ENTRY_CRITICAL_START --><style id="entry-critical">'+critical+'</style><!-- ENTRY_CRITICAL_END -->');

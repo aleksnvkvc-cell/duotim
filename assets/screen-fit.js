@@ -1,0 +1,75 @@
+(()=>{'use strict';
+ const root=document.documentElement;
+ if(!document.querySelector('main[data-screen-layout]'))return;
+ const controllers=[];let busy=false,frame=0,sequence=0;
+ const activeItems=host=>[...host.children].filter(el=>!el.hidden&&el.style.display!=='none');
+ const fits=stage=>{
+  const wrap=stage.querySelector(':scope > .wrap');if(!wrap)return stage.scrollHeight<=stage.clientHeight+2;
+  const style=getComputedStyle(stage),space=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+  return wrap.getBoundingClientRect().height<=space+1;
+ };
+ function controller(host){
+  const stage=host.closest('.screen-stage');if(!stage)return;
+  if(!host.id)host.id='screen-collection-'+(++sequence);
+  const label=stage.querySelector('h2,h3')?.textContent.trim()||'Sadržaj';
+  const nav=document.createElement('nav');nav.className='screen-pagination';nav.setAttribute('aria-label','Stranice: '+label);nav.hidden=true;
+  const prev=document.createElement('button'),next=document.createElement('button'),status=document.createElement('output');
+  prev.type=next.type='button';prev.textContent='← Nazad';next.textContent='Dalje →';
+  prev.setAttribute('aria-label','Nazad: '+label);next.setAttribute('aria-label','Dalje: '+label);
+  prev.setAttribute('aria-controls',host.id);next.setAttribute('aria-controls',host.id);status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
+  nav.append(prev,status,next);host.after(nav);
+  let items=[],pages=[],page=0;
+  function show(group){const keep=new Set(group);items.forEach(el=>el.classList.toggle('screen-off',!keep.has(el)));}
+  function render(index){
+   page=Math.max(0,Math.min(index,pages.length-1));show(pages[page]||[]);
+   status.textContent=(page+1)+' / '+Math.max(1,pages.length);prev.disabled=page===0;next.disabled=page>=pages.length-1;
+   nav.hidden=pages.length<2;host.dataset.screenPage=String(page+1);host.dataset.screenPages=String(pages.length);
+  }
+  function rebuild(){
+   if(stage.hidden||stage.closest('[hidden]'))return;
+   const focused=items.find(el=>el.contains(document.activeElement)),remember=focused||pages[page]?.[0];
+   [...host.children].forEach(el=>el.classList.remove('screen-off'));items=activeItems(host);nav.hidden=true;
+   if(!items.length){pages=[[]];render(0);return;}
+   if(fits(stage)){pages=[items.slice()];render(0);return;}
+   nav.hidden=false;pages=[];
+   for(let start=0;start<items.length;){
+    let lo=1,hi=items.length-start,best=1;
+    while(lo<=hi){const count=Math.floor((lo+hi)/2);show(items.slice(start,start+count));if(fits(stage)){best=count;lo=count+1;}else hi=count-1;}
+    pages.push(items.slice(start,start+best));start+=best;
+   }
+   const target=remember?pages.findIndex(group=>group.includes(remember)):-1;render(target<0?Math.min(page,pages.length-1):target);
+  }
+  prev.addEventListener('click',()=>render(page-1));next.addEventListener('click',()=>render(page+1));
+  const api={host,stage,rebuild,reveal(el){const index=pages.findIndex(group=>group.some(item=>item===el||item.contains(el)));if(index>=0)render(index);}};
+  controllers.push(api);return api;
+ }
+ function refresh(){
+  if(busy)return;busy=true;
+  const header=document.querySelector('body > header');root.style.setProperty('--screen-header',Math.ceil(header?.getBoundingClientRect().height||0)+'px');
+  const review=document.getElementById('pregled-stavki'),list=document.getElementById('kList');if(review&&list)review.hidden=!list.children.length;
+  const count=document.getElementById('pripremljene-stavke');if(count&&list)count.textContent=list.children.length?'Pripremljeno stavki: '+list.children.length+'.':'';
+  controllers.forEach(api=>api.rebuild());
+  root.dataset.screenFit='ready';busy=false;
+ }
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh);}
+ function reveal(el,scroll=false){controllers.forEach(api=>{if(api.host.contains(el))api.reveal(el);});if(scroll)el.closest('.screen-stage')?.scrollIntoView({block:'start',behavior:'instant'});}
+ function hash(){if(location.hash.length<2)return;const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)reveal(el,true);}
+ function start(){
+  root.classList.add('screen-ready');
+  document.querySelectorAll('[data-screen-collection]').forEach(controller);
+  refresh();hash();
+  window.addEventListener('resize',schedule);window.addEventListener('hashchange',hash);
+  document.querySelectorAll('.faq details').forEach(el=>el.addEventListener('toggle',schedule));
+  const config=document.querySelector('#konf .konf-body'),list=document.getElementById('kList');
+  [config,list].filter(Boolean).forEach(host=>new MutationObserver(records=>{
+   if(records.some(record=>!record.target.closest?.('.konf-draw')))schedule();
+  }).observe(host,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']}));
+  document.addEventListener('click',event=>{
+   const button=event.target.closest('#kList button');if(button?.textContent.trim()==='Izmeni')setTimeout(()=>{const width=document.getElementById('kW');reveal(width,true);width.focus({preventScroll:true});},0);
+  });
+  document.addEventListener('focusin',event=>reveal(event.target));
+ }
+ // Wait for real font metrics; first-screen layout already comes from inline CSS.
+ const ready=()=>document.fonts?document.fonts.ready.then(start):start();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+})();

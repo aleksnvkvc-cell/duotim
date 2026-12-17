@@ -1,5 +1,20 @@
 const {test,expect}=require('@playwright/test');
 const {spawn}=require('node:child_process');
+
+async function reveal(page,target){
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const stage=page.locator('.screen-stage').filter({has:target}).last();
+ for(let i=0;i<50;i++){
+  if(await target.isVisible())return;
+  const next=stage.getByRole('button',{name:/^Dalje:/}).first();
+  const prev=stage.getByRole('button',{name:/^Nazad:/}).first();
+  if(await next.isVisible()&&await next.isEnabled())await next.click();
+  else if(await prev.isVisible()&&await prev.isEnabled()) {while(await prev.isEnabled())await prev.click();}
+  else break;
+ }
+ await expect(target).toBeVisible();
+}
+
 let server;
 test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8765']);await new Promise(r=>setTimeout(r,1200));});
 test.afterAll(()=>server?.kill());
@@ -16,6 +31,7 @@ test('contact edit delete and validation',async({page})=>{
  await page.route('https://cdn.jsdelivr.net/**',route=>route.abort());
  await page.goto('http://localhost:8765/kontakt.html');
  await expect(page.locator('.konf-draw')).toBeVisible();
+ await reveal(page,page.locator('#kW'));
  await page.locator('#kW').fill('10');
  await page.locator('#kDodaj').click();
  await expect(page.locator('#kList li')).toHaveCount(0);
@@ -23,6 +39,7 @@ test('contact edit delete and validation',async({page})=>{
  await page.locator('#kDodaj').click();
  await expect(page.locator('#kList li')).toHaveCount(1);
  await page.getByRole('button',{name:'Izmeni',exact:true}).click();
+ await reveal(page,page.locator('#kW'));
  await page.locator('#kW').fill('160');
  await page.locator('#kDodaj').click();
  await expect(page.locator('#kList li')).toContainText('160');
@@ -56,6 +73,7 @@ test('offer photos preserve intrinsic proportions',async({page})=>{
  await page.goto('http://localhost:8765/index.html');
  const images=page.locator('.offering .offer-photo');
  for(const image of await images.all()){
+ await reveal(page,image);
  await image.scrollIntoViewIfNeeded();
  await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
  const values=await image.evaluate(img=>({actual:img.clientWidth/img.clientHeight,natural:img.naturalWidth/img.naturalHeight}));
@@ -68,7 +86,7 @@ for(const size of [{width:1280,height:720},{width:1440,height:900}]) test('compl
  await page.goto('http://localhost:8765/index.html');
  const section=page.locator('section[aria-labelledby="offer"]');
  await section.scrollIntoViewIfNeeded();
- for(const image of await section.locator('img').all()) await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ for(const image of await section.locator('img').all()){await reveal(page,image);await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);}
  const dimensions=await section.evaluate(el=>({height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height}));
  expect(dimensions.height).toBeLessThanOrEqual(dimensions.available+2);
 });
@@ -89,4 +107,17 @@ for(const width of [360,1440]) for(const name of ['index','kontakt']) test('crit
  const critical=await measure();
  expect(critical.length).toBe(normal.length);
  critical.forEach((rect,i)=>Object.keys(rect).forEach(key=>expect(Math.abs(rect[key]-normal[i][key]),name+' '+key).toBeLessThan(1)));
+});
+
+for(const size of [{width:360,height:640},{width:360,height:900},{width:768,height:900},{width:1440,height:900}]) test('all screen stages fit '+size.width+'x'+size.height,async({page})=>{
+ await page.setViewportSize(size);
+ const failures=[];
+ for(const name of ['index','usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
+  await page.goto('http://localhost:8765/'+name+'.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const bad=await page.locator('main .screen-stage:not([hidden])').evaluateAll(nodes=>nodes.filter(el=>!el.closest('[hidden]')).map(el=>({section:el.id||el.getAttribute('aria-labelledby')||el.querySelector('h2,h1,h3')?.textContent,height:Math.round(el.getBoundingClientRect().height),scroll:el.scrollHeight,available:Math.round(innerHeight-document.querySelector('body > header').getBoundingClientRect().height)})).filter(x=>x.height>x.available+2||x.scroll>x.height+2));
+  failures.push(...bad.map(x=>({page:name,...x})));
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width+2);
+ }
+ expect(failures).toEqual([]);
 });

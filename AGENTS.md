@@ -36,3 +36,6 @@ Use Barlow as the single text font family throughout the site, with weights 400â
 The homepage and contact page load generated CSS bundles and self-hosted Barlow fonts. After changing shared styles, run `npm ci && npm run build:styles` and commit both generated `assets/*-fast.min.css` files. Preserve the source CSS files used by other pages. Responsive photo derivatives under `assets/fast` must preserve the approved source photographs and proportions.
 
 Entry bundles also generate inline first-screen styles in index.html and kontakt.html; commit those HTML outputs after rebuilding. Preserve the deferred stylesheet fallback for visitors without JavaScript and the local fonts, and test the first screen when the deferred stylesheet is unavailable. The optional intro fade now uses native Web Animations, avoiding an external animation download.
+
+## Screen-sized sections
+All eight main pages use screen-fit.css and screen-fit.js. Long collections are paged at readable size using the actual available screen height. Never clip content or scale text to force a fit. Preserve original fields and IDs when paginating the configurator, keep all content available without JavaScript, and test both 360x640 and 360x900 as well as tablet and desktop.
