@@ -292,3 +292,9 @@ main .catalog-group:not([hidden]),
  .arch-home .fph-thumbnails button {height:100px;}
  .arch-home .fph-thumbnails img {max-height:100px;}
 }
+
+/* The inquiry tutorial sits directly below the contact form and configurator. */
+.arch-home .closing-simple-grid.closing-without-video {display:block;}
+.inquiry-video {max-width:900px;margin:32px auto 0;}
+.inquiry-video video {display:block;width:100%;height:auto;max-height:70svh;object-fit:contain;background:#25282c;}
+.inquiry-video figcaption {padding-top:12px;font-size:20px;font-weight:600;}
