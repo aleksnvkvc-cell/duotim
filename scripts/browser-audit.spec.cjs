@@ -21,7 +21,7 @@ test.afterAll(()=>server?.kill());
 for(const width of [360,768,1440]) test('pages at '+width,async({page})=>{
  await page.setViewportSize({width,height:900});
  for(const name of ['index','usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
-  const response=await page.goto('http://localhost:8765/'+name+'.html');
+  const response=await page.goto('http://localhost:8765/'+name+'.html',{waitUntil:'domcontentloaded'});
   expect(response.status()).toBe(200);
   await expect(page.locator('h1')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
@@ -113,7 +113,7 @@ for(const size of [{width:360,height:640},{width:360,height:900},{width:768,heig
  await page.setViewportSize(size);
  const failures=[];
  for(const name of ['index','usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
-  await page.goto('http://localhost:8765/'+name+'.html');
+  await page.goto('http://localhost:8765/'+name+'.html',{waitUntil:'domcontentloaded'});
   await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
   const inspect=()=>page.locator('main .screen-stage:not([hidden])').evaluateAll(nodes=>nodes.filter(el=>!el.closest('[hidden]')).map(el=>({section:el.id||el.getAttribute('aria-labelledby')||el.querySelector('h2,h1,h3')?.textContent,height:Math.round(el.getBoundingClientRect().height),scroll:el.scrollHeight,available:Math.round(innerHeight-document.querySelector('body > header').getBoundingClientRect().height)})).filter(x=>x.height>x.available+2||x.scroll>x.height+2));
   await expect.poll(inspect,{timeout:5000}).toEqual([]);

@@ -9,6 +9,7 @@ const font=[400,500,600,700,800].map(weight=>`@font-face{font-family:Barlow;font
 const minify=css=>transform({filename:'entry.css',code:Buffer.from(css),minify:true}).code;
 const iconSafelist={greedy:[/emoji/]};
 async function build(){
+fs.writeFileSync(path.join(root,'assets/local-fonts.css'),minify(font));
 for(const page of ['index','kontakt']){
  const file=path.join(root,page+'.html');
  let html=fs.readFileSync(file,'utf8').replace(/<!-- ENTRY_CRITICAL_START -->[\s\S]*?<!-- ENTRY_CRITICAL_END -->/,'<!-- ENTRY_CRITICAL_START --><!-- ENTRY_CRITICAL_END -->');

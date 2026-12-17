@@ -1,7 +1,7 @@
 (()=>{'use strict';
  const root=document.documentElement;
  if(!document.querySelector('main[data-screen-layout]'))return;
- const controllers=[];let busy=false,frame=0,sequence=0;
+ const controllers=[],observed=[];const measured=new WeakMap();let busy=false,frame=0,sequence=0;
  const activeItems=host=>[...host.children].filter(el=>!el.hidden&&el.style.display!=='none');
  const fits=stage=>{
   const wrap=stage.querySelector(':scope > .wrap');if(!wrap)return stage.scrollHeight<=stage.clientHeight+2;
@@ -50,6 +50,7 @@
   const review=document.getElementById('pregled-stavki'),list=document.getElementById('kList');if(review&&list)review.hidden=!list.children.length;
   const count=document.getElementById('pripremljene-stavke');if(count&&list)count.textContent=list.children.length?'Pripremljeno stavki: '+list.children.length+'.':'';const reviewLink=document.querySelector('#konf a[href="#pregled-stavki"]');if(reviewLink&&list)reviewLink.hidden=!list.children.length;
   controllers.forEach(api=>api.rebuild());
+  observed.forEach(el=>{const box=el.getBoundingClientRect();measured.set(el,{width:box.width,height:box.height});});
   root.dataset.screenFit='ready';busy=false;
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh);}
@@ -60,7 +61,7 @@
   document.querySelectorAll('[data-screen-collection] img').forEach(image=>{const w=+image.getAttribute('width'),h=+image.getAttribute('height');if(w&&h)image.style.aspectRatio=w+' / '+h;image.addEventListener('load',schedule,{once:true});});
   document.querySelectorAll('[data-screen-collection]').forEach(controller);
   refresh();hash();
-  const sizes=new ResizeObserver(schedule);document.querySelectorAll('.screen-stage > .wrap,body > header').forEach(el=>sizes.observe(el));
+  const sizes=new ResizeObserver(entries=>{let changed=false;entries.forEach(entry=>{const box=entry.target.getBoundingClientRect(),old=measured.get(entry.target);if(old&&(Math.abs(old.width-box.width)>1||Math.abs(old.height-box.height)>1))changed=true;measured.set(entry.target,{width:box.width,height:box.height});});if(changed)schedule();});document.querySelectorAll('.screen-stage > .wrap,body > header').forEach(el=>{observed.push(el);const box=el.getBoundingClientRect();measured.set(el,{width:box.width,height:box.height});sizes.observe(el);});
   window.addEventListener('resize',schedule);window.addEventListener('hashchange',hash);
   document.querySelectorAll('.faq details').forEach(el=>el.addEventListener('toggle',schedule));
   const config=document.querySelector('#konf .konf-body'),list=document.getElementById('kList');
@@ -71,6 +72,7 @@
    const button=event.target.closest('#kList button');if(button?.textContent.trim()==='Izmeni')setTimeout(()=>{const width=document.getElementById('kW');reveal(width,true);width.focus({preventScroll:true});},0);
   });
   document.addEventListener('focusin',event=>reveal(event.target));
+  document.getElementById('kAdd')?.addEventListener('click',()=>requestAnimationFrame(()=>document.getElementById('upit')?.scrollIntoView({block:'start',behavior:'instant'})));
  }
  // Wait for real font metrics; first-screen layout already comes from inline CSS.
  const ready=()=>document.fonts?document.fonts.ready.then(start):start();
