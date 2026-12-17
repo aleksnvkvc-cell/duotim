@@ -51,3 +51,6 @@
 
 /* Catalog product sheets retain their original readable image surface. */
 :root[data-theme] main.catalog-page .catalog-group .catalog-grid img {background:#e3e6ea;mix-blend-mode:normal;}
+
+/* Continue the page finish through featured work, without a separate panel. */
+:root[data-theme] .arch-home .fph-works {background:transparent;border:0;box-shadow:none;}
