@@ -31,3 +31,6 @@ Adapted from 21st.dev Featured Project Hero by ibrandify (https://21st.dev/@ibra
 
 ## Typography
 Use Barlow as the single text font family throughout the site, with weights 400–800 and Latin Extended support for Serbian Latin. Keep native emoji fonts for emoji and preserve original brand logo artwork.
+
+## Optimized entry pages
+The homepage and contact page load generated CSS bundles and self-hosted Barlow fonts. After changing shared styles, run `npm ci && npm run build:styles` and commit both generated `assets/*-fast.min.css` files. Preserve the source CSS files used by other pages. Responsive photo derivatives under `assets/fast` must preserve the approved source photographs and proportions.

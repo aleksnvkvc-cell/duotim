@@ -1,0 +1,11 @@
+{
+  "name": "duotim-static-site",
+  "private": true,
+  "scripts": {
+    "build:styles": "node scripts/build-page-styles.cjs"
+  },
+  "devDependencies": {
+    "lightningcss": "1.33.0",
+    "purgecss": "9.1.0"
+  }
+}

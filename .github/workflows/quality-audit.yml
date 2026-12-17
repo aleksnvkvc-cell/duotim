@@ -9,6 +9,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save @playwright/test @axe-core/playwright lighthouse
+      - run: npm run build:styles && git diff --exit-code -- assets/index-fast.min.css assets/kontakt-fast.min.css
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test scripts/quality-audit.spec.cjs --reporter=list
       - run: |
