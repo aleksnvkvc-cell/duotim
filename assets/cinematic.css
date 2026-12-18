@@ -186,3 +186,43 @@ html:has(.cinema-home) {scroll-snap-type:none;}
 .cinema-home .hero-slide-description {color:#edf0f2;}
 .cinema-home .cinema-scroll {color:#edf0f2;}
 .cinema-home .screen-stage :is(h2,.section-heading,.fph-info) {animation-name:none!important;opacity:1;}
+/* One aligned inset moves the whole copy group without encroaching on the catalogue. */
+.cinema-home .fph-header :is(.cinema-title,.fph-intro) {padding-inline-start:clamp(12px,2.2vw,32px);}
+.cinema-home .hero-slide {padding-bottom:0;}
+.cinema-home .hero-slide h2 a::after {inset:0;}
+/* Original logo, assembled with three composited image pieces; no animation library. */
+.arch-home .identity .logo-assembly {position:relative;display:block;width:210px;margin-inline:auto;}
+.arch-home .identity .logo-assembly .logo-static {display:block;width:100%;height:auto;max-height:none;}
+.logo-pieces {position:absolute;inset:0;pointer-events:none;}
+.arch-home .identity .logo-pieces .logo-piece {position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;}
+.logo-piece-1 {clip-path:inset(0 57% 0 0);}
+.logo-piece-2 {clip-path:inset(0 31% 0 43%);}
+.logo-piece-3 {clip-path:inset(0 0 0 69%);}
+@media(max-width:720px){.arch-home .identity .logo-assembly {width:160px;}}
+@media(prefers-reduced-motion:no-preference) {
+ .logo-static {animation:logo-rest 1.3s step-end both!important;}
+ .logo-piece-1 {animation:logo-left 1.3s cubic-bezier(.2,.8,.2,1) both!important;}
+ .logo-piece-2 {animation:logo-center 1.3s cubic-bezier(.2,.8,.2,1) both!important;}
+ .logo-piece-3 {animation:logo-right 1.3s cubic-bezier(.2,.8,.2,1) both!important;}
+}
+@keyframes logo-rest {0%,99%{opacity:0}100%{opacity:1}}
+@keyframes logo-left {0%{opacity:0;transform:translate(-30px,6px) rotate(-5deg)}55%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes logo-center {0%{opacity:0;transform:translateY(-18px) scale(.86)}45%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes logo-right {0%,12%{opacity:0;transform:translate(30px,6px) rotate(5deg)}68%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+/* Three small SVG strips move in phase, giving the halftone a restrained flag wave. */
+.arch-home .fph-header:has(.hero-dots-wave)::after {display:none;}
+.hero-dots-wave {position:absolute;left:calc((100% - 100vw)/2);top:0;width:clamp(140px,22vw,310px);aspect-ratio:1;pointer-events:none;z-index:-1;}
+.hero-dots-wave i {position:absolute;inset:0;background:url('hero-gold-dots.svg') left bottom/contain no-repeat;transform:scaleY(-1);transform-origin:left center;}
+.hero-dots-wave i:nth-child(1) {clip-path:inset(0 66% 0 0);}
+.hero-dots-wave i:nth-child(2) {clip-path:inset(0 33% 0 34%);}
+.hero-dots-wave i:nth-child(3) {clip-path:inset(0 0 0 67%);}
+@media(prefers-reduced-motion:no-preference) {
+ .hero-dots-wave i:nth-child(2) {animation:dot-wave-mid 4.6s ease-in-out infinite!important;}
+ .hero-dots-wave i:nth-child(3) {animation:dot-wave-tip 4.6s -.55s ease-in-out infinite!important;}
+ .hero-offscreen .hero-dots-wave i {animation-play-state:paused!important;}
+}
+@keyframes dot-wave-mid {0%,100%{transform:scaleY(-1) translateY(0) skewY(-.5deg)}50%{transform:scaleY(-1) translateY(2px) skewY(.5deg)}}
+@keyframes dot-wave-tip {0%,100%{transform:scaleY(-1) translateY(-1px) skewY(-1deg)}50%{transform:scaleY(-1) translateY(4px) skewY(1deg)}}
+@media(max-width:720px){.hero-dots-wave {width:135px;opacity:.75;}}
+@media(prefers-reduced-motion:reduce){.logo-pieces {display:none;}}
+@media print {.logo-pieces,.hero-dots-wave {display:none;}.logo-static {animation:none!important;opacity:1!important;}}

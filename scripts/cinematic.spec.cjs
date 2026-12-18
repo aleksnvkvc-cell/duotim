@@ -32,13 +32,12 @@ test('hero catalog automatically changes product and description on a phone',asy
  const host=page.getByRole('region',{name:'Iz kataloga Duo Tim'});
  await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Prozori i balkonska vrata ↗');
  await expect(host.locator('[data-slide-prev],[data-slide-next]')).toHaveCount(0);
- await expect(host.locator('output')).toHaveText('2 / 3',{timeout:10000});
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata ↗',{timeout:10000});
  await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata ↗');
  await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('Model DT-011');
- await expect(host.locator('output')).toHaveText('2 / 3');
+ await expect(host.locator('output,button')).toHaveCount(0);
  await expect(host.locator('.hero-slide:not([hidden]) a')).toHaveAttribute('href','katalog.html#ulazna');
- await host.getByRole('button',{name:'Pauziraj smenu fotografija'}).click();
- await expect(host.getByRole('button',{name:'Pokreni smenu fotografija'})).toBeVisible();
+
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(362);
  await expect(page.getByText('SVETLOST / PROSTOR / DUO TIM',{exact:true})).toHaveCount(0);
 });
@@ -71,4 +70,14 @@ test('hero text stays below the silver logo band on short desktop and phone scre
   for(const b of bounds){expect(b.top,JSON.stringify({viewport,...b})).toBeGreaterThanOrEqual(b.upper);expect(b.bottom,JSON.stringify({viewport,...b})).toBeLessThanOrEqual(b.lower+1);}
   if(viewport.width>720)expect(await page.locator('.bar nav a[aria-current]').evaluate(el=>getComputedStyle(el).color)).toBe('rgb(32, 35, 38)');
  }
+});
+test('logo assembles once and dots use a lightweight wave with reduced-motion fallback',async({page})=>{
+ await page.goto('http://localhost:8771/index.html');
+ await expect(page.locator('.logo-piece')).toHaveCount(3);
+ await expect.poll(()=>page.locator('.logo-static').evaluate(el=>getComputedStyle(el).opacity)).toBe('1');
+ expect(await page.locator('.hero-dots-wave i').nth(1).evaluate(el=>getComputedStyle(el).animationName)).toBe('dot-wave-mid');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(page.locator('.logo-pieces')).toBeHidden();
+ expect(await page.locator('.hero-dots-wave i').nth(1).evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+ await expect(page.locator('.logo-static')).toBeVisible();
 });

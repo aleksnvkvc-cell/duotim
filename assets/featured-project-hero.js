@@ -75,7 +75,7 @@
   if (introDisabled) return;
 
   // The small optional fade uses the browser instead of downloading GSAP.
-  const nodes = document.querySelectorAll('.fph-header > div, .identity img');
+  const nodes = document.querySelectorAll('.fph-header > div');
   const animations = [];
   if (!document.hidden && window.scrollY < 24) {
     nodes.forEach((node,index) => {
