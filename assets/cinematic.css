@@ -167,3 +167,5 @@ main.arch-home.cinema-home {overflow-x:clip;overflow-y:visible;}
 .hero-slide-controls {z-index:2;}
 .hero-slide img {mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect;}
 html:has(.cinema-home) {scroll-snap-type:none;}
+/* Fit the intro to the actual space below masthead and logo, not a fixed offset. */
+.arch-home.cinema-home .fph-header {height:var(--hero-screen,calc(100svh - 235px));min-height:0;}

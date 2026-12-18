@@ -42,3 +42,24 @@ test('hero catalog automatically changes product and description on a phone',asy
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(362);
  await expect(page.getByText('SVETLOST / PROSTOR / DUO TIM',{exact:true})).toHaveCount(0);
 });
+
+test('refreshing the homepage returns to its hero, including after a section anchor',async({page})=>{
+ await page.setViewportSize({width:360,height:640});
+ await page.goto('http://localhost:8771/index.html#scena-ponuda');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(500);
+ await page.reload();
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(2);
+ await expect(page.locator('h1')).toBeInViewport();
+ expect(await page.evaluate(()=>location.hash)).toBe('');
+});
+test('homepage hero fits the first screen at phone, tablet and desktop sizes',async({page})=>{
+ for(const viewport of [{width:360,height:640},{width:360,height:900},{width:768,height:900},{width:1440,height:900}]){
+  await page.setViewportSize(viewport);await page.goto('http://localhost:8771/index.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const bottom=await page.locator('.fph-header').evaluate(el=>el.getBoundingClientRect().bottom);
+  expect(bottom,JSON.stringify(viewport)).toBeLessThanOrEqual(viewport.height+2);
+  for(const button of await page.locator('.fph-header .arch-actions a').all())await expect(button).toBeInViewport();
+ }
+});
