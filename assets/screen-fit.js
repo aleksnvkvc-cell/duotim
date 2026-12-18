@@ -46,7 +46,7 @@
  }
  function refresh(){
   if(busy){pending=true;return;}busy=true;
-  const header=document.querySelector('body > header');const headHeight=Math.ceil(header?.getBoundingClientRect().height||0);root.style.setProperty('--screen-header',headHeight+'px');root.style.setProperty('--section-screen',`calc(100svh - ${headHeight}px)`);
+  const header=document.querySelector('body > header');const headHeight=Math.ceil(header?.getBoundingClientRect().height||0);const headerValue=headHeight+'px',screenValue=`calc(100svh - ${headHeight}px)`;if(root.style.getPropertyValue('--screen-header')!==headerValue)root.style.setProperty('--screen-header',headerValue);if(root.style.getPropertyValue('--section-screen')!==screenValue)root.style.setProperty('--section-screen',screenValue);
   const review=document.getElementById('pregled-stavki'),list=document.getElementById('kList');if(review&&list)review.hidden=!list.children.length;
   const count=document.getElementById('pripremljene-stavke');if(count&&list)count.textContent=list.children.length?'Pripremljeno stavki: '+list.children.length+'.':'';const reviewLink=document.querySelector('#konf a[href="#pregled-stavki"]');if(reviewLink&&list)reviewLink.hidden=!list.children.length;
   let index=0;

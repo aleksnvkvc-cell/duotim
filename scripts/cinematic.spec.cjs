@@ -1,0 +1,30 @@
+const {test,expect}=require('@playwright/test');
+const {spawn}=require('node:child_process');
+let server;
+test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8771']);await new Promise(r=>setTimeout(r,800));});
+test.afterAll(()=>server?.kill());
+test('scroll opens the window and releases the pinned work scene',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('http://localhost:8771/index.html');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const leaf=page.locator('.window-leaf');const before=await leaf.evaluate(el=>getComputedStyle(el).transform);
+ await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));
+ await expect.poll(()=>leaf.evaluate(el=>getComputedStyle(el).transform)).not.toBe(before);
+ const stage=page.locator('#scena-radovi');
+ const top=await stage.evaluate(el=>el.parentElement.getBoundingClientRect().top+scrollY);
+ await page.evaluate(y=>scrollTo({top:y+100,behavior:'instant'}),top);
+ await expect.poll(()=>stage.evaluate(el=>Math.abs(el.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--screen-header'))))).toBeLessThan(2);
+ await page.evaluate(y=>scrollTo({top:y+1250,behavior:'instant'}),top);
+ await expect.poll(()=>stage.evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThan(400);
+ await expect(page.getByRole('navigation',{name:'Scene početne stranice'}).getByRole('link')).toHaveCount(5);
+});
+test('reduced motion keeps scenes in normal document flow',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://localhost:8771/index.html');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ expect(await page.locator('#scena-radovi').evaluate(el=>getComputedStyle(el).position)).toBe('relative');
+ expect(await page.locator('html').evaluate(el=>el.classList.contains('cinema-ready'))).toBe(false);
+ const before=await page.locator('.window-leaf').evaluate(el=>getComputedStyle(el).transform);
+ await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));
+ expect(await page.locator('.window-leaf').evaluate(el=>getComputedStyle(el).transform)).toBe(before);
+});

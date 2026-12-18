@@ -63,7 +63,7 @@ for(const width of [360,768,1440]) test('closing stage fits one screen at '+widt
  await page.setViewportSize({width,height:900});
  await page.goto('http://localhost:8765/index.html');
  await expect.poll(()=>page.evaluate(()=>document.documentElement.style.getPropertyValue('--section-screen'))).not.toBe('');
- const sizes=await page.locator('.arch-home > .contact-strip').evaluateAll(nodes=>nodes.map(el=>({height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height})));
+ const sizes=await page.locator('.arch-home .contact-strip').evaluateAll(nodes=>nodes.map(el=>({height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height})));
  expect(sizes).toHaveLength(1);
  for(const size of sizes) expect(size.height).toBeLessThanOrEqual(size.available+2);
 });

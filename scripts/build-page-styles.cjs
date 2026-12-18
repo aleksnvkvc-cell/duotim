@@ -13,7 +13,7 @@ fs.writeFileSync(path.join(root,'assets/local-fonts.css'),minify(font));
 for(const page of ['index','kontakt']){
  const file=path.join(root,page+'.html');
  let html=fs.readFileSync(file,'utf8').replace(/<!-- ENTRY_CRITICAL_START -->[\s\S]*?<!-- ENTRY_CRITICAL_END -->/,'<!-- ENTRY_CRITICAL_START --><!-- ENTRY_CRITICAL_END -->');
- const files=['site.css','architecture.css',...(page==='index'?['architecture-home.css']:[]),'theme.css','premium-ui.css','universal-metal.css','entry-performance.css','screen-fit.css'];
+ const files=['site.css','architecture.css',...(page==='index'?['architecture-home.css']:[]),'theme.css','premium-ui.css','universal-metal.css','entry-performance.css','screen-fit.css',...(page==='index'?['cinematic.css']:[])];
  const source=font+'\n'+files.map(file=>fs.readFileSync(path.join(root,'assets',file),'utf8')).join('\n');
  const result=await new PurgeCSS().purge({content:[{raw:html,extension:'html'},path.join(root,'assets','*.js')],css:[{raw:source}],safelist:{...iconSafelist,standard:[/^screen-/, /^open$/, /^is-/, /^active$/, /^face$/, /^konf/, /^win-/, /^map-/, /^tb-/, /^back-to-top$/, /^flyer-/, /^day$/, /^night$/],deep:[/^lb$/, /^konf/, /^map/, /^mobile-nav/]}});
  const code=minify(result[0].css);
