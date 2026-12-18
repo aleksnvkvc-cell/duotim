@@ -169,3 +169,20 @@ main.arch-home.cinema-home {overflow-x:clip;overflow-y:visible;}
 html:has(.cinema-home) {scroll-snap-type:none;}
 /* Fit the intro to the actual space below masthead and logo, not a fixed offset. */
 .arch-home.cinema-home .fph-header {height:var(--hero-screen,calc(100svh - 235px));min-height:0;}
+/* Scale the hero heading with available height as well as width. */
+@media(min-width:721px) {
+ .arch-home.cinema-home .fph-header h1 {font-size:clamp(32px,min(6.6vw,calc((var(--hero-screen,600px) - 205px)*.23)),100px);line-height:1.02;}
+ .cinema-home .cinema-object.hero-slideshow {height:min(53svh,calc(var(--hero-screen,600px) - 50px));min-height:0;}
+}
+@media(min-width:721px) and (max-height:800px) {
+ .arch-home.cinema-home .fph-header {padding-block:16px;gap:14px 5%;}
+ .arch-home.cinema-home .fph-header .eyebrow {margin-bottom:14px;}
+ .arch-home.cinema-home .fph-intro .lead {font-size:15px;line-height:1.4;margin-bottom:12px;}
+ .cinema-home .cinema-scroll {margin-top:8px;}
+ .cinema-home .fph-header .btn {padding:10px 15px;min-height:44px;}
+}
+.cinema-home .fph-header :is(h1,.lead,.hero-slide h2,.hero-slide-description) {color:#fff;}
+.cinema-home .fph-header .accent,.cinema-home .hero-slide-place {color:#fbb400;}
+.cinema-home .hero-slide-description {color:#edf0f2;}
+.cinema-home .cinema-scroll {color:#edf0f2;}
+.cinema-home .screen-stage :is(h2,.section-heading,.fph-info) {animation-name:none!important;opacity:1;}

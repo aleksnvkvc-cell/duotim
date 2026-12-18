@@ -80,3 +80,8 @@
  .flyer-unified-header > .topbar .wrap {gap:2px 10px!important;}
  .flyer-unified-header > .bar {min-height:44px;}
 }
+/* Dark navigation text stays legible over the light silver masthead. */
+:root[data-theme] body > header.flyer-unified-header .bar nav a,
+:root[data-theme] body > header.flyer-unified-header .bar nav a:is(:hover,:focus-visible,[aria-current="page"]) {color:#202326;}
+:root[data-theme] body > header.flyer-unified-header .bar nav a:focus-visible {outline:2px solid #202326;outline-offset:5px;}
+:root[data-theme] body > header.flyer-unified-header .menu-btn {--accent-detail:#202326;--accent:#202326;color:#202326;border-color:#62686e;}

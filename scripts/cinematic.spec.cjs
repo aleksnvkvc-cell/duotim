@@ -63,3 +63,12 @@ test('homepage hero fits the first screen at phone, tablet and desktop sizes',as
   for(const button of await page.locator('.fph-header .arch-actions a').all())await expect(button).toBeInViewport();
  }
 });
+test('hero text stays below the silver logo band on short desktop and phone screens',async({page})=>{
+ for(const viewport of [{width:1280,height:720},{width:1366,height:600},{width:1440,height:900},{width:360,height:640},{width:390,height:844}]){
+  await page.setViewportSize(viewport);await page.goto('http://localhost:8771/index.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const bounds=await page.locator('.fph-header').evaluate(el=>{const hero=el.getBoundingClientRect();return [...el.querySelectorAll('.cinema-title,.fph-intro,.hero-slide:not([hidden]) figcaption')].map(item=>({name:item.className,top:item.getBoundingClientRect().top,upper:hero.top,bottom:item.getBoundingClientRect().bottom,lower:hero.bottom}));});
+  for(const b of bounds){expect(b.top,JSON.stringify({viewport,...b})).toBeGreaterThanOrEqual(b.upper);expect(b.bottom,JSON.stringify({viewport,...b})).toBeLessThanOrEqual(b.lower+1);}
+  if(viewport.width>720)expect(await page.locator('.bar nav a[aria-current]').evaluate(el=>getComputedStyle(el).color)).toBe('rgb(32, 35, 38)');
+ }
+});
