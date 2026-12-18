@@ -7,9 +7,6 @@
  const nav=document.createElement('nav');nav.className='scene-navigation';nav.setAttribute('aria-label','Scene početne stranice');
  scenes.forEach(scene=>{const a=document.createElement('a');a.href='#'+scene.id;a.setAttribute('aria-label',scene.label);a.title=scene.label;nav.append(a);scene.link=a;});
  const progress=document.createElement('div');progress.className='scene-scroll-progress';progress.setAttribute('aria-hidden','true');document.body.append(nav,progress);
- const field=document.createElement('div');field.className='cinema-particles';field.setAttribute('aria-hidden','true');
- for(let i=0;i<36;i++){const dot=document.createElement('i');const angle=i*2.39996,radius=28+((i*17)%31);dot.style.setProperty('--dot-x',(50+Math.cos(angle)*radius).toFixed(2)+'%');dot.style.setProperty('--dot-y',(50+Math.sin(angle)*radius*.7).toFixed(2)+'%');dot.style.setProperty('--dot-size',(i%5===0?4:2)+'px');dot.style.setProperty('--dot-dx',(Math.cos(angle)*90).toFixed(1)+'px');dot.style.setProperty('--dot-dy',(Math.sin(angle)*90).toFixed(1)+'px');field.append(dot);}
- document.querySelector('.cinema-object').append(field);
  const clamp=n=>Math.max(0,Math.min(1,n));let frame=0;
  const object=document.querySelector('.cinema-object');let headerHeight=80;
  function draw(){

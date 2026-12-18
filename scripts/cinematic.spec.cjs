@@ -3,13 +3,13 @@ const {spawn}=require('node:child_process');
 let server;
 test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8771']);await new Promise(r=>setTimeout(r,800));});
 test.afterAll(()=>server?.kill());
-test('scroll opens the window and releases the pinned work scene',async({page})=>{
+test('scroll updates the hero and releases the pinned work scene',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  await page.goto('http://localhost:8771/index.html');
  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
- const leaf=page.locator('.window-leaf');const before=await leaf.evaluate(el=>getComputedStyle(el).transform);
+ const object=page.locator('.cinema-object');const before=await object.evaluate(el=>el.style.getPropertyValue('--hero-progress'));
  await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));
- await expect.poll(()=>leaf.evaluate(el=>getComputedStyle(el).transform)).not.toBe(before);
+ await expect.poll(()=>object.evaluate(el=>el.style.getPropertyValue('--hero-progress'))).not.toBe(before);
  const stage=page.locator('#scena-radovi');
  const top=await stage.evaluate(el=>el.parentElement.getBoundingClientRect().top+scrollY);
  await page.evaluate(y=>scrollTo({top:y+100,behavior:'instant'}),top);
@@ -24,7 +24,21 @@ test('reduced motion keeps scenes in normal document flow',async({page})=>{
  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
  expect(await page.locator('#scena-radovi').evaluate(el=>getComputedStyle(el).position)).toBe('relative');
  expect(await page.locator('html').evaluate(el=>el.classList.contains('cinema-ready'))).toBe(false);
- const before=await page.locator('.window-leaf').evaluate(el=>getComputedStyle(el).transform);
+ const before=await page.locator('.cinema-object').evaluate(el=>el.style.getPropertyValue('--hero-progress'));
  await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));
- expect(await page.locator('.window-leaf').evaluate(el=>getComputedStyle(el).transform)).toBe(before);
+ expect(await page.locator('.cinema-object').evaluate(el=>el.style.getPropertyValue('--hero-progress'))).toBe(before);
+});
+test('hero slideshow changes photograph and description together on a phone',async({page})=>{
+ await page.setViewportSize({width:360,height:640});
+ await page.goto('http://localhost:8771/index.html');
+ const host=page.getByRole('region',{name:'Izvedeni radovi Duo Tim'});
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Rolo garažna vrata');
+ await host.getByRole('button',{name:'Sledeća fotografija'}).click();
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Dvokrilni PVC prozori');
+ await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('Aleksandrovac');
+ await expect(host.locator('output')).toHaveText('2 / 3');
+ await host.getByRole('button',{name:'Pauziraj smenu fotografija'}).click();
+ await expect(host.getByRole('button',{name:'Pokreni smenu fotografija'})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(362);
+ await expect(page.getByText('SVETLOST / PROSTOR / DUO TIM',{exact:true})).toHaveCount(0);
 });
