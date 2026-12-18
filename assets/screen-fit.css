@@ -155,3 +155,32 @@ html {scroll-padding-top:var(--screen-header);}
  .arch-home .fph-works .fph-visual {height:110px;}
  .arch-home .fph-works .fph-visual img {max-height:110px;}
 }
+
+/* Native scroll timelines: motion follows the reader, with no animation downloads. */
+@media (prefers-reduced-motion:no-preference) {
+ @supports (animation-timeline:view()) {
+  .screen-ready main .screen-stage :is(h2,.section-heading,.fph-info) {
+   animation-name:scene-copy!important;animation-duration:auto!important;animation-timing-function:linear;animation-fill-mode:both;
+   animation-timeline:view()!important;animation-range:entry 0% entry 100%;
+  }
+  .screen-ready main .screen-stage :is(.fph-visual img,.offering img,.profile-photo,.gallery img) {
+   animation-name:scene-depth!important;animation-duration:auto!important;animation-timing-function:linear;animation-fill-mode:both;
+   animation-timeline:view()!important;animation-range:entry 0% exit 100%;
+  }
+ }
+}
+@keyframes scene-copy {from{opacity:.55}to{opacity:1}}
+@keyframes scene-depth {
+ 0%{translate:0 0;opacity:.7}
+ 25%{translate:0 -3px;opacity:1}
+ 75%{translate:0 -8px;opacity:1}
+ 100%{translate:0 -12px;opacity:.85}
+}
+@media (min-width:1000px) and (prefers-reduced-motion:no-preference) {
+ html:has(main[data-screen-layout]) {scroll-snap-type:y proximity;}
+ .screen-ready main .screen-stage {scroll-snap-align:start;scroll-snap-stop:normal;}
+ html:has(:is(input,textarea,select):focus) {scroll-snap-type:none;}
+}
+@media (prefers-reduced-motion:reduce) {
+ html {scroll-behavior:auto!important;scroll-snap-type:none!important;}
+}
