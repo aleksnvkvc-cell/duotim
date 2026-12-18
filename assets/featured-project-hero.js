@@ -9,7 +9,14 @@
   let visible = false;
   let hovered = false;
 
+  function preload(index) {
+    const image=panels[index].querySelector('img');
+    if(image.dataset.workSrc){image.src=image.dataset.workSrc;delete image.dataset.workSrc;}
+    return image;
+  }
+
   function show(index) {
+    preload(index);
     panels[active].inert = true;
     panels[index].inert = false;
     active = index;
@@ -29,6 +36,7 @@
   function schedule() {
     window.clearTimeout(timer);
     if (!canRotate()) return;
+    preload((active+1)%panels.length);
     timer = window.setTimeout(() => {
       if (!canRotate()) return;
       for (let offset = 1; offset < panels.length; offset++) {
