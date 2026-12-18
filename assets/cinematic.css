@@ -187,7 +187,7 @@ html:has(.cinema-home) {scroll-snap-type:none;}
 .cinema-home .cinema-scroll {color:#edf0f2;}
 .cinema-home .screen-stage :is(h2,.section-heading,.fph-info) {animation-name:none!important;opacity:1;}
 /* One aligned inset moves the whole copy group without encroaching on the catalogue. */
-.cinema-home .fph-header :is(.cinema-title,.fph-intro) {padding-inline-start:clamp(12px,2.2vw,32px);}
+.cinema-home .fph-header :is(.cinema-title,.fph-intro) {padding-inline-start:clamp(24px,4.4vw,64px);}
 .cinema-home .hero-slide {padding-bottom:0;}
 .cinema-home .hero-slide h2 a::after {inset:0;}
 /* Original logo, assembled with three composited image pieces; no animation library. */
