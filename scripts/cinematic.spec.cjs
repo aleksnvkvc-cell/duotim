@@ -81,3 +81,17 @@ test('logo assembles once and dots use a lightweight wave with reduced-motion fa
  expect(await page.locator('.hero-dots-wave i').nth(1).evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
  await expect(page.locator('.logo-static')).toBeVisible();
 });
+
+test('section words fit their footer band without overlapping content',async({page})=>{
+ for(const viewport of [{width:360,height:640},{width:390,height:844},{width:1280,height:720},{width:1440,height:900}]){
+  await page.setViewportSize(viewport);await page.goto('http://localhost:8771/index.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  await expect.poll(()=>page.locator('.cinema-scene').evaluateAll(nodes=>nodes.map(el=>{
+   const style=getComputedStyle(el,'::after'),rect=el.getBoundingClientRect(),canvas=document.createElement('canvas'),context=canvas.getContext('2d');context.font=style.font;
+   const height=parseFloat(style.height)+(style.boxSizing==='border-box'?0:parseFloat(style.paddingTop)+parseFloat(style.borderTopWidth));
+   const footerTop=rect.bottom-parseFloat(style.bottom)-height;
+   const contentBottom=Math.max(...[...el.querySelectorAll(':scope > .wrap,:scope > .fph-display,:scope > .fph-bar')].map(item=>item.getBoundingClientRect().bottom));
+   return{section:el.id,overlap:contentBottom-footerTop,textWidth:context.measureText(el.dataset.sceneWord).width+parseFloat(style.letterSpacing)*el.dataset.sceneWord.length,width:parseFloat(style.width)};
+  }).filter(item=>item.overlap>1||item.textWidth>item.width))).toEqual([]);
+ }
+});
