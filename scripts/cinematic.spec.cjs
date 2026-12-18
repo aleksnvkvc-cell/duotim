@@ -95,3 +95,16 @@ test('section words fit their footer band without overlapping content',async({pa
   }).filter(item=>item.overlap>1||item.textWidth>item.width))).toEqual([]);
  }
 });
+
+test('offer rotates a larger center product between two smaller neighbours without manual controls',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('http://localhost:8771/index.html');
+ const host=page.locator('[data-offer-carousel]');await host.scrollIntoViewIfNeeded();
+ await expect(host.locator('.offer:not([hidden])')).toHaveCount(3);
+ const trio=await host.locator('[data-offer-position]').evaluateAll(nodes=>Object.fromEntries(nodes.map(el=>[el.dataset.offerPosition,{left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right}])));
+ expect(trio.left.right).toBeLessThan(trio.center.left);expect(trio.center.right).toBeLessThan(trio.right.left);
+ await expect(host.locator('[data-offer-position="center"]')).toHaveAttribute('href','katalog.html#prozori');
+ expect(await host.locator('[data-offer-position="center"] img').evaluate(el=>el.clientHeight)).toBeGreaterThan(await host.locator('[data-offer-position="right"] img').evaluate(el=>el.clientHeight));
+ await expect(host.locator('[data-offer-position="center"]')).toHaveAttribute('href','katalog.html#ulazna',{timeout:10000});
+ await expect(page.locator('#scena-ponuda .screen-pagination')).toHaveCount(0);
+ for(const img of await host.locator('.offer:not([hidden]) img').all()){await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);const ratio=await img.evaluate(el=>({rendered:el.clientWidth/el.clientHeight,native:el.naturalWidth/el.naturalHeight,height:el.clientHeight,nativeHeight:el.naturalHeight}));expect(Math.abs(ratio.rendered-ratio.native)).toBeLessThan(.02);expect(ratio.height*2).toBeLessThanOrEqual(ratio.nativeHeight+1);}
+});

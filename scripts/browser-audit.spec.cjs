@@ -6,6 +6,7 @@ async function reveal(page,target){
  const stage=page.locator('.screen-stage').filter({has:target}).last();
  for(let i=0;i<50;i++){
   if(await target.isVisible())return;
+  if(await target.locator('xpath=ancestor::*[@data-offer-carousel]').count()){await expect(target).toBeVisible({timeout:35000});return;}
   const next=stage.getByRole('button',{name:/^Dalje:/}).first();
   const prev=stage.getByRole('button',{name:/^Nazad:/}).first();
   if(await next.isVisible()&&await next.isEnabled())await next.click();
@@ -71,7 +72,7 @@ for(const width of [360,768,1440]) test('closing stage fits one screen at '+widt
 test('offer photos preserve intrinsic proportions',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  await page.goto('http://localhost:8765/index.html');
- const images=page.locator('.offering .offer-photo');
+ const images=page.locator('.offering .offer:not([hidden]) .offer-photo');
  for(const image of await images.all()){
  await reveal(page,image);
  await image.scrollIntoViewIfNeeded();
@@ -86,7 +87,7 @@ for(const size of [{width:1280,height:720},{width:1440,height:900}]) test('compl
  await page.goto('http://localhost:8765/index.html');
  const section=page.locator('section[aria-labelledby="offer"]');
  await section.scrollIntoViewIfNeeded();
- for(const image of await section.locator('img').all()){await reveal(page,image);await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);}
+ for(const image of await section.locator('.offer:not([hidden]) img').all()){await reveal(page,image);await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);}
  const dimensions=await section.evaluate(el=>({height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height}));
  expect(dimensions.height).toBeLessThanOrEqual(dimensions.available+2);
 });

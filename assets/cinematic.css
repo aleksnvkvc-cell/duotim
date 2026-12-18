@@ -240,3 +240,22 @@ html:has(.cinema-home) {scroll-snap-type:none;}
  .cinema-home .fph-works .fph-display .fph-visual {height:clamp(240px,calc(var(--section-screen) - 180px),350px);}
  .cinema-home .fph-works .fph-display .fph-visual img {max-height:clamp(240px,calc(var(--section-screen) - 180px),350px);}
 }
+/* Automatic catalogue trio: a larger central product with two smaller neighbours. */
+.arch-home.cinema-home .screen-stage .offering.offer-carousel-ready {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);column-count:auto;gap:clamp(8px,2vw,32px);align-items:center;--offer-image-height:clamp(120px,calc(var(--section-screen) - 350px),280px);}
+.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;margin:0;padding:0;grid-row:1;min-width:0;}
+.offer-carousel-ready .offer[data-offer-position="left"] {grid-column:1;}
+.offer-carousel-ready .offer[data-offer-position="center"] {grid-column:2;}
+.offer-carousel-ready .offer[data-offer-position="right"] {grid-column:3;}
+.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer img.offer-photo {display:block;width:auto;height:auto;max-width:100%;max-height:min(var(--offer-image-height),calc(var(--catalog-source-height)*.5px));object-fit:contain;margin:0;image-rendering:auto;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect;}
+.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer:not([data-offer-position="center"]) img.offer-photo {max-height:110px;max-width:85%;}
+.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer h3 {font-size:clamp(16px,1.65vw,23px);line-height:1.2;text-align:center;margin:0;}
+.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer p {font-size:14px;line-height:1.4;margin:0;max-width:32ch;}
+.offer-carousel-ready .offer:not([data-offer-position="center"]) p {display:none;}
+@media(max-width:720px) {
+ .arch-home.cinema-home .screen-stage .offering.offer-carousel-ready {grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr) minmax(0,.8fr);gap:6px;--offer-image-height:clamp(90px,calc(var(--section-screen) - 370px),230px);}
+ .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer {gap:6px;}
+ .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer h3 {font-size:17px;}
+ .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer p {font-size:12px;line-height:1.35;}
+ .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer:not([data-offer-position="center"]) img.offer-photo {max-height:75px;}
+ .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer:not([data-offer-position="center"]) h3 {font-size:11px;line-height:1.25;}
+}
