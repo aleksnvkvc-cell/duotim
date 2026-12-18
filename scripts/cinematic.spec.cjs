@@ -3,17 +3,15 @@ const {spawn}=require('node:child_process');
 let server;
 test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8771']);await new Promise(r=>setTimeout(r,800));});
 test.afterAll(()=>server?.kill());
-test('scroll updates the hero and releases the pinned work scene',async({page})=>{
+test('homepage scrolls normally without pinned or transformed scenes',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  await page.goto('http://localhost:8771/index.html');
  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
- const object=page.locator('.cinema-object');const before=await object.evaluate(el=>el.style.getPropertyValue('--hero-progress'));
- await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));
- await expect.poll(()=>object.evaluate(el=>el.style.getPropertyValue('--hero-progress'))).not.toBe(before);
  const stage=page.locator('#scena-radovi');
  const top=await stage.evaluate(el=>el.parentElement.getBoundingClientRect().top+scrollY);
  await page.evaluate(y=>scrollTo({top:y+100,behavior:'instant'}),top);
- await expect.poll(()=>stage.evaluate(el=>Math.abs(el.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--screen-header'))))).toBeLessThan(2);
+ expect(await stage.evaluate(el=>getComputedStyle(el).position)).toBe('relative');
+ await expect(page.getByRole('navigation',{name:'Scene početne stranice'}).getByRole('link',{name:'Radovi',exact:true})).toHaveAttribute('aria-current','step');
  await page.evaluate(y=>scrollTo({top:y+1250,behavior:'instant'}),top);
  await expect.poll(()=>stage.evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThan(400);
  await expect(page.getByRole('navigation',{name:'Scene početne stranice'}).getByRole('link')).toHaveCount(5);
@@ -28,15 +26,17 @@ test('reduced motion keeps scenes in normal document flow',async({page})=>{
  await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));
  expect(await page.locator('.cinema-object').evaluate(el=>el.style.getPropertyValue('--hero-progress'))).toBe(before);
 });
-test('hero slideshow changes photograph and description together on a phone',async({page})=>{
+test('hero catalog automatically changes product and description on a phone',async({page})=>{
  await page.setViewportSize({width:360,height:640});
  await page.goto('http://localhost:8771/index.html');
- const host=page.getByRole('region',{name:'Izvedeni radovi Duo Tim'});
- await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Rolo garažna vrata');
- await host.getByRole('button',{name:'Sledeća fotografija'}).click();
- await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Dvokrilni PVC prozori');
- await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('Aleksandrovac');
+ const host=page.getByRole('region',{name:'Iz kataloga Duo Tim'});
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Prozori i balkonska vrata ↗');
+ await expect(host.locator('[data-slide-prev],[data-slide-next]')).toHaveCount(0);
+ await expect(host.locator('output')).toHaveText('2 / 3',{timeout:10000});
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata ↗');
+ await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('Model DT-011');
  await expect(host.locator('output')).toHaveText('2 / 3');
+ await expect(host.locator('.hero-slide:not([hidden]) a')).toHaveAttribute('href','katalog.html#ulazna');
  await host.getByRole('button',{name:'Pauziraj smenu fotografija'}).click();
  await expect(host.getByRole('button',{name:'Pokreni smenu fotografija'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(362);
