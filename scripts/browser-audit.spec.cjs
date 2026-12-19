@@ -29,8 +29,8 @@ for(const width of [360,768,1440]) test('pages at '+width,async({page})=>{
  }
 });
 test('contact edit delete and validation',async({page})=>{
- await page.route('https://cdn.jsdelivr.net/**',route=>route.abort());
- await page.goto('http://localhost:8765/kontakt.html');
+ await page.route('https://**/*',route=>route.abort());
+ await page.goto('http://localhost:8765/kontakt.html',{waitUntil:'domcontentloaded'});
  await expect(page.locator('.konf-draw')).toBeVisible();
  await reveal(page,page.locator('#kW'));
  await page.locator('#kW').fill('10');
