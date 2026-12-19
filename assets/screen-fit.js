@@ -2,6 +2,11 @@
  const root=document.documentElement;
  if(!document.querySelector('main[data-screen-layout]'))return;
  const controllers=[],observed=[];const measured=new WeakMap();let busy=false,pending=false,initial=true,frame=0,sequence=0;
+ const watchedGallery=new WeakSet();
+ const galleryObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{const image=entry.target;if(entry.isIntersecting&&!image.closest('.screen-off')){image.src=image.dataset.gallerySrc;delete image.dataset.gallerySrc;galleryObserver.unobserve(image);}});
+ },{rootMargin:'200px 0px'}):null;
+ function watchGallery(){document.querySelectorAll('img[data-gallery-src]').forEach(image=>{if(watchedGallery.has(image))return;watchedGallery.add(image);if(galleryObserver)galleryObserver.observe(image);else{image.src=image.dataset.gallerySrc;delete image.dataset.gallerySrc;}});}
  const activeItems=host=>[...host.children].filter(el=>!el.hidden&&el.style.display!=='none');
  const fits=stage=>{
   const style=getComputedStyle(stage);
@@ -55,7 +60,7 @@
   function step(){
    if(index<controllers.length){controllers[index++].rebuild();requestAnimationFrame(step);return;}
    observed.forEach(el=>{const box=el.getBoundingClientRect();measured.set(el,{width:box.width,height:box.height});});
-   root.dataset.screenFit='ready';busy=false;
+   root.dataset.screenFit='ready';watchGallery();busy=false;
    if(initial){initial=false;hash();}
    if(pending){pending=false;schedule();}
   }
