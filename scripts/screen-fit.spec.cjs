@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const {spawn}=require('node:child_process');
 let server;
-test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8769']);await new Promise(r=>setTimeout(r,1200));});
+test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8769'],{stdio:'ignore'});await new Promise(r=>setTimeout(r,1200));});
 test.afterAll(()=>server?.kill());
 for(const size of [{width:360,height:640},{width:360,height:900},{width:768,height:900},{width:1440,height:900}]) test('all screen stages fit '+size.width+'x'+size.height,async({page})=>{
  await page.setViewportSize(size);

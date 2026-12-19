@@ -4,8 +4,10 @@
  const controllers=[],observed=[];const measured=new WeakMap();let busy=false,pending=false,initial=true,frame=0,sequence=0;
  const activeItems=host=>[...host.children].filter(el=>!el.hidden&&el.style.display!=='none');
  const fits=stage=>{
-  const wrap=stage.querySelector(':scope > .wrap');if(!wrap)return stage.scrollHeight<=stage.clientHeight+2;
-  const style=getComputedStyle(stage),space=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+  const style=getComputedStyle(stage);
+  const frame=parseFloat(style.maxHeight)||(innerHeight-parseFloat(root.style.getPropertyValue('--screen-header')||'80'));
+  const wrap=stage.querySelector(':scope > .wrap');if(!wrap)return stage.scrollHeight<=frame+2;
+  const space=frame-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
   return Math.max(wrap.getBoundingClientRect().height,wrap.scrollHeight)<=space-8;
  };
  function controller(host){

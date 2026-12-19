@@ -13,3 +13,4 @@ jobs:
       - run: npx playwright test scripts/browser-audit.spec.cjs --reporter=list
       - run: npx playwright test scripts/screen-fit.spec.cjs --reporter=list
       - run: npx playwright test scripts/cinematic.spec.cjs --reporter=list
+      - run: npx playwright test scripts/contact-request.spec.cjs --reporter=list

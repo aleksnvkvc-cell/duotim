@@ -3,7 +3,7 @@ const {AxeBuilder}=require('@axe-core/playwright');
 const {spawn}=require('node:child_process');
 const fs=require('node:fs');
 test('accessibility and runtime diagnostics',async({page})=>{
- const server=spawn('python3',['-m','http.server','8767']);
+ const server=spawn('python3',['-m','http.server','8767'],{stdio:'ignore'});
  const report=[];
  try{
   await new Promise(r=>setTimeout(r,1200));

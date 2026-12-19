@@ -190,25 +190,36 @@ html:has(.cinema-home) {scroll-snap-type:none;}
 .cinema-home .fph-header :is(.cinema-title,.fph-intro) {padding-inline-start:clamp(32px,6.4vw,92px);}
 .cinema-home .hero-slide {padding-bottom:0;}
 .cinema-home .hero-slide h2 a::after {inset:0;}
-/* Original logo, assembled with three composited image pieces; no animation library. */
+/* The original logo is masked into its six letters, window and two yellow frames. */
 .arch-home .identity .logo-assembly {position:relative;display:block;width:210px;margin-inline:auto;}
 .arch-home .identity .logo-assembly .logo-static {display:block;width:100%;height:auto;max-height:none;}
 .logo-pieces {position:absolute;inset:0;pointer-events:none;}
 .arch-home .identity .logo-pieces .logo-piece {position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;}
-.logo-piece-1 {clip-path:inset(0 57% 0 0);}
-.logo-piece-2 {clip-path:inset(0 31% 0 43%);}
-.logo-piece-3 {clip-path:inset(0 0 0 69%);}
+.logo-letter-d {clip-path:polygon(0.0000% 31.2102%,12.5000% 31.2102%,12.5000% 59.2357%,0.0000% 59.2357%);}
+.logo-letter-u {clip-path:polygon(12.5000% 31.2102%,25.4688% 31.2102%,25.4688% 59.2357%,12.5000% 59.2357%);}
+.logo-letter-o {clip-path:polygon(25.4688% 31.2102%,39.3750% 31.2102%,39.3750% 59.2357%,25.4688% 59.2357%);}
+.logo-window {clip-path:polygon(41.2500% 27.3885%,55.0000% 16.2420%,55.0000% 72.6115%,41.2500% 63.3758%);}
+.logo-frame-front {clip-path:polygon(40.9375% 19.1083%,61.8750% 0.0000%,61.8750% 89.1720%,40.9375% 74.5223%,40.9375% 63.0573%,43.4375% 64.3312%,43.4375% 70.3822%,60.0000% 81.5287%,60.0000% 6.3694%,40.9375% 25.1592%);}
+.logo-frame-back {clip-path:polygon(61.4062% 14.3312%,66.0938% 10.1911%,66.0938% 99.0446%,45.3125% 85.9873%,45.3125% 76.4331%,47.6562% 77.7070%,47.6562% 82.1656%,64.0625% 92.9936%,64.0625% 15.6051%,61.4062% 19.7452%);}
+.logo-letter-t {clip-path:polygon(66.8750% 31.2102%,79.2188% 31.2102%,79.2188% 59.2357%,66.8750% 59.2357%);}
+.logo-letter-i {clip-path:polygon(79.2188% 31.2102%,84.6875% 31.2102%,84.6875% 59.2357%,79.2188% 59.2357%);}
+.logo-letter-m {clip-path:polygon(84.6875% 31.2102%,100.0000% 31.2102%,100.0000% 59.2357%,84.6875% 59.2357%);}
+.logo-letter-d {--logo-x:-28px;--logo-y:6px;--logo-rotate:-4deg;}
+.logo-letter-u {--logo-x:-16px;--logo-y:-10px;--logo-rotate:-2deg;}
+.logo-letter-o {--logo-x:-8px;--logo-y:12px;--logo-rotate:2deg;}
+.logo-window {--logo-x:0px;--logo-y:16px;--logo-rotate:-8deg;}
+.logo-frame-back {--logo-x:15px;--logo-y:14px;--logo-rotate:8deg;}
+.logo-frame-front {--logo-x:-8px;--logo-y:-16px;--logo-rotate:-6deg;}
+.logo-letter-t {--logo-x:10px;--logo-y:-10px;--logo-rotate:-2deg;}
+.logo-letter-i {--logo-x:20px;--logo-y:10px;--logo-rotate:2deg;}
+.logo-letter-m {--logo-x:30px;--logo-y:-4px;--logo-rotate:4deg;}
 @media(max-width:720px){.arch-home .identity .logo-assembly {width:160px;}}
 @media(prefers-reduced-motion:no-preference) {
- .logo-static {animation:logo-rest 1.3s step-end both!important;}
- .logo-piece-1 {animation:logo-left 1.3s cubic-bezier(.2,.8,.2,1) both!important;}
- .logo-piece-2 {animation:logo-center 1.3s cubic-bezier(.2,.8,.2,1) both!important;}
- .logo-piece-3 {animation:logo-right 1.3s cubic-bezier(.2,.8,.2,1) both!important;}
+ .logo-static {animation:logo-rest 1.6s step-end both!important;}
+ .logo-pieces .logo-piece {animation:logo-part-in 1.6s cubic-bezier(.2,.8,.2,1) both!important;}
 }
 @keyframes logo-rest {0%,99%{opacity:0}100%{opacity:1}}
-@keyframes logo-left {0%{opacity:0;transform:translate(-30px,6px) rotate(-5deg)}55%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@keyframes logo-center {0%{opacity:0;transform:translateY(-18px) scale(.86)}45%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@keyframes logo-right {0%,12%{opacity:0;transform:translate(30px,6px) rotate(5deg)}68%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes logo-part-in {0%{opacity:0;transform:translate(var(--logo-x),var(--logo-y)) rotate(var(--logo-rotate))}65%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 /* Three small SVG strips move in phase, giving the halftone a restrained flag wave. */
 .arch-home .fph-header:has(.hero-dots-wave)::after {display:none;}
 .hero-dots-wave {position:absolute;left:calc((100% - 100vw)/2);top:0;width:clamp(140px,22vw,310px);aspect-ratio:1;pointer-events:none;z-index:-1;}
@@ -263,3 +274,14 @@ html:has(.cinema-home) {scroll-snap-type:none;}
 @media(max-width:720px){.cinema-home #scena-ponuda .section-heading h2 {font-size:32px;}}
 .cinema-home .section-more {display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fbb400;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:5px;}
 .cinema-home .section-more:focus-visible {outline:2px solid #fbb400;outline-offset:4px;}
+/* Center the copy within the inset left-hand composition. */
+.arch-home.cinema-home .fph-header :is(.cinema-title,.fph-intro) {text-align:center;}
+.arch-home.cinema-home .fph-header h1 {margin-inline:auto;}
+.arch-home.cinema-home .fph-header .eyebrow {justify-content:center;padding-inline-start:0;}
+.arch-home.cinema-home .fph-header .fph-intro .lead {margin-inline:auto;}
+.arch-home.cinema-home .fph-header .arch-actions {justify-content:center;}
+
+/* One continuous SVG stroke, aligned with the same curve in the hero photograph mask. */
+.arch-home .identity .chevron {height:36px;display:block;bottom:0;overflow:visible;}
+.arch-home .identity .chevron path:last-child {stroke:#fbb400;stroke-width:3;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round;shape-rendering:geometricPrecision;}
+.arch-home.cinema-home .fph-header::before {inset-block-start:-36px;clip-path:none;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 36' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 2 Q500 62 1000 2 V36 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000);mask-size:100% 36px,100% calc(100% - 35px);mask-position:left top,left bottom;mask-repeat:no-repeat;mask-composite:add;}

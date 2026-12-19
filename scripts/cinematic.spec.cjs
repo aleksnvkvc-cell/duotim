@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const {spawn}=require('node:child_process');
 let server;
-test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8771']);await new Promise(r=>setTimeout(r,800));});
+test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8771'],{stdio:'ignore'});await new Promise(r=>setTimeout(r,800));});
 test.afterAll(()=>server?.kill());
 test('homepage scrolls normally without pinned or transformed scenes',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
@@ -73,7 +73,9 @@ test('hero text stays below the silver logo band on short desktop and phone scre
 });
 test('logo assembles once and dots use a lightweight wave with reduced-motion fallback',async({page})=>{
  await page.goto('http://localhost:8771/index.html');
- await expect(page.locator('.logo-piece')).toHaveCount(3);
+ await expect(page.locator('.logo-piece')).toHaveCount(9);
+ expect(await page.locator('.logo-piece').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).animationName==='logo-part-in'))).toBe(true);
+ expect(await page.locator('.identity .chevron path').last().evaluate(el=>getComputedStyle(el).strokeDasharray)).toBe('none');
  await expect.poll(()=>page.locator('.logo-static').evaluate(el=>getComputedStyle(el).opacity)).toBe('1');
  expect(await page.locator('.hero-dots-wave i').nth(1).evaluate(el=>getComputedStyle(el).animationName)).toBe('dot-wave-mid');
  await page.emulateMedia({reducedMotion:'reduce'});
@@ -122,4 +124,41 @@ test('extended works slideshow loads new photographs only when their turn approa
  }
  await expect(added).toHaveAttribute('src','assets/gallery/smederevo-trodelni-prozor-roletna-spolja-t.webp');
  await expect.poll(()=>added.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+});
+test('contact details show every contact method together in one screen',async({page})=>{
+ for(const viewport of [{width:360,height:640},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]){
+  await page.setViewportSize(viewport);await page.goto('http://localhost:8771/kontakt.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const section=page.locator('#kontakt-podaci');await section.scrollIntoViewIfNeeded();
+  await expect(section.locator('.screen-pagination')).toHaveCount(0);
+  await expect(section.locator('a')).toHaveCount(10);
+  for(const link of await section.locator('a').all())await expect(link).toBeInViewport();
+  await expect(section.getByText('08–17h',{exact:true})).toBeInViewport();
+  const box=await section.evaluate(el=>{const r=el.getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:r.height,scroll:el.scrollHeight,viewport:innerHeight};});
+  expect(box.bottom).toBeLessThanOrEqual(box.viewport+2);expect(box.scroll).toBeLessThanOrEqual(box.height+2);
+ }
+});
+test('short secondary-page content does not reserve a full empty screen',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ for(const name of ['usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
+  await page.goto('http://localhost:8771/'+name+'.html');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const head=page.locator('main > .page-head');if(await head.count())expect(await head.evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(420);
+  const gaps=await page.locator('main .screen-stage:not([hidden]):not(#konf)').evaluateAll(nodes=>nodes.map(el=>{const wrap=el.querySelector(':scope > .wrap'),style=getComputedStyle(el);return wrap?{title:el.querySelector('h1,h2,h3')?.textContent,free:el.getBoundingClientRect().height-wrap.getBoundingClientRect().height-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)}:null}).filter(x=>x&&x.free>60));
+  expect(gaps,name).toEqual([]);
+ }
+ await page.goto('http://localhost:8771/profili.html#elvial');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ await expect(page.locator('.profile-compare-grid .card')).toHaveCount(3);await expect(page.locator('#elvial')).toBeInViewport();
+});
+test('contact map loads when brought fully into view',async({page})=>{
+ await page.setViewportSize({width:360,height:640});
+ await page.route(/https:\/\/www\.google\.com\/maps\?/,route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Map test</title><p>Map</p>'}));
+ await page.goto('http://localhost:8771/kontakt.html');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const frame=page.locator('#mapa iframe');await expect(frame).not.toHaveAttribute('src',/.+/);
+ await frame.scrollIntoViewIfNeeded();await expect(frame).toHaveAttribute('src',/44\.488137,21\.212991/);await expect(frame).toBeVisible();
+});
+test('hero copy is centered toward the right of the left-hand column',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('http://localhost:8771/index.html');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const bounds=await page.locator('h1').evaluate(el=>{const r=el.getBoundingClientRect();return{center:(r.left+r.right)/2,right:r.right,align:getComputedStyle(el).textAlign};});
+ expect(bounds.align).toBe('center');expect(bounds.center).toBeGreaterThan(360);expect(bounds.right).toBeLessThanOrEqual(736);
 });

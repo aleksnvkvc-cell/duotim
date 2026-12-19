@@ -17,7 +17,7 @@ async function reveal(page,target){
 }
 
 let server;
-test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8765']);await new Promise(r=>setTimeout(r,1200));});
+test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8765'],{stdio:'ignore'});await new Promise(r=>setTimeout(r,1200));});
 test.afterAll(()=>server?.kill());
 for(const width of [360,768,1440]) test('pages at '+width,async({page})=>{
  await page.setViewportSize({width,height:900});
@@ -96,13 +96,15 @@ for(const size of [{width:1280,height:720},{width:1440,height:900}]) test('compl
 for(const width of [360,1440]) for(const name of ['index','kontakt']) test('critical screen survives delayed styles '+name+' '+width,async({page})=>{
  await page.setViewportSize({width,height:900});
  const url='http://localhost:8765/'+name+'.html';
- const selector='body > header, .arch-home > .identity, .fph-header, main > .page-head';
+ const selector='body > header, .arch-home > .identity, .fph-header, main > .page-head, main > #kontakt-podaci';
  const measure=()=>page.locator(selector).evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};}));
- await page.goto(url);
+ await page.goto(url,{waitUntil:'domcontentloaded'});
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
  await page.evaluate(()=>document.fonts.ready);
  const normal=await measure();
  await page.route('**/*-fast.min.css*',route=>route.abort());
- await page.reload();
+ await page.reload({waitUntil:'domcontentloaded'});
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
  await page.evaluate(()=>document.fonts.ready);
  await expect(page.locator('h1')).toBeVisible();
  const critical=await measure();

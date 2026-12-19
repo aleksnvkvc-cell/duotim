@@ -43,6 +43,7 @@
 :root[data-theme] .arch-home .btn-secondary {color:#f5f5f3;border-color:#a1a5aa;}
 :root[data-theme] body > footer,
 :root[data-theme] body > footer .social a {color:#c9cbd0;background-color:#1b1e21;}
+:root[data-theme] body > footer .social a span {color:#c9cbd0;}
 @media print {
  :root[data-theme] body,:root[data-theme] main,:root[data-theme] main .page-head {
  background:#fff;color:#22282f;

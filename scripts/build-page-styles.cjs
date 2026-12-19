@@ -24,7 +24,7 @@ for(const page of ['index','kontakt']){
  if(page==='index'){
   $('main').children().not('.identity,.arch-hero').remove();
   $('.arch-hero .fph-works').remove();
- }else $('main').children().not('.page-head').remove();
+ }else $('main').children().not('.page-head,#kontakt-podaci').remove();
  const criticalResult=await new PurgeCSS().purge({content:[{raw:$.html(),extension:'html'}],css:[{raw:source}],safelist:{greedy:[/emoji/,/mobile-nav/,/screen-ready/,/screen-stage/],standard:[/^open$/, /^screen-ready$/]}});
  // CSS moves from assets/ into HTML, so its image/font URLs need their original base.
  const critical=minify(criticalResult[0].css.replace(/url\((['"]?)(?!data:|https?:|\/|#)([^)'"\s]+)\1\)/g,(_,quote,url)=>`url(${quote}assets/${url}${quote})`)).toString();
