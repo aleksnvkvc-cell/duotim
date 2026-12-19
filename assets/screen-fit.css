@@ -223,3 +223,7 @@ html {scroll-padding-top:var(--screen-header);}
 @media(max-width:720px){#kontakt-podaci > .wrap {gap:8px;}#kontakt-podaci .contact-intro {font-size:14px;}}
 
 .screen-ready main:not(.arch-home) #upit.screen-stage {padding-block:clamp(12px,2svh,24px);}
+
+/* Keep collection headings in place while pagination measures the content. */
+.screen-ready main:not(.arch-home) .screen-stage:not([hidden]) {align-items:flex-start;}
+#kontakt-podaci h2.contact-method-label {font-size:14px;line-height:1.4;}
