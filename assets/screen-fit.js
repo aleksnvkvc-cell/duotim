@@ -66,7 +66,7 @@
  function hash(){if(location.hash.length<2)return;const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)reveal(el,true);}
  function start(){
   root.classList.add('screen-ready');
-  document.querySelectorAll('[data-screen-collection] img').forEach(image=>{const w=+image.getAttribute('width'),h=+image.getAttribute('height');if(w&&h)image.style.aspectRatio=w+' / '+h;image.addEventListener('load',schedule,{once:true});});
+  document.querySelectorAll('[data-screen-collection] img').forEach(image=>{const w=+image.getAttribute('width'),h=+image.getAttribute('height');if(w&&h)image.style.aspectRatio=w+' / '+h;else image.addEventListener('load',schedule,{once:true});});
   document.querySelectorAll('[data-screen-collection]').forEach(controller);
   refresh();
   const sizes=new ResizeObserver(entries=>{let changed=false;entries.forEach(entry=>{const box=entry.target.getBoundingClientRect(),old=measured.get(entry.target);if(old&&(Math.abs(old.width-box.width)>1||Math.abs(old.height-box.height)>1))changed=true;measured.set(entry.target,{width:box.width,height:box.height});});if(changed)schedule();});document.querySelectorAll('.screen-stage > .wrap,body > header').forEach(el=>{observed.push(el);const box=el.getBoundingClientRect();measured.set(el,{width:box.width,height:box.height});sizes.observe(el);});
