@@ -95,7 +95,7 @@ for(const size of [{width:1280,height:720},{width:1440,height:900}]) test('compl
 });
 
 // Deferred styles must not be required to render the real first screen.
-for(const width of [360,1440]) for(const name of ['index','kontakt']) test('critical screen survives delayed styles '+name+' '+width,async({page})=>{
+for(const width of [360,1440]) for(const name of ['index','kontakt','usluge','profili','katalog','radovi','o-nama','okolna-sela']) test('critical screen survives delayed styles '+name+' '+width,async({page})=>{
  await page.setViewportSize({width,height:900});
  const url='http://localhost:8765/'+name+'.html';
  const selector='body > header, .arch-home > .identity, .fph-header, main > .page-head, main > #kontakt-podaci';

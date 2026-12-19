@@ -227,3 +227,7 @@ html {scroll-padding-top:var(--screen-header);}
 /* Keep collection headings in place while pagination measures the content. */
 .screen-ready main:not(.arch-home) .screen-stage:not([hidden]) {align-items:flex-start;}
 #kontakt-podaci h2.contact-method-label {font-size:14px;line-height:1.4;}
+
+.work-photo-detail {display:block;margin-top:5px;font-size:12px;line-height:1.4;color:var(--muted);font-weight:400;}
+.screen-stage .gallery[data-screen-collection] > a {text-decoration:none;}
+.screen-stage .gallery[data-screen-collection] > a:is(:hover,:focus-visible) .work-photo-caption {color:var(--accent);}

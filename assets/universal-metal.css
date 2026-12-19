@@ -4,8 +4,8 @@
  --line:#777e86;--accent:#fbb400;--accent-ink:#fbb400;--accent-detail:#fbb400;
  --accent-text:#1d2022;--field-border:#a1a5aa;--footer-bg:#1b1e21;
  --nav-bg:#c5c7c9;--nav-link:#202326;
- --metal-grain:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.025) 1px 2px,transparent 2px 4px);
- --metal-content:linear-gradient(rgba(29,32,36,.69),rgba(29,32,36,.69)),url('hero-brushed-metal.webp');
+ --metal-grain:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,rgba(0,0,0,.009) 1px 2px,transparent 2px 4px);
+ --metal-content:linear-gradient(rgba(56,60,64,.88),rgba(56,60,64,.88)),url('hero-brushed-metal.webp');
  --metal-silver:linear-gradient(100deg,#b6b9bc 0%,#dedfe0 45%,#c5c7c9 100%);
 }
 :root[data-theme] body,
