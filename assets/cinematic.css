@@ -294,7 +294,3 @@ html:has(.cinema-home) {scroll-snap-type:none;}
 .hero-slide {grid-template-rows:minmax(0,1fr) 132px;padding-bottom:0;}
 @media(max-width:720px){.hero-slide {grid-template-rows:minmax(0,1fr) 86px;padding-bottom:0;}}
 @media(max-width:720px){.cinema-home #scena-radovi .section-heading h2 {font-size:32px;}}
-
-/* Reset legacy grid self-alignment inside the shared flex carousel. */
-.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer h3 {display:block;align-self:center;width:100%;text-align:center;overflow-wrap:anywhere;}
-.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer p {align-self:center;text-align:center;overflow-wrap:anywhere;}
