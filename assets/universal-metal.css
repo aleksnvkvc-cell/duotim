@@ -86,3 +86,12 @@
 :root[data-theme] body > header.flyer-unified-header .bar nav a:is(:hover,:focus-visible,[aria-current="page"]) {color:#202326;}
 :root[data-theme] body > header.flyer-unified-header .bar nav a:focus-visible {outline:2px solid #202326;outline-offset:5px;}
 :root[data-theme] body > header.flyer-unified-header .menu-btn {--accent-detail:#202326;--accent:#202326;color:#202326;border-color:#62686e;}
+/* A restrained gold glow identifies actionable contact details. */
+:root[data-theme] :is(.flyer-unified-header .topbar,.contact-list,footer .social) a {
+ border-radius:6px;outline-offset:3px;text-decoration:underline;text-decoration-color:#fbb40088;text-underline-offset:4px;
+ text-shadow:0 0 8px #fbb40055;box-shadow:0 0 8px #fbb40018;
+}
+:root[data-theme] :is(.flyer-unified-header .topbar,.contact-list,footer .social) a:is(:hover,:focus-visible) {
+ background-color:#fbb40016;text-decoration-color:#fbb400;text-shadow:0 0 10px #fbb400aa;box-shadow:0 0 0 1px #fbb40066,0 0 12px #fbb40044;
+}
+:root[data-theme] :is(.flyer-unified-header .topbar,.contact-list,footer .social) a:focus-visible {outline:2px solid #fbb400;}
