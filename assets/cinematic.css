@@ -293,3 +293,4 @@ html:has(.cinema-home) {scroll-snap-type:none;}
 /* Keep the image area stable while faster slides change their descriptions. */
 .hero-slide {grid-template-rows:minmax(0,1fr) 132px;padding-bottom:0;}
 @media(max-width:720px){.hero-slide {grid-template-rows:minmax(0,1fr) 86px;padding-bottom:0;}}
+@media(max-width:720px){.cinema-home #scena-radovi .section-heading h2 {font-size:32px;}}

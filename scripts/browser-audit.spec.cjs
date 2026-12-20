@@ -106,6 +106,6 @@ for(const width of [360,1440]) test('featured heading stays above the work displ
  await page.setViewportSize({width,height:900});
  await page.goto('http://localhost:8765/index.html');
  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
- const boxes=await page.locator('.fph-works').evaluate(el=>{const bar=el.querySelector('.fph-bar').getBoundingClientRect(),display=el.querySelector('.fph-display').getBoundingClientRect();return {headingBottom:bar.bottom,displayTop:display.top};});
+ const boxes=await page.locator('.fph-works').evaluate(el=>{const bar=el.querySelector('.section-heading').getBoundingClientRect(),display=el.querySelector('.work-carousel').getBoundingClientRect();return {headingBottom:bar.bottom,displayTop:display.top};});
  expect(boxes.headingBottom).toBeLessThanOrEqual(boxes.displayTop+1);
 });

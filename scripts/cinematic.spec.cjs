@@ -101,7 +101,7 @@ test('section words fit their footer band without overlapping content',async({pa
 
 test('offer rotates a larger center product between two smaller neighbours without manual controls',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('http://localhost:8771/index.html');
- const host=page.locator('[data-offer-carousel]');await host.scrollIntoViewIfNeeded();
+ const host=page.locator('#scena-ponuda [data-offer-carousel]');await host.scrollIntoViewIfNeeded();
  await expect(host.locator('.offer:not([hidden])')).toHaveCount(3);
  const trio=await host.locator('[data-offer-position]').evaluateAll(nodes=>Object.fromEntries(nodes.map(el=>[el.dataset.offerPosition,{left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right}])));
  expect(trio.left.right).toBeLessThan(trio.center.left);expect(trio.center.right).toBeLessThan(trio.right.left);
@@ -111,20 +111,15 @@ test('offer rotates a larger center product between two smaller neighbours witho
  await expect(page.locator('#scena-ponuda .screen-pagination')).toHaveCount(0);
  for(const img of await host.locator('.offer:not([hidden]) img').all()){await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);const ratio=await img.evaluate(el=>({rendered:el.clientWidth/el.clientHeight,native:el.naturalWidth/el.naturalHeight,height:el.clientHeight,nativeHeight:el.naturalHeight}));expect(Math.abs(ratio.rendered-ratio.native)).toBeLessThan(.02);expect(ratio.height).toBeLessThanOrEqual(ratio.nativeHeight*.6+1);}
 });
-test('extended works slideshow loads new photographs only when their turn approaches',async({page})=>{
- await page.clock.install();await page.setViewportSize({width:1440,height:900});
- await page.goto('http://localhost:8771/index.html');
+test('works use the same three-photo carousel and load later photographs on demand',async({page})=>{
+ await page.clock.install();await page.setViewportSize({width:1440,height:900});await page.goto('http://localhost:8771/index.html');
  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
- const panels=page.locator('.fph-panel');await expect(panels).toHaveCount(10);
- const added=panels.nth(6).locator('img');await expect(added).not.toHaveAttribute('src',/.+/);
- await page.locator('#scena-radovi').scrollIntoViewIfNeeded();await page.mouse.move(0,0);
- for(let i=1;i<=6;i++){
-  await panels.nth(i).locator('img').evaluate(async img=>{if(img.getAttribute('src'))await img.decode();});
-  await page.clock.fastForward(3100);
-  await expect(panels.nth(i)).not.toHaveAttribute('inert','');
- }
- await expect(added).toHaveAttribute('src','assets/gallery/smederevo-trodelni-prozor-roletna-spolja-t.webp');
- await expect.poll(()=>added.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ const host=page.locator('#scena-radovi [data-offer-carousel]'),slides=host.locator('.offer');await expect(slides).toHaveCount(10);await expect(slides.filter({has:page.locator('[data-carousel-src]')})).not.toHaveCount(0);
+ await host.scrollIntoViewIfNeeded();await expect(host.locator('.offer:not([hidden])')).toHaveCount(3);
+ for(const img of await host.locator('.offer:not([hidden]) img').all())await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>1)).toBe(true);
+ const sizes=await host.locator('[data-offer-position] img').evaluateAll(images=>Object.fromEntries(images.map(img=>[img.parentElement.dataset.offerPosition,img.clientHeight])));expect(sizes.center).toBeGreaterThan(sizes.left);expect(sizes.center).toBeGreaterThan(sizes.right);
+ const first=await host.locator('[data-offer-position="center"] h3').textContent();await page.clock.fastForward(3100);await expect(host.locator('[data-offer-position="center"] h3')).not.toHaveText(first);
+ await expect(host.locator('button,a')).toHaveCount(0);await expect(page.locator('#scena-radovi .section-more')).toHaveAttribute('href','radovi.html');
 });
 test('contact details show every contact method together in one screen',async({page})=>{
  for(const viewport of [{width:360,height:640},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]){
