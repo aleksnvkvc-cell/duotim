@@ -120,3 +120,22 @@ for(const width of [360,1440]) test('rounded interface keeps its responsive layo
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
  }
 });
+
+for(const width of [360,1440]) test('catalogue exposes all public models without manual pagination '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});await page.goto('http://localhost:8765/katalog.html');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const groups=page.locator('main.catalog-page > .catalog-group');await expect(groups).toHaveCount(7);
+ await expect(groups.locator('.catalog-grid>a')).toHaveCount(40);await expect(groups.locator('.catalog-grid>a:not(.screen-off)')).toHaveCount(40);
+ await expect(page.locator('main.catalog-page .screen-pagination')).toHaveCount(0);
+ for(const a of await groups.locator('.catalog-grid>a').all())await expect(a).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
+});
+test('both home slideshows have subtle depth without new controls',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('http://localhost:8765/index.html');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ for(const id of ['scena-radovi','scena-ponuda']){
+  const host=page.locator('#'+id+' [data-offer-carousel]');await host.scrollIntoViewIfNeeded();await expect(host.locator('.offer:not([hidden])')).toHaveCount(3);
+  for(const pos of ['left','right'])expect(await host.locator('[data-offer-position='+pos+'] img').evaluate(el=>getComputedStyle(el).transform)).not.toBe('none');
+  await expect(host.locator('button')).toHaveCount(0);
+ }
+ await page.emulateMedia({reducedMotion:'reduce'});
+ expect(await page.locator('#scena-ponuda [data-offer-position=left] img').evaluate(el=>getComputedStyle(el).transform)).toBe('none');
+});

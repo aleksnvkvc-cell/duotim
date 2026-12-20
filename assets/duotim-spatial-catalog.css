@@ -1,0 +1,35 @@
+/* Lightweight spatial depth — the photos themselves remain the original images. */
+@media (prefers-reduced-motion:no-preference) {
+ :root[data-theme] main.arch-home.cinema-home .offer-carousel-ready .offer[data-offer-position="left"] img.offer-photo {
+   transform:perspective(1100px) rotateY(7deg);transform-origin:center;filter:brightness(.90) drop-shadow(0 8px 10px #0004);
+ }
+ :root[data-theme] main.arch-home.cinema-home .offer-carousel-ready .offer[data-offer-position="right"] img.offer-photo {
+   transform:perspective(1100px) rotateY(-7deg);transform-origin:center;filter:brightness(.90) drop-shadow(0 8px 10px #0004);
+ }
+ :root[data-theme] main.arch-home.cinema-home .offer-carousel-ready .offer[data-offer-position="center"] img.offer-photo {
+   filter:drop-shadow(0 16px 18px #0005);
+ }
+}
+@media (max-width:720px) and (prefers-reduced-motion:no-preference) {
+ :root[data-theme] main.arch-home.cinema-home .offer-carousel-ready .offer[data-offer-position="left"] img.offer-photo{transform:perspective(1100px) rotateY(4deg)}
+ :root[data-theme] main.arch-home.cinema-home .offer-carousel-ready .offer[data-offer-position="right"] img.offer-photo{transform:perspective(1100px) rotateY(-4deg)}
+}
+/* The public catalogue is one naturally scrolling list, not a paginated deck. */
+:root[data-theme] main.catalog-page>section:not([hidden]),
+:root[data-theme] main.catalog-page>.catalog-group:not([hidden]) {
+ height:auto;min-height:0;max-height:none;overflow:visible;scroll-snap-align:none;
+}
+:root[data-theme] main.catalog-page>.catalog-group:not([hidden]){padding-block:clamp(18px,3vw,36px)}
+:root[data-theme] main.catalog-page>.catalog-group .catalog-grid {
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start;
+}
+:root[data-theme] main.catalog-page>.catalog-group .catalog-grid>a{min-width:0;align-items:center}
+:root[data-theme] main.catalog-page>.catalog-group .catalog-grid .kat-cap{text-align:center;overflow-wrap:anywhere}
+:root[data-theme] main.catalog-page>.catalog-group .catalog-grid img{object-fit:contain;max-height:clamp(150px,18vw,240px)}
+@media(max-width:1000px) {
+ :root[data-theme] main.catalog-page>.catalog-group .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+ :root[data-theme] main.catalog-page>.catalog-group .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ :root[data-theme] main.catalog-page>.catalog-group .catalog-grid img{max-height:170px}
+}
