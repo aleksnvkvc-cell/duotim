@@ -28,29 +28,16 @@ for(const width of [360,768,1440]) test('pages at '+width,async({page})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
  }
 });
-test('contact edit delete and validation',async({page})=>{
- await page.setViewportSize({width:1440,height:900});
- await page.emulateMedia({reducedMotion:'reduce'});
- await page.route('https://**/*',route=>route.abort());
- await page.goto('http://localhost:8765/kontakt.html',{waitUntil:'domcontentloaded'});
- await expect(page.locator('.konf-draw')).toBeVisible();
- await reveal(page,page.locator('#kW'));
- await page.locator('#kW').fill('10');
- await page.locator('#kDodaj').click();
- await expect(page.locator('#kList li')).toHaveCount(0);
- await page.locator('#kW').fill('140');
- await page.locator('#kDodaj').click();
- await expect(page.locator('#kList li')).toHaveCount(1);
- await page.getByRole('button',{name:'Izmeni',exact:true}).click();
- await reveal(page,page.locator('#kW'));
- await page.locator('#kW').fill('160');
- await page.locator('#kDodaj').click();
- await expect(page.locator('#kList li')).toContainText('160');
- await page.locator('#kAdd').click();
- await expect(page.locator('textarea[name=poruka]')).toHaveValue(/160/);
- await page.getByRole('button',{name:'Obriši',exact:true}).click();
- await expect(page.locator('#kList li')).toHaveCount(0);
- await expect(page.locator('textarea[name=poruka]')).toHaveValue('');
+test('contact table supports add edit and delete',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.route('https://**/*',r=>r.abort());
+ await page.goto('http://localhost:8765/kontakt.html');
+ await page.getByRole('button',{name:'+ Dodaj stavku',exact:true}).click();
+ await page.locator('#kW').fill('10');await page.locator('#kDodaj').click();await expect(page.locator('#kList tr:not(.inquiry-empty)')).toHaveCount(0);
+ await page.locator('#kW').fill('140');await page.locator('#kDodaj').click();await expect(page.locator('#konf')).not.toBeVisible();
+ await expect(page.locator('#kList tr:not(.inquiry-empty)')).toHaveCount(1);
+ await page.getByRole('button',{name:'Izmeni stavku 1',exact:true}).click();await page.locator('#kW').fill('160');await page.locator('#kDodaj').click();await expect(page.locator('#kList')).toContainText('160 × 140');
+ expect(await page.evaluate(()=>window.duotimStavke()[0].sirina)).toBe(160);
+ await page.getByRole('button',{name:'Obriši stavku 1',exact:true}).click();await expect(page.locator('#kList .inquiry-empty')).toBeVisible();
 });
 
 test('homepage sections fit a desktop screen',async({page})=>{

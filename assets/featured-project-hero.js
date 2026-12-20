@@ -3,7 +3,7 @@
   if (!works) return;
   const panels = [...works.querySelectorAll('.fph-panel')];
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const delay = 6000;
+  const delay = 3000;
   let active = 0;
   let timer;
   let visible = false;
@@ -20,13 +20,7 @@
     panels[active].inert = true;
     panels[index].inert = false;
     active = index;
-    works.querySelectorAll('[data-work-index]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.workIndex)===active)));
   }
-
-  works.querySelectorAll('[data-work-index]').forEach(button=>button.addEventListener('click',()=>{
-    show(Number(button.dataset.workIndex));
-    schedule();
-  }));
 
   function canRotate() {
     return visible && !document.hidden && !hovered &&

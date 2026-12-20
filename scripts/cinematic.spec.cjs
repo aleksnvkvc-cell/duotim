@@ -30,13 +30,14 @@ test('hero catalog automatically changes product and description on a phone',asy
  await page.setViewportSize({width:360,height:640});
  await page.goto('http://localhost:8771/index.html');
  const host=page.getByRole('region',{name:'Iz kataloga Duo Tim'});
- await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Prozori i balkonska vrata ↗');
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Prozori i balkonska vrata');
  await expect(host.locator('[data-slide-prev],[data-slide-next]')).toHaveCount(0);
- await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata ↗',{timeout:10000});
- await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata ↗');
- await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('Model DT-011');
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata',{timeout:4000});
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata');
+ await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('kolekciju ulaznih vrata');
  await expect(host.locator('output,button')).toHaveCount(0);
- await expect(host.locator('.hero-slide:not([hidden]) a')).toHaveAttribute('href','katalog.html#ulazna');
+ await expect(page.locator('.fph-header a')).toHaveCount(1);await expect(page.locator('.fph-header a')).toContainText('Pogledaj još');await expect(page.locator('.fph-works button')).toHaveCount(0);await expect(page.locator('[data-offer-carousel] a')).toHaveCount(0);
+ await expect(host.locator('a')).toHaveCount(0);
 
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(362);
  await expect(page.getByText('SVETLOST / PROSTOR / DUO TIM',{exact:true})).toHaveCount(0);
@@ -104,9 +105,9 @@ test('offer rotates a larger center product between two smaller neighbours witho
  await expect(host.locator('.offer:not([hidden])')).toHaveCount(3);
  const trio=await host.locator('[data-offer-position]').evaluateAll(nodes=>Object.fromEntries(nodes.map(el=>[el.dataset.offerPosition,{left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right}])));
  expect(trio.left.right).toBeLessThan(trio.center.left);expect(trio.center.right).toBeLessThan(trio.right.left);
- await expect(host.locator('[data-offer-position="center"]')).toHaveAttribute('href','katalog.html#prozori');
+ await expect(host.locator('[data-offer-position="center"] h3')).toContainText('Prozori');
  expect(await host.locator('[data-offer-position="center"] img').evaluate(el=>el.clientHeight)).toBeGreaterThan(await host.locator('[data-offer-position="right"] img').evaluate(el=>el.clientHeight));
- await expect(host.locator('[data-offer-position="center"]')).toHaveAttribute('href','katalog.html#ulazna',{timeout:10000});
+ await expect(host.locator('[data-offer-position="center"] h3')).toContainText('Ulazna',{timeout:4000});
  await expect(page.locator('#scena-ponuda .screen-pagination')).toHaveCount(0);
  for(const img of await host.locator('.offer:not([hidden]) img').all()){await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);const ratio=await img.evaluate(el=>({rendered:el.clientWidth/el.clientHeight,native:el.naturalWidth/el.naturalHeight,height:el.clientHeight,nativeHeight:el.naturalHeight}));expect(Math.abs(ratio.rendered-ratio.native)).toBeLessThan(.02);expect(ratio.height).toBeLessThanOrEqual(ratio.nativeHeight*.6+1);}
 });
@@ -119,7 +120,7 @@ test('extended works slideshow loads new photographs only when their turn approa
  await page.locator('#scena-radovi').scrollIntoViewIfNeeded();await page.mouse.move(0,0);
  for(let i=1;i<=6;i++){
   await panels.nth(i).locator('img').evaluate(async img=>{if(img.getAttribute('src'))await img.decode();});
-  await page.clock.fastForward(6100);
+  await page.clock.fastForward(3100);
   await expect(panels.nth(i)).not.toHaveAttribute('inert','');
  }
  await expect(added).toHaveAttribute('src','assets/gallery/smederevo-trodelni-prozor-roletna-spolja-t.webp');
