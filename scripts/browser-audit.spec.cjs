@@ -109,3 +109,14 @@ for(const width of [360,1440]) test('featured heading stays above the work displ
  const boxes=await page.locator('.fph-works').evaluate(el=>{const bar=el.querySelector('.section-heading').getBoundingClientRect(),display=el.querySelector('.work-carousel').getBoundingClientRect();return {headingBottom:bar.bottom,displayTop:display.top};});
  expect(boxes.headingBottom).toBeLessThanOrEqual(boxes.displayTop+1);
 });
+
+for(const width of [360,1440]) test('rounded interface keeps its responsive layout '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const [name,selector] of [['index','.hero-slide:not([hidden]) img'],['radovi','.gallery a img'],['katalog','.catalog-grid img'],['kontakt','.contact-list a']]){
+  await page.goto('http://localhost:8765/'+name+'.html');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const el=page.locator(selector).first();await expect(el).toBeAttached();
+  expect(await el.evaluate(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius))).toBeGreaterThanOrEqual(12);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
+ }
+});
