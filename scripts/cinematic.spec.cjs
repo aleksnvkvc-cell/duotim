@@ -170,3 +170,17 @@ test('gallery waits to fetch hidden photographs until their page is visible',asy
  await first.getByRole('button',{name:/^Dalje:/}).click();
  await expect.poll(()=>first.locator('.gallery > a:not(.screen-off) img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>1&&!image.dataset.gallerySrc))).toBe(true);
 });
+
+// Legacy grid styles must not shift captions away from the center of either carousel.
+for(const viewport of [{width:360,height:640},{width:390,height:844},{width:1440,height:900}]) test('both carousel captions stay centered '+viewport.width,async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize(viewport);await page.goto('http://localhost:8771/index.html');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ for(const id of ['scena-radovi','scena-ponuda']){
+  const host=page.locator('#'+id+' [data-offer-carousel]');await host.scrollIntoViewIfNeeded();
+  await expect(host.locator('.offer:not([hidden])')).toHaveCount(3);
+  await expect.poll(()=>host.locator('.offer:not([hidden]) img').evaluateAll(images=>images.every(img=>img.complete&&img.naturalWidth>1))).toBe(true);
+  const layout=await host.locator('.offer:not([hidden])').evaluateAll(items=>items.map(item=>{const center=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2;};const title=item.querySelector('h3'),img=item.querySelector('img'),desc=item.querySelector('p');return {titleOffset:Math.abs(center(title)-center(item)),imageOffset:Math.abs(center(img)-center(item)),descOffset:getComputedStyle(desc).display==='none'?0:Math.abs(center(desc)-center(item)),titleBelow:title.getBoundingClientRect().top>=img.getBoundingClientRect().bottom-1};}));
+  for(const item of layout){expect(item.titleOffset).toBeLessThanOrEqual(1);expect(item.imageOffset).toBeLessThanOrEqual(1);expect(item.descOffset).toBeLessThanOrEqual(1);expect(item.titleBelow).toBe(true);}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width+2);
+ }
+});
