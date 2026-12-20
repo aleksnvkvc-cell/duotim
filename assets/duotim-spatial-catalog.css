@@ -33,3 +33,22 @@
  :root[data-theme] main.catalog-page>.catalog-group .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
  :root[data-theme] main.catalog-page>.catalog-group .catalog-grid img{max-height:170px}
 }
+
+/* Give actual completed work more visual weight without stretching its image. */
+:root[data-theme] main.arch-home.cinema-home #scena-radovi .work-carousel.offer-carousel-ready{
+ --work-image-height:clamp(145px,calc(var(--section-screen) - 300px),420px);
+}
+:root[data-theme] main.arch-home.cinema-home #scena-radovi .work-carousel.offer-carousel-ready .offer[data-offer-position="center"] img.offer-photo{
+ max-height:min(var(--work-image-height),calc(var(--catalog-source-height)*.85px));
+}
+:root[data-theme] main.arch-home.cinema-home #scena-radovi .work-carousel.offer-carousel-ready .offer:not([data-offer-position="center"]) img.offer-photo{
+ max-height:clamp(95px,16svh,145px);
+}
+@media(max-width:720px){
+ :root[data-theme] main.arch-home.cinema-home #scena-radovi .work-carousel.offer-carousel-ready{
+  --work-image-height:clamp(120px,calc(var(--section-screen) - 320px),280px);
+ }
+ :root[data-theme] main.arch-home.cinema-home #scena-radovi .work-carousel.offer-carousel-ready .offer:not([data-offer-position="center"]) img.offer-photo{
+  max-height:clamp(65px,11svh,88px);
+ }
+}
