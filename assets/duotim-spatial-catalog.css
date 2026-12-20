@@ -52,3 +52,22 @@
   max-height:clamp(65px,11svh,88px);
  }
 }
+
+/* A clear hierarchy: large focal title, smaller supporting copy. */
+:root[data-theme] main.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer[data-offer-position="center"] h3{
+ font-size:clamp(21px,2.15vw,30px);line-height:1.13;font-weight:750;
+}
+:root[data-theme] main.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer:not([data-offer-position="center"]) h3{
+ font-size:clamp(14px,1.35vw,18px);line-height:1.25;font-weight:650;
+}
+:root[data-theme] main.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer p{font-size:clamp(13px,1vw,15px);line-height:1.4}
+:root[data-theme] main.catalog-page>.catalog-group h3{font-size:clamp(24px,2.4vw,34px);line-height:1.15;margin-bottom:6px}
+:root[data-theme] main.catalog-page>.catalog-group .catalog-note{font-size:13px;line-height:1.4}
+:root[data-theme] main.catalog-page>.catalog-group .catalog-grid .kat-cap{font-size:14px;line-height:1.35}
+:root[data-theme] main.catalog-page>.catalog-group .catalog-grid img{width:auto;height:auto;max-width:100%;object-fit:contain}
+@media(max-width:720px){
+ :root[data-theme] main.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer[data-offer-position="center"] h3{font-size:20px}
+ :root[data-theme] main.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer:not([data-offer-position="center"]) h3{font-size:12px}
+ :root[data-theme] main.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer p{font-size:12px}
+ :root[data-theme] main.catalog-page>.catalog-group .catalog-grid .kat-cap{font-size:13px}
+}

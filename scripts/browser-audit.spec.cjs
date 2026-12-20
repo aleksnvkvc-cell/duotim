@@ -139,3 +139,16 @@ test('both home slideshows have subtle depth without new controls',async({page})
  await page.emulateMedia({reducedMotion:'reduce'});
  expect(await page.locator('#scena-ponuda [data-offer-position=left] img').evaluate(el=>getComputedStyle(el).transform)).toBe('none');
 });
+
+test('catalogue image proportions and work showcase hierarchy',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://localhost:8765/katalog.html');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const img=page.locator('main.catalog-page>.catalog-group img');await img.evaluateAll(images=>images.forEach(i=>i.loading='eager'));
+ await expect.poll(()=>img.evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth>0))).toBe(true);
+ const ratios=await img.evaluateAll(images=>images.map(i=>Math.abs((i.clientWidth/i.clientHeight)/(i.naturalWidth/i.naturalHeight)-1)));
+ expect(Math.max(...ratios)).toBeLessThan(.03);
+ await page.goto('http://localhost:8765/index.html');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const host=page.locator('#scena-radovi [data-offer-carousel]');await host.scrollIntoViewIfNeeded();
+ const sizes=await host.locator('[data-offer-position]').evaluateAll(items=>Object.fromEntries(items.map(a=>[a.dataset.offerPosition,{image:a.querySelector('img').clientHeight,title:parseFloat(getComputedStyle(a.querySelector('h3')).fontSize)}])));
+ expect(sizes.center.image).toBeGreaterThan(320);expect(sizes.center.title).toBeGreaterThan(sizes.left.title);expect(sizes.center.title).toBeGreaterThan(sizes.right.title);
+});
