@@ -12,3 +12,6 @@
 /* Preserve the open catalogue and all existing product photo proportions. */
 :root[data-theme] main.catalog-page .catalog-group .catalog-grid img{border-radius:var(--duo-frame-radius)}
 @media print{ :root[data-theme] main :is(.gallery img,.catalog-grid img){border-radius:0} }
+
+/* Remove the decorative dash only from the home hero's location label. */
+.arch-home .fph-header .eyebrow::before{content:none;display:none}
