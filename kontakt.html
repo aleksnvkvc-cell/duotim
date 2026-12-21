@@ -155,7 +155,7 @@
 :root[data-theme] main .contact-list :is(a,.contact-address,.contact-email){border-radius:var(--duo-control-radius)}
 :root[data-theme] main :is(input,select,textarea){border-radius:var(--duo-control-radius)}
 @supports (background-image:image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))){
- :root[data-theme]{--metal-content:linear-gradient(#383c40e0,#383c40e0),image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))}
+ :root[data-theme] body,:root[data-theme] main{background-image:var(--metal-grain),linear-gradient(#383c40e0,#383c40e0),image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))}
 }
 </style>
 <link rel="preload" as="image" href="assets/fast/brushed-metal.avif" type="image/avif" fetchpriority="high">
