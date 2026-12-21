@@ -149,12 +149,11 @@
 <!-- Contact-only critical curves and background: no extra render-blocking request. -->
 <style id="contact-critical-finish">
 :root{--duo-frame-radius:clamp(14px,1.5vw,22px);--duo-control-radius:12px}
-:root[data-theme] body main :is(.btn,.page-cta>a,.arch-actions>a){border-radius:999px}
-:root[data-theme] body :is(.menu-btn,.editor-close,.screen-pagination button,.map-link,.catalog-jumps a){border-radius:var(--duo-control-radius)}
-:root[data-theme] main :is(.gallery>a,.card,.profile,.profile-detail,.konf-draw,.inquiry-table-scroll,.map,.inquiry-editor){border-radius:var(--duo-frame-radius)}
+:root[data-theme] body main :is(.btn,.page-cta>a){border-radius:999px}
+:root[data-theme] body :is(.menu-btn,.editor-close,.screen-pagination button,.map-link){border-radius:var(--duo-control-radius)}
+:root[data-theme] main :is(.konf-draw,.inquiry-table-scroll,.map,.inquiry-editor){border-radius:var(--duo-frame-radius)}
 :root[data-theme] main .contact-list :is(a,.contact-address,.contact-email){border-radius:var(--duo-control-radius)}
 :root[data-theme] main :is(input,select,textarea){border-radius:var(--duo-control-radius)}
-@media print{ :root[data-theme] main :is(.gallery img,.offer img,.profile-detail img,.catalog-grid img){border-radius:0} }
 @supports (background-image:image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))){
  :root[data-theme]{--metal-content:linear-gradient(#383c40e0,#383c40e0),image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))}
 }
