@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: npm install --no-save @playwright/test @axe-core/playwright lighthouse
@@ -26,7 +26,7 @@ jobs:
         if: always()
         run: |
           node -e "const fs=require('fs'); for(const f of fs.readdirSync('.').filter(f=>/^lighthouse-.*\.json$/.test(f))){const x=JSON.parse(fs.readFileSync(f)); console.log(f,JSON.stringify(Object.fromEntries(Object.entries(x.categories).map(([k,v])=>[k,v.score]))));} if(fs.existsSync('axe-report.json')) console.log(fs.readFileSync('axe-report.json','utf8'));"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: quality-reports

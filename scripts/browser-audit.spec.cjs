@@ -152,3 +152,14 @@ test('catalogue image proportions and work showcase hierarchy',async({page})=>{
  const sizes=await host.locator('[data-offer-position]').evaluateAll(items=>Object.fromEntries(items.map(a=>[a.dataset.offerPosition,{image:a.querySelector('img').clientHeight,title:parseFloat(getComputedStyle(a.querySelector('h3')).fontSize)}])));
  expect(sizes.center.image).toBeGreaterThan(320);expect(sizes.center.title).toBeGreaterThan(sizes.left.title);expect(sizes.center.title).toBeGreaterThan(sizes.right.title);
 });
+
+test('catalogue previews preserve full resolution links',async({page})=>{
+ await page.goto('http://localhost:8765/katalog.html');
+ const previews=page.locator('main.catalog-page>.catalog-group .catalog-grid a:has(img[src*="/previews/"])');
+ await expect(previews).toHaveCount(26);
+ for(const a of await previews.all()){
+  const source=await a.locator('img').getAttribute('src'),full=await a.getAttribute('href');
+  expect(full).not.toContain('/previews/');expect(full.split('/').pop()).toBe(source.split('/').pop());
+  expect(await a.locator('img').getAttribute('loading')).toBe('lazy');
+ }
+});
