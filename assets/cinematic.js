@@ -1,7 +1,7 @@
 (()=>{'use strict';
  function start(){
   if(!document.querySelector('.cinema-home'))return;
-  const definitions=[['scena-dom','Dom'],['scena-radovi','Radovi'],['scena-ponuda','Ponuda'],['scena-profili','Profili'],['scena-kontakt','Kontakt']];
+  const definitions=[['scena-dom','Dom'],['scena-ponuda','Katalog'],['scena-radovi','Radovi'],['scena-profili','Profili'],['scena-kontakt','Kontakt']];
   const nav=document.createElement('nav');nav.className='scene-navigation';nav.setAttribute('aria-label','Scene početne stranice');
   const links=new Map();definitions.forEach(([id,label],i)=>{const el=document.getElementById(id);if(!el)return;const a=document.createElement('a');a.href='#'+id;a.title=label;a.setAttribute('aria-label',label);if(!i)a.setAttribute('aria-current','step');nav.append(a);links.set(el,a);});document.body.append(nav);
   // Browser-managed intersections replace per-frame reads and scene style writes.

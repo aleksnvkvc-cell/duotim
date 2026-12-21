@@ -184,3 +184,21 @@ for(const viewport of [{width:360,height:640},{width:390,height:844},{width:1440
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width+2);
  }
 });
+
+test('catalog precedes works in the homepage and both menus match on every page',async({page})=>{
+ for(const width of [360,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://localhost:8771/index.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  expect(await page.locator('.cinema-scene').evaluateAll(nodes=>nodes.map(el=>el.id))).toEqual(['scena-ponuda','scena-radovi','scena-profili','scena-kontakt']);
+  expect(await page.locator('.scene-navigation a').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('href')))).toEqual(['#scena-dom','#scena-ponuda','#scena-radovi','#scena-profili','#scena-kontakt']);
+  await expect(page.locator('#scena-ponuda .section-more')).toHaveAttribute('href','katalog.html');
+  await expect(page.locator('#scena-radovi .section-more')).toHaveAttribute('href','radovi.html');
+ }
+ for(const name of ['index','usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
+  await page.goto('http://localhost:8771/'+name+'.html');
+  const expected=['./','o-nama.html','usluge.html','katalog.html','radovi.html','kontakt.html'];
+  expect(await page.locator('nav[aria-label="Glavna navigacija"] a').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('href')))).toEqual(expected);
+  expect(await page.locator('#mobileNav > a').evaluateAll(nodes=>nodes.slice(0,6).map(el=>el.getAttribute('href')))).toEqual(expected);
+ }
+});
