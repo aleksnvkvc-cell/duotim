@@ -21,12 +21,14 @@ test('failed simulated delivery preserves the visitor message and offers another
 test('table and full inquiry form fit a screen and submit structured items',async({page})=>{
  for(const size of [{width:360,height:640},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]){
   await page.setViewportSize(size);const payload=await prepare(page,200,{ok:true});
-  await page.getByRole('button',{name:'+ Dodaj stavku',exact:true}).click();await page.locator('#kW').fill('125');await page.locator('#kDodaj').click();
+  const table=page.locator('#pregled-stavki'),add=page.getByRole('button',{name:'+ Dodaj stavku',exact:true});
+  await expect(table).toBeHidden();await expect(add).toHaveAttribute('aria-expanded','false');
+  await add.click();await expect(table).toBeVisible();await expect(add).toHaveAttribute('aria-expanded','true');await page.locator('#kW').fill('125');await page.locator('#kDodaj').click();
   await expect(page.locator('#kList')).toContainText('125 × 140');
   if(size.width===360){for(let i=0;i<3;i++){await page.getByRole('button',{name:'+ Dodaj stavku',exact:true}).click();await page.locator('#kDodaj').click();}}
   await page.locator('#upit').evaluate(el=>scrollTo(0,el.getBoundingClientRect().top+scrollY-document.querySelector('body > header').getBoundingClientRect().height));
   const box=await page.locator('#upit').evaluate(el=>({height:el.clientHeight,scroll:el.scrollHeight,bottom:el.getBoundingClientRect().bottom,viewport:innerHeight}));expect(box.scroll).toBeLessThanOrEqual(box.height+2);expect(box.bottom).toBeLessThanOrEqual(box.viewport+2);
   const form=page.locator('#upitForm');for(const field of await form.locator('input:not([name=web]),textarea,.page-cta button').all())await expect(field).toBeInViewport();
-  await form.getByLabel('Ime i prezime').fill('Provera tabele');await form.getByLabel('Telefon',{exact:true}).fill('0600000000');await form.getByRole('button',{name:'Pošalji upit',exact:true}).click();await expect(form.getByRole('status')).toContainText('Hvala');expect(payload().stavke[0]).toMatchObject({sirina:125,visina:140,komada:1});expect(payload().stavke).toHaveLength(size.width===360?4:1);
+  await form.getByLabel('Ime i prezime').fill('Provera tabele');await form.getByLabel('Telefon',{exact:true}).fill('0600000000');await form.getByRole('button',{name:'Pošalji upit',exact:true}).click();await expect(form.getByRole('status')).toContainText('Hvala');expect(payload().stavke[0]).toMatchObject({sirina:125,visina:140,komada:1});expect(payload().stavke).toHaveLength(size.width===360?4:1);await expect(table).toBeHidden();await expect(add).toHaveAttribute('aria-expanded','false');
  }
 });

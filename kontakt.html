@@ -148,6 +148,8 @@
 <noscript><link rel="stylesheet" href="assets/kontakt-fast.min.css?v=20261220-inquiry"></noscript>
 <!-- Contact-only critical curves and background: no extra render-blocking request. -->
 <style id="contact-critical-finish">
+#pregled-stavki[hidden]{display:none!important}
+#upit.inquiry-one-screen #upitForm[data-table-collapsed]{grid-template-rows:repeat(5,auto);align-content:start}
 :root{--duo-frame-radius:clamp(14px,1.5vw,22px);--duo-control-radius:12px}
 :root[data-theme] body main :is(.btn,.page-cta>a){border-radius:999px}
 :root[data-theme] body :is(.menu-btn,.editor-close,.screen-pagination button,.map-link){border-radius:var(--duo-control-radius)}
@@ -228,7 +230,7 @@
         </div>
       </div></div></div></section>
 
-  <section class="block screen-stage inquiry-one-screen" id="upit" aria-labelledby="upit-naslov"><div class="wrap"><div class="inquiry-heading"><h2 id="upit-naslov">Vaš upit</h2><button class="btn" type="button" id="new-inquiry-item">+ Dodaj stavku</button></div><form id="upitForm" aria-describedby="upit-uputstvo" method="post"><div id="pregled-stavki" class="inquiry-table-scroll" tabindex="0" aria-label="Tabela stavki upita"><table class="inquiry-table"><caption class="sr-only">Stavke koje šaljete uz upit</caption><thead><tr><th scope="col">Proizvod</th><th scope="col">Mere (cm)</th><th scope="col">Kom.</th><th scope="col"><span class="sr-only">Izmena</span></th></tr></thead><tbody id="kList"><tr class="inquiry-empty"><td colspan="4">Dodajte stavke ili opišite šta vam treba u poruci.</td></tr></tbody></table></div><div class="inquiry-contact-fields"><label>Ime i prezime<input name="ime" required="" autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" required="" autocomplete="tel"></label></div>
+  <section class="block screen-stage inquiry-one-screen" id="upit" aria-labelledby="upit-naslov"><div class="wrap"><div class="inquiry-heading"><h2 id="upit-naslov">Vaš upit</h2><button class="btn" type="button" id="new-inquiry-item" aria-controls="pregled-stavki" aria-expanded="false" aria-haspopup="dialog">+ Dodaj stavku</button></div><form id="upitForm" data-table-collapsed="" aria-describedby="upit-uputstvo" method="post"><div id="pregled-stavki" hidden="" class="inquiry-table-scroll" tabindex="0" aria-label="Tabela stavki upita"><table class="inquiry-table"><caption class="sr-only">Stavke koje šaljete uz upit</caption><thead><tr><th scope="col">Proizvod</th><th scope="col">Mere (cm)</th><th scope="col">Kom.</th><th scope="col"><span class="sr-only">Izmena</span></th></tr></thead><tbody id="kList"><tr class="inquiry-empty"><td colspan="4">Dodajte stavke ili opišite šta vam treba u poruci.</td></tr></tbody></table></div><div class="inquiry-contact-fields"><label>Ime i prezime<input name="ime" required="" autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" required="" autocomplete="tel"></label></div>
         
         
         <label>Poruka (šta vam treba, dimenzije, lokacija)<textarea name="poruka" rows="2"></textarea></label>
@@ -475,7 +477,8 @@
   }
   window.duotimPrepare = function () { if(editing>=0 && !saveItem())return false; if(items.length) { var ta=document.querySelector('#upitForm textarea[name="poruka"]'); var base=ta.value; if(lastText && base.includes(lastText))base=base.replace(lastText,'').trimEnd(); lastText=items.join('\n'); ta.value=base+(base?'\n':'')+lastText; } return true; };
   window.duotimStavke = function () { return itemsData.slice(); };
-  window.duotimStavkeReset = function () { items = []; itemsData = []; lastText = ''; editing=-1; $('kDodaj').textContent='Dodaj još stavki'; renderList();  };
+  function showTable(open){ $('pregled-stavki').hidden=!open; $('upitForm').toggleAttribute('data-table-collapsed',!open); $('new-inquiry-item').setAttribute('aria-expanded',String(open)); }
+  window.duotimStavkeReset = function () { items = []; itemsData = []; lastText = ''; editing=-1; $('kDodaj').textContent='Dodaj još stavki'; renderList(); showTable(false); };
   function renderList() {
     var body=$('kList');body.innerHTML='';
     if(!items.length){var empty=body.insertRow();empty.className='inquiry-empty';var cell=empty.insertCell();cell.colSpan=4;cell.textContent='Dodajte stavke ili opišite šta vam treba u poruci.';}
@@ -486,10 +489,10 @@
     });
   }
   $('kDodaj').addEventListener('click',function(){if(!saveItem())return;$('konf').close();});
-  $('new-inquiry-item').addEventListener('click',function(){editing=-1;$('kDodaj').textContent='Sačuvaj stavku';$('konf').showModal();});
+  $('new-inquiry-item').addEventListener('click',function(){showTable(true);editing=-1;$('kDodaj').textContent='Sačuvaj stavku';$('konf').showModal();});
   $('konf').querySelector('.editor-close').addEventListener('click',function(){$('konf').close();});
   $('konf').addEventListener('close',function(){editing=-1;});
-  function openFromHash(){if(location.hash==='#konf'){$('upit').scrollIntoView({block:'start',behavior:'instant'});if(!$('konf').open)$('konf').showModal();}}
+  function openFromHash(){if(location.hash==='#konf'){showTable(true);$('upit').scrollIntoView({block:'start',behavior:'instant'});if(!$('konf').open)$('konf').showModal();}}
   window.addEventListener('hashchange',openFromHash);openFromHash();
   if('IntersectionObserver' in window)new IntersectionObserver(function(entries){document.documentElement.classList.toggle('inquiry-visible',entries[0].isIntersecting);},{threshold:.2}).observe($('upit'));
   draw();
