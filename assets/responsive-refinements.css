@@ -33,7 +33,6 @@ main .inquiry-table-scroll:focus-visible { outline:2px solid #fbb400; outline-of
   .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer:not([data-offer-position="center"]) h3 { font-size:12px; overflow-wrap:anywhere; }
   #kontakt-podaci .contact-phone-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
   #kontakt-podaci .contact-socials { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  #upit.inquiry-one-screen #upitForm label { font-size:14px; line-height:1.35; }
   #upit.inquiry-one-screen #upitForm input:not([name=web]), #konf.inquiry-editor :is(input,select) { font-size:16px; }
   .inquiry-table { min-width:420px; }
   .inquiry-table button { min-width:44px; }
@@ -67,6 +66,11 @@ main .inquiry-table-scroll:focus-visible { outline:2px solid #fbb400; outline-of
     height:auto; min-height:max(0px,var(--section-screen,0px));
   }
   .screen-ready main:not(.arch-home) .screen-stage:not([hidden]) { max-height:none; }
+  .screen-ready main .screen-stage > .wrap { flex-shrink:1; }
+}
+/* Keep the approved one-screen inquiry from 360x640 upward. Only
+   extremely short or narrow viewports need a vertically flowing form. */
+@media (max-width: 340px), (max-height: 600px) {
   .screen-ready main:not(.arch-home) #upit.inquiry-one-screen {
     height:auto; min-height:0;
   }
@@ -74,7 +78,7 @@ main .inquiry-table-scroll:focus-visible { outline:2px solid #fbb400; outline-of
   #upit.inquiry-one-screen #upitForm { grid-template-rows:auto auto auto auto auto auto; }
   #upit.inquiry-one-screen #upitForm textarea { min-height:64px; resize:vertical; }
   main .inquiry-table-scroll { max-height:220px; }
-  .screen-ready main .screen-stage > .wrap { flex-shrink:1; }
+  #upit.inquiry-one-screen #upitForm label { font-size:14px; line-height:1.35; }
 }
 @media (orientation:landscape) and (max-height: 500px) {
   /* Do not cover the scarce vertical viewport with a sticky masthead. */
