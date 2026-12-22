@@ -202,3 +202,16 @@ test('catalog precedes works in the homepage and both menus match on every page'
   expect(await page.locator('#mobileNav > a').evaluateAll(nodes=>nodes.slice(0,6).map(el=>el.getAttribute('href')))).toEqual(expected);
  }
 });
+
+// The brand reference changes only the heading's visual treatment, not the hero layout.
+test('ALU PVC brand treatment is legible and inside the hero title at all widths',async({page})=>{
+ for(const size of [{width:320,height:568},{width:360,height:640},{width:768,height:900},{width:1440,height:900}]){
+  await page.setViewportSize(size);await page.goto('http://localhost:8771/index.html');
+  const mark=page.locator('#home-title .hero-material-lockup');
+  await expect(mark).toBeVisible();
+  await expect(page.locator('#home-title')).toHaveAttribute('aria-label','ALU i PVC stolarija po meri');
+  const info=await mark.evaluate(el=>{const r=el.getBoundingClientRect(),parent=el.closest('.cinema-title').getBoundingClientRect();return {left:r.left,right:r.right,min:parent.left,max:parent.right,alu:getComputedStyle(el.firstElementChild).color,aluBg:getComputedStyle(el.firstElementChild).backgroundColor,pvc:getComputedStyle(el.lastElementChild).color,pvcBg:getComputedStyle(el.lastElementChild).backgroundColor}});
+  expect(info.left).toBeGreaterThanOrEqual(info.min-1);expect(info.right).toBeLessThanOrEqual(info.max+1);
+  expect(info.alu).toBe('rgb(251, 180, 0)');expect(info.aluBg).toBe('rgb(23, 25, 27)');expect(info.pvc).toBe('rgb(23, 25, 27)');expect(info.pvcBg).toBe('rgb(251, 180, 0)');
+ }
+});
