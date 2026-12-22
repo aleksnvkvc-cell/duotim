@@ -94,14 +94,23 @@ for f in sorted(Path('.').glob('*.html')):
         if src.startswith('assets/'):
             check(Path(unquote(urlsplit(src).path)).is_file(), 'missing image: '+src)
             check(bool(a.get('width')) and bool(a.get('height')), 'missing image dimensions: '+src)
-        if a.get('data-gallery-src') or a.get('data-carousel-src'):
-            check(False, 'image URL must be crawlable directly in HTML')
-        for candidate in a.get('srcset','').split(','):
+        for attr in ['data-gallery-src', 'data-carousel-src']:
+            deferred = a.get(attr)
+            if deferred:
+                check(Path(unquote(urlsplit(deferred).path)).is_file(), 'missing deferred image: '+deferred)
+                check(bool(a.get('alt')) and bool(a.get('width')) and bool(a.get('height')), 'deferred image lacks alt/dimensions: '+deferred)
+                check('lazy' == a.get('loading'), 'deferred image should be lazy loaded: '+deferred)
+                image_urls = {loc.text for loc in sitemap.findall('sm:url/image:image/image:loc', SITEMAP_NS)}
+                check(BASE + deferred in image_urls, 'deferred image absent from sitemap: '+deferred)
+        for candidate in (a.get('srcset','') + ',' + a.get('data-carousel-srcset','')).split(','):
             candidate = candidate.strip()
             if candidate:
                 asset = candidate.split()[0]
                 if asset.startswith('assets/'):
                     check(Path(unquote(urlsplit(asset).path)).is_file(), 'missing srcset asset: '+asset)
+    gallery_sources = {a.get('data-gallery-src') for a in p.images if a.get('data-gallery-src')}
+    native_sources = {a.get('src') for a in p.images if a.get('src')}
+    check(gallery_sources <= native_sources, 'gallery missing no-JS image fallback')
     for href in p.links:
         u = urlsplit(href)
         if not u.scheme and not u.netloc and u.path and not u.path.startswith('/'):

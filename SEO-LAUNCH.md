@@ -16,5 +16,5 @@
 ## Responsive and image-indexing verification
 - All eight public pages use the separate, cacheable `assets/responsive-refinements.css` layer after their generated entry bundles. It is deliberately independent of the first-screen CSS build so the base visual theme remains unchanged.
 - Check short and landscape screens, large text, menu keyboard focus, the inquiry table's horizontal scrolling, and ensure every section remains readable rather than forcing overflow into adjacent sections.
-- Catalogue and work images use actual HTML image URLs, dimensions and native lazy loading. Check the image sitemap and submit it in Search Console after deployment.
+- Catalogue images use native lazy loading; work images keep the existing visibility-based loader, real image links and gallery noscript fallbacks. Image URLs are included in the sitemap. Submit it in Search Console after deployment.
 - On a GitHub Pages project URL, `/duotim/robots.txt` is inside the project. Robots instructions are host-root scoped; verify the actual host-root robots.txt or use the verified custom domain. The sitemap can be submitted directly.
