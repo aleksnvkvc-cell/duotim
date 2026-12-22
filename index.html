@@ -201,7 +201,19 @@
 #home-title .hero-material-lockup>span{display:block;padding:.09em .18em .12em}
 #home-title .hero-material-alu{background:#17191b;color:#fbb400}
 #home-title .hero-material-pvc{background:#fbb400;color:#17191b}
-</style></head>
+</style><style id="duo-intro-style">
+html.duo-intro-pending .logo-assembly,html.duo-intro-playing .logo-assembly{visibility:hidden}
+html.duo-intro-pending .logo-assembly img,html.duo-intro-playing .logo-assembly img{animation-play-state:paused!important}
+#duo-intro[hidden]{display:none!important}
+#duo-intro{position:fixed;inset:var(--duo-intro-top,64px) 0 0;z-index:9;display:grid;place-items:center;overflow:hidden;background:#24272b;color:#fff;opacity:1;transition:opacity .3s ease;isolation:isolate}
+#duo-intro.duo-intro-out{opacity:0;pointer-events:none}
+#duo-intro video{width:100%;height:100%;max-width:640px;max-height:100%;object-fit:contain;display:block;pointer-events:none}
+#duo-intro-skip{position:absolute;top:14px;right:max(16px,env(safe-area-inset-right));border:1px solid #85878a;background:#24272beb;color:#fff;border-radius:999px;font:600 14px/1.2 system-ui;padding:11px 17px;cursor:pointer;z-index:1}
+#duo-intro-skip:focus-visible{outline:2px solid #fbb400;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#duo-intro{display:none!important;transition:none}html.duo-intro-pending .logo-assembly,html.duo-intro-playing .logo-assembly{visibility:visible}}
+</style>
+<script id="duo-intro-gate">(()=>{try{if(location.hash||sessionStorage.getItem('duo-intro-v1')||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return;document.documentElement.classList.add('duo-intro-pending');window.duoIntroDeadline=setTimeout(()=>document.documentElement.classList.remove('duo-intro-pending'),2600)}catch{}})();</script>
+</head>
 <body id="vrh">
 
 <header class="flyer-unified-header">
@@ -251,6 +263,7 @@
  </div>
 </header>
 
+<div id="duo-intro" hidden><video id="duo-intro-video" muted playsinline preload="none" aria-hidden="true" width="640" height="640"></video><button id="duo-intro-skip" type="button">Preskoči uvod</button></div>
 <main id="main" class="arch-home cinema-home" data-screen-layout=""><div class="identity"><span class="logo-assembly"><img class="logo-static" src="assets/logo-light.png" width="640" height="314" alt="DUO TIM"><span class="logo-pieces" aria-hidden="true"><img class="logo-piece logo-letter-d" data-logo-part="D" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-u" data-logo-part="U" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-o" data-logo-part="O" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-window" data-logo-part="prozor" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-back" data-logo-part="zadnji okvir" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-front" data-logo-part="prednji okvir" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-t" data-logo-part="T" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-i" data-logo-part="I" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-m" data-logo-part="M" src="assets/logo-light.png" width="640" height="314" alt=""></span></span><svg class="chevron" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path fill="#25282c" d="M0 2 Q500 62 1000 2 V36 H0Z"></path><path d="M-1 2 Q500 62 1001 2" stroke="#fbb400" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 <!-- Adapted from 21st.dev Featured Project Hero by ibrandify: https://21st.dev/@ibrandify/components/featured-project-hero . Vanilla HTML/CSS/JS with optional GSAP motion. -->
 <section class="arch-hero fph" aria-labelledby="home-title"><div class="wrap">
@@ -310,4 +323,17 @@
 <script defer="" src="assets/home-screen.js?v=1"></script>
 
 
-<script src="assets/cinematic.js?v=20261221-home-order" defer=""></script><script src="assets/hero-slideshow.js?v=20261220-auto" defer=""></script><script src="assets/offer-carousel.js?v=20261221-responsive-sizes" defer=""></script></body></html>
+<script src="assets/cinematic.js?v=20261221-home-order" defer=""></script><script src="assets/hero-slideshow.js?v=20261220-auto" defer=""></script><script src="assets/offer-carousel.js?v=20261221-responsive-sizes" defer=""></script><script id="duo-intro-run">(()=>{'use strict';const root=document.documentElement,layer=document.getElementById('duo-intro'),video=document.getElementById('duo-intro-video'),skip=document.getElementById('duo-intro-skip'),header=document.querySelector('body > header');if(!root.classList.contains('duo-intro-pending'))return;let finished=false,active=false,timer=0;
+const preference=matchMedia('(prefers-reduced-motion: reduce)');
+function fit(){layer.style.setProperty('--duo-intro-top',Math.max(0,header?.getBoundingClientRect().bottom||0)+'px')}
+function finish(){if(finished)return;finished=true;clearTimeout(timer);clearTimeout(window.duoIntroDeadline);root.classList.remove('duo-intro-pending','duo-intro-playing');video.pause();removeEventListener('resize',fit);removeEventListener('scroll',scrolling);removeEventListener('pagehide',finish);document.removeEventListener('pointerdown',outside,true);document.removeEventListener('focusin',focus);preference.removeEventListener?.('change',motion);if(active){layer.classList.add('duo-intro-out');setTimeout(()=>{layer.hidden=true;video.removeAttribute('src');video.load()},320)}else{layer.hidden=true;video.removeAttribute('src');video.load()}}
+function outside(e){if(!layer.contains(e.target))finish()}
+function focus(e){if(!layer.contains(e.target))finish()}
+function scrolling(){if(scrollY>24)finish()}
+function motion(e){if(e.matches)finish()}
+skip.addEventListener('click',finish);video.addEventListener('ended',finish);video.addEventListener('error',finish);video.addEventListener('playing',()=>{if(finished)return;if(!root.classList.contains('duo-intro-pending')){finish();return}active=true;clearTimeout(window.duoIntroDeadline);clearTimeout(timer);try{sessionStorage.setItem('duo-intro-v1','1')}catch{}root.classList.replace('duo-intro-pending','duo-intro-playing');fit();layer.hidden=false;timer=setTimeout(finish,6900);},{once:true});
+addEventListener('resize',fit,{passive:true});addEventListener('scroll',scrolling,{passive:true});addEventListener('pagehide',finish,{once:true});document.addEventListener('pointerdown',outside,true);document.addEventListener('focusin',focus);preference.addEventListener?.('change',motion);
+function start(){if(finished||!root.classList.contains('duo-intro-pending')||scrollY>24){finish();return}video.muted=true;video.src='assets/fast/hero-intro-v1.mp4';timer=setTimeout(finish,1800);const p=video.play();if(p)p.catch(finish)}
+function schedule(){if('requestIdleCallback'in window)requestIdleCallback(start,{timeout:450});else setTimeout(start,100)}
+if(document.readyState==='complete')schedule();else addEventListener('load',schedule,{once:true});
+})();</script></body></html>
