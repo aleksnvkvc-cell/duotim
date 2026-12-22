@@ -18,8 +18,16 @@ class Page(HTMLParser):
         self.data = ''
         self.links = []
         self.images = []
+        self.ids = []
+        self.lang = ''
+        self.viewport = ''
+        self.structured = []
+        self.styles = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if 'id' in a: self.ids.append(a['id'])
+        if tag == 'html': self.lang = a.get('lang', '')
+        if tag == 'link' and a.get('rel') == 'stylesheet': self.styles.append(a.get('href', ''))
         if tag == 'meta':
             self.meta[a.get('name', a.get('property', ''))] = a.get('content', '')
         if tag == 'link' and a.get('rel') == 'canonical':
@@ -39,16 +47,21 @@ class Page(HTMLParser):
         if tag == 'head': self.in_head = False
         if tag == 'title' and self.in_head: self.in_title = False
         if tag == 'script' and self.in_json:
-            json.loads(self.data)
+            self.structured.append(json.loads(self.data))
             self.in_json = False
 
-SITEMAP_NS = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-urls = {loc.text for loc in ET.parse('sitemap.xml').findall('sm:url/sm:loc', SITEMAP_NS)}
+SITEMAP_NS = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9', 'image': 'http://www.google.com/schemas/sitemap-image/1.1'}
+sitemap = ET.parse('sitemap.xml')
+urls = {loc.text for loc in sitemap.findall('sm:url/sm:loc', SITEMAP_NS)}
 titles, descriptions, expected = set(), set(), set()
 errors = []
-for f in sorted(Path('.').glob('*.html')):
+parsed = {}
+for f in Path('.').glob('*.html'):
     p = Page()
     p.feed(f.read_text(encoding='utf-8'))
+    parsed[f.name] = p
+for f in sorted(Path('.').glob('*.html')):
+    p = parsed[f.name]
     if 'noindex' in p.meta.get('robots',''): continue
     url = BASE + ('' if f.name == 'index.html' else f.name)
     expected.add(url)
@@ -56,20 +69,51 @@ for f in sorted(Path('.').glob('*.html')):
         if not ok: errors.append(f'{f}: {msg}')
     check(p.canonical == [url], 'canonical mismatch')
     check(p.h1 == 1, 'expected one H1')
+    check(p.lang == 'sr-Latn', 'expected Serbian Latin document language')
+    check('width=device-width' in p.meta.get('viewport',''), 'mobile viewport missing')
+    check('user-scalable=no' not in p.meta.get('viewport',''), 'zoom disabled')
+    check(len(p.ids) == len(set(p.ids)), 'duplicate fragment IDs')
+    check(any('responsive-refinements.css' in url for url in p.styles), 'responsive layer missing')
     check(bool(p.title.strip()) and p.title not in titles, 'missing or duplicate title')
     d = p.meta.get('description','')
     check(bool(d) and d not in descriptions, 'missing or duplicate description')
     check(p.meta.get('og:title') == p.title, 'Open Graph title mismatch')
     check(p.meta.get('twitter:title') == p.title, 'Twitter title mismatch')
     check(p.meta.get('og:url') == url, 'Open Graph URL mismatch')
+    check(p.meta.get('og:description') == d, 'Open Graph description mismatch')
+    check(p.meta.get('twitter:description') == d, 'Twitter description mismatch')
+    for doc in p.structured:
+        for node in doc.get('@graph', []):
+            if node.get('@id','').endswith('#webpage'):
+                check(node.get('url') == url and node.get('description') == d, 'WebPage schema mismatch')
     titles.add(p.title)
     descriptions.add(d)
     for a in p.images:
         check('alt' in a, 'image missing alt attribute')
+        src = a.get('src', '')
+        if src.startswith('assets/'):
+            check(Path(unquote(urlsplit(src).path)).is_file(), 'missing image: '+src)
+            check(bool(a.get('width')) and bool(a.get('height')), 'missing image dimensions: '+src)
+        if a.get('data-gallery-src') or a.get('data-carousel-src'):
+            check(False, 'image URL must be crawlable directly in HTML')
+        for candidate in a.get('srcset','').split(','):
+            candidate = candidate.strip()
+            if candidate:
+                asset = candidate.split()[0]
+                if asset.startswith('assets/'):
+                    check(Path(unquote(urlsplit(asset).path)).is_file(), 'missing srcset asset: '+asset)
     for href in p.links:
         u = urlsplit(href)
         if not u.scheme and not u.netloc and u.path and not u.path.startswith('/'):
             check(Path(unquote(u.path)).exists(), 'broken local link: '+href)
+        if not u.scheme and not u.netloc and u.fragment:
+            target = unquote(u.path) or f.name
+            if target in ('.', './'): target = 'index.html'
+            if target in parsed:
+                check(unquote(u.fragment) in parsed[target].ids, 'broken fragment: '+href)
+for image in sitemap.findall('sm:url/image:image/image:loc', SITEMAP_NS):
+    if not image.text or not image.text.startswith(BASE) or not Path(unquote(image.text.removeprefix(BASE))).is_file():
+        errors.append('Invalid image sitemap asset: '+str(image.text))
 if urls != expected: errors.append('Sitemap does not match indexable pages')
 if errors: raise SystemExit('\n'.join(errors))
 print(f'SEO checks passed for {len(expected)} pages')

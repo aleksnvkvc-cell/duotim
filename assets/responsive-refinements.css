@@ -1,0 +1,89 @@
+/* Responsive refinement layer: loaded after existing page-specific styles.
+   Preserve the industrial theme and normal screen stages; let content grow
+   rather than overlap or clip on short viewports or with larger text. */
+main .wrap, main .grid > *, main .section-heading > *, main .offering > *,
+main .contact-list > *, main .profile-story > * { min-width: 0; }
+main :is(h1,h2,h3,p,.kat-cap,.work-photo-caption,.value) { overflow-wrap: break-word; }
+main :is(img,video,iframe) { max-width: 100%; }
+main :is(input,textarea,select) { max-width:100%; min-width:0; }
+main a:focus-visible, main button:focus-visible, header a:focus-visible,
+header button:focus-visible, footer a:focus-visible {
+  outline: 2px solid #fbb400; outline-offset: 3px;
+}
+body > header .mobile-nav { max-height: calc(100dvh - var(--screen-header, 96px)); overscroll-behavior: contain; }
+body > header .mobile-nav a { min-height: 44px; }
+main .catalog-jumps a { display:inline-flex; align-items:center; min-height:44px; }
+main .inquiry-table-scroll { max-width:100%; overflow-x:auto; }
+main .inquiry-table-scroll:focus-visible { outline:2px solid #fbb400; outline-offset:2px; }
+#konf.inquiry-editor { max-height:calc(100dvh - 24px); overscroll-behavior:contain; }
+
+@media (max-width: 960px) {
+  body > header .mobile-nav.open { padding-bottom:env(safe-area-inset-bottom, 0px); }
+  footer .social a { min-height:44px; }
+}
+@media (max-width: 720px) {
+  .arch-home.cinema-home .fph-header :is(.cinema-title,.fph-intro) { padding-inline-start:0; min-width:0; }
+  .arch-home.cinema-home .fph-header .fph-intro .lead { font-size:15px; line-height:1.45; }
+  .arch-home.cinema-home .fph-header .btn { font-size:14px; white-space:normal; text-align:center; }
+  .arch-home.cinema-home .fph-header h1 { font-size:clamp(32px,9vw,56px); letter-spacing:-.035em; }
+  .cinema-home .hero-slide-description { font-size:12px; line-height:1.35; }
+  .cinema-home .hero-slide { grid-template-rows:minmax(100px,1fr) auto; }
+  .cinema-home .hero-slide figcaption { min-width:0; }
+  .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer p { font-size:14px; }
+  .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer:not([data-offer-position="center"]) h3 { font-size:12px; overflow-wrap:anywhere; }
+  #kontakt-podaci .contact-phone-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #kontakt-podaci .contact-socials { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #upit.inquiry-one-screen #upitForm label { font-size:14px; line-height:1.35; }
+  #upit.inquiry-one-screen #upitForm input:not([name=web]), #konf.inquiry-editor :is(input,select) { font-size:16px; }
+  .inquiry-table { min-width:420px; }
+  .inquiry-table button { min-width:44px; }
+  .screen-stage .gallery :is(.kat-cap,figcaption), :root[data-theme] main.catalog-page .catalog-group .catalog-grid .kat-cap { font-size:14px; }
+}
+@media (max-width: 480px) {
+  .arch-home.cinema-home .fph-header { grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:12px; }
+  .arch-home.cinema-home .fph-header .eyebrow { font-size:11px; line-height:1.4; letter-spacing:.09em; }
+  .cinema-home .cinema-object.hero-slideshow { width:100%; min-width:0; height:clamp(210px,35svh,300px); }
+  .cinema-home .hero-slide h2 { font-size:16px; }
+  .screen-ready main.arch-home.cinema-home .cinema-scene.screen-stage { padding-bottom:clamp(44px,7svh,64px); }
+  .cinema-home .cinema-scene::after { font-size:clamp(17px,5vw,25px); white-space:normal; }
+  .screen-stage .section-heading { flex-wrap:wrap; gap:4px 12px; }
+  .screen-stage .profile-story { grid-template-columns:minmax(0,1fr); }
+  #konf.inquiry-editor { padding:14px; }
+  .inquiry-heading { flex-wrap:wrap; }
+  .inquiry-contact-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 340px) {
+  .arch-home.cinema-home .fph-header { grid-template-columns:minmax(0,1fr); }
+  .cinema-home .cinema-title, .cinema-home .fph-intro, .cinema-home .cinema-object.hero-slideshow { grid-column:1; grid-row:auto; }
+  .inquiry-contact-fields { grid-template-columns:minmax(0,1fr); }
+  #kontakt-podaci .contact-phone-links, #kontakt-podaci .contact-socials { grid-template-columns:minmax(0,1fr); }
+}
+/* Content-fit fallback is limited to small or short screens. Collection
+   paging still uses the viewport as its budget; all catalogue models stay
+   in the normal document flow. */
+@media (max-width: 720px), (max-height: 600px) {
+  .arch-home.cinema-home .fph-header { height:auto; min-height:max(0px,var(--hero-screen,0px)); }
+  .screen-ready main.arch-home .screen-stage:not([hidden]) {
+    height:auto; min-height:max(0px,var(--section-screen,0px));
+  }
+  .screen-ready main:not(.arch-home) .screen-stage:not([hidden]) { max-height:none; }
+  .screen-ready main:not(.arch-home) #upit.inquiry-one-screen {
+    height:auto; min-height:0;
+  }
+  #upit.inquiry-one-screen > .wrap { height:auto; }
+  #upit.inquiry-one-screen #upitForm { grid-template-rows:auto auto auto auto auto auto; }
+  #upit.inquiry-one-screen #upitForm textarea { min-height:64px; resize:vertical; }
+  main .inquiry-table-scroll { max-height:220px; }
+  .screen-ready main .screen-stage > .wrap { flex-shrink:1; }
+}
+@media (orientation:landscape) and (max-height: 500px) {
+  /* Do not cover the scarce vertical viewport with a sticky masthead. */
+  :root[data-theme] body > header.flyer-unified-header { position:relative; }
+  html { scroll-padding-top:8px; }
+  .arch-home.cinema-home .fph-header { min-height:0; }
+  .screen-ready main .screen-stage:not([hidden]) { min-height:0; }
+  .screen-ready main.arch-home .screen-stage:not([hidden]) { min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+}

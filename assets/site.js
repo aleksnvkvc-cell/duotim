@@ -34,6 +34,10 @@
     setMenu(false);
   });
 
+  // Reset the expanded state when leaving the mobile breakpoint.
+  var desktopNav = window.matchMedia('(min-width: 961px)');
+  desktopNav.addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+
   // tapping anywhere outside the open menu closes it
   document.addEventListener('click', function (e) {
     if (!mobileNav.classList.contains('open')) return;
@@ -42,7 +46,10 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
+    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+      setMenu(false);
+      menuBtn.focus();
+    }
   });
 
   var desktop = window.matchMedia('(min-width: 801px)');
