@@ -203,11 +203,11 @@
 #home-title .hero-material-pvc{background:#fbb400;color:#17191b}
 </style><style id="duo-intro-style">
 :root{--duo-notch:36px;--duo-notch-negative:calc(-1 * var(--duo-notch));--duo-notch-mask:calc(100% - var(--duo-notch) + 1px);--duo-notch-edge:calc(var(--duo-notch) * .9444444444);--duo-notch-center:calc(var(--duo-notch) * .1111111111)}
-.arch-home.cinema-home .identity{min-height:calc(clamp(156px,13.6vw,285px) + var(--duo-notch) + 12px);display:grid;align-items:center;padding:8px 0 calc(var(--duo-notch) + 4px)}
+.arch-home.cinema-home .identity{min-height:calc(clamp(156px,13vw,275px) + var(--duo-notch) + 6px);display:grid;align-items:center;padding:8px 0 calc(var(--duo-notch) + 4px)}
 .duo-brand-stage{position:relative;width:100%}
-@media(max-width:720px){.arch-home.cinema-home .identity{min-height:calc(clamp(108px,32vw,225px) + var(--duo-notch) + 12px)}}
+@media(max-width:720px){.arch-home.cinema-home .identity{min-height:calc(clamp(108px,30.5vw,215px) + var(--duo-notch) + 6px)}}
 #duo-intro[hidden]{display:none!important}
-#duo-intro{position:absolute;inset:0;z-index:1;overflow:hidden;background:#282b2f;box-sizing:border-box;display:grid;place-items:center;padding:9px 4% calc(var(--duo-notch) + 9px);opacity:1;pointer-events:none;transition:opacity .3s ease;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--duo-notch-edge)),50% calc(100% - var(--duo-notch-center)),0 calc(100% - var(--duo-notch-edge)))}
+#duo-intro{position:absolute;inset:0;z-index:1;overflow:hidden;background:#282b2f;box-sizing:border-box;display:grid;place-items:center;padding:5px 4% calc(var(--duo-notch) + 5px);opacity:1;pointer-events:none;transition:opacity .3s ease;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--duo-notch-edge)),50% calc(100% - var(--duo-notch-center)),0 calc(100% - var(--duo-notch-edge)))}
 #duo-intro.duo-intro-loading,#duo-intro.duo-intro-out{opacity:0}
 #duo-intro video,#duo-intro canvas{width:100%;height:auto;max-height:100%;aspect-ratio:36/5;object-fit:contain;object-position:center center;display:block;border-radius:10px;mask-image:linear-gradient(to right,transparent,#000 7px,#000 calc(100% - 7px),transparent),linear-gradient(to bottom,transparent,#000 5px,#000 calc(100% - 5px),transparent);mask-composite:intersect}
 @media(max-width:720px){#duo-intro{padding-inline:5%}#duo-intro video,#duo-intro canvas{aspect-ratio:3/1;border-radius:8px}}
