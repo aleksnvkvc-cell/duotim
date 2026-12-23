@@ -122,10 +122,106 @@ main.catalog-page + .lb img{border-radius:0}
 @media(max-width:600px){:root[data-theme] main.catalog-page>.catalog-group .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}:root[data-theme] main.catalog-page>.catalog-group .catalog-grid img{max-height:170px}}
 @media(max-width:720px){:root[data-theme] main.catalog-page>.catalog-group .catalog-grid .kat-cap{font-size:13px}}
 @supports (background-image:image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))){
+ :root[data-theme]{--metal-content:linear-gradient(#383c40e0,#383c40e0),image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))}
  :root[data-theme] body,:root[data-theme] main,:root[data-theme] main .page-head{background-image:var(--metal-grain),linear-gradient(#383c40e0,#383c40e0),image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))}
 }
 </style>
-<link rel="stylesheet" href="assets/responsive-refinements.css?v=20261222"></head>
+<style id="catalog-responsive-refinements">
+/* Responsive refinement layer: loaded after existing page-specific styles.
+   Preserve the industrial theme and normal screen stages; let content grow
+   rather than overlap or clip on short viewports or with larger text. */
+main .wrap, main .grid > *, main .section-heading > *, main .offering > *,
+main .contact-list > *, main .profile-story > * { min-width: 0; }
+main :is(h1,h2,h3,p,.kat-cap,.work-photo-caption,.value) { overflow-wrap: break-word; }
+main :is(img,video,iframe) { max-width: 100%; }
+main :is(input,textarea,select) { max-width:100%; min-width:0; }
+main a:focus-visible, main button:focus-visible, header a:focus-visible,
+header button:focus-visible, footer a:focus-visible {
+  outline: 2px solid #fbb400; outline-offset: 3px;
+}
+body > header .mobile-nav { max-height: calc(100dvh - var(--screen-header, 96px)); overscroll-behavior: contain; }
+body > header .mobile-nav a { min-height: 44px; }
+main .catalog-jumps a { display:inline-flex; align-items:center; min-height:44px; }
+main .inquiry-table-scroll { max-width:100%; overflow-x:auto; }
+main .inquiry-table-scroll:focus-visible { outline:2px solid #fbb400; outline-offset:2px; }
+#konf.inquiry-editor { max-height:calc(100dvh - 24px); overscroll-behavior:contain; }
+
+@media (max-width: 960px) {
+  body > header .mobile-nav.open { padding-bottom:env(safe-area-inset-bottom, 0px); }
+  footer .social a { min-height:44px; }
+}
+@media (max-width: 720px) {
+  .arch-home.cinema-home .fph-header :is(.cinema-title,.fph-intro) { padding-inline-start:0; min-width:0; }
+  .arch-home.cinema-home .fph-header .fph-intro .lead { font-size:15px; line-height:1.45; }
+  .arch-home.cinema-home .fph-header .btn { font-size:14px; white-space:normal; text-align:center; }
+  .arch-home.cinema-home .fph-header h1 { font-size:clamp(32px,9vw,56px); letter-spacing:-.035em; }
+  .cinema-home .hero-slide-description { font-size:12px; line-height:1.35; }
+  .cinema-home .hero-slide { grid-template-rows:minmax(100px,1fr) auto; }
+  .cinema-home .hero-slide figcaption { min-width:0; }
+  .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer p { font-size:14px; }
+  .arch-home.cinema-home .screen-stage .offer-carousel-ready .offer:not([data-offer-position="center"]) h3 { font-size:12px; overflow-wrap:anywhere; }
+  #kontakt-podaci .contact-phone-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #kontakt-podaci .contact-socials { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #upit.inquiry-one-screen #upitForm input:not([name=web]), #konf.inquiry-editor :is(input,select) { font-size:16px; }
+  .inquiry-table { min-width:420px; }
+  .inquiry-table button { min-width:44px; }
+  .screen-stage .gallery :is(.kat-cap,figcaption), :root[data-theme] main.catalog-page .catalog-group .catalog-grid .kat-cap { font-size:14px; }
+}
+@media (max-width: 480px) {
+  .arch-home.cinema-home .fph-header { grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:12px; }
+  .arch-home.cinema-home .fph-header .eyebrow { font-size:11px; line-height:1.4; letter-spacing:.09em; }
+  .cinema-home .cinema-object.hero-slideshow { width:100%; min-width:0; height:clamp(210px,35svh,300px); }
+  .cinema-home .hero-slide h2 { font-size:16px; }
+  .screen-ready main.arch-home.cinema-home .cinema-scene.screen-stage { padding-bottom:clamp(44px,7svh,64px); }
+  .cinema-home .cinema-scene::after { font-size:clamp(17px,5vw,25px); white-space:normal; }
+  .screen-stage .section-heading { flex-wrap:wrap; gap:4px 12px; }
+  .screen-stage .profile-story { grid-template-columns:minmax(0,1fr); }
+  #konf.inquiry-editor { padding:14px; }
+  .inquiry-heading { flex-wrap:wrap; }
+  .inquiry-contact-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 340px) {
+  .arch-home.cinema-home .fph-header { grid-template-columns:minmax(0,1fr); }
+  .cinema-home .cinema-title, .cinema-home .fph-intro, .cinema-home .cinema-object.hero-slideshow { grid-column:1; grid-row:auto; }
+  .inquiry-contact-fields { grid-template-columns:minmax(0,1fr); }
+  #kontakt-podaci .contact-phone-links, #kontakt-podaci .contact-socials { grid-template-columns:minmax(0,1fr); }
+}
+/* Content-fit fallback is limited to small or short screens. Collection
+   paging still uses the viewport as its budget; all catalogue models stay
+   in the normal document flow. */
+@media (max-width: 720px), (max-height: 600px) {
+  .arch-home.cinema-home .fph-header { height:auto; min-height:max(0px,var(--hero-screen,0px)); }
+  .screen-ready main.arch-home .screen-stage:not([hidden]) {
+    height:auto; min-height:max(0px,var(--section-screen,0px));
+  }
+  .screen-ready main:not(.arch-home) .screen-stage:not([hidden]) { max-height:none; }
+  .screen-ready main .screen-stage > .wrap { flex-shrink:1; }
+}
+/* Keep the approved one-screen inquiry from 360x640 upward. Only
+   extremely short or narrow viewports need a vertically flowing form. */
+@media (max-width: 340px), (max-height: 600px) {
+  .screen-ready main:not(.arch-home) #upit.inquiry-one-screen {
+    height:auto; min-height:0;
+  }
+  #upit.inquiry-one-screen > .wrap { height:auto; }
+  #upit.inquiry-one-screen #upitForm { grid-template-rows:auto auto auto auto auto auto; }
+  #upit.inquiry-one-screen #upitForm textarea { min-height:64px; resize:vertical; }
+  main .inquiry-table-scroll { max-height:220px; }
+  #upit.inquiry-one-screen #upitForm label { font-size:14px; line-height:1.35; }
+}
+@media (orientation:landscape) and (max-height: 500px) {
+  /* Do not cover the scarce vertical viewport with a sticky masthead. */
+  :root[data-theme] body > header.flyer-unified-header { position:relative; }
+  html { scroll-padding-top:8px; }
+  .arch-home.cinema-home .fph-header { min-height:0; }
+  .screen-ready main .screen-stage:not([hidden]) { min-height:0; }
+  .screen-ready main.arch-home .screen-stage:not([hidden]) { min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+}
+
+</style></head>
 <body>
 
 <header class="flyer-unified-header">
@@ -184,7 +280,7 @@ main.catalog-page + .lb img{border-radius:0}
  
  
  </div>
- </section><section class="block" id="boje"><div class="wrap"><h2 id="profili-katalog-naslov">PVC i ALU profili</h2><div class="grid" style="margin-block:16px"><article class="card"><a href="profili.html#decco"><img src="assets/fast/logo-decco.webp" width="344" height="145" loading="lazy" decoding="async" alt="Decco" style="height:44px;width:auto;max-width:100%;background:white"><h3>PVC – Decco<svg role="img" aria-label="Poljska" width="27" height="18" viewBox="0 0 30 20" style="display:inline-block;vertical-align:middle;margin-left:8px;flex-shrink:0;border:1px solid #888;border-radius:2px;box-sizing:content-box"><title>Poljska</title><rect x="0" y="0" width="30" height="10" fill="#fff"></rect><rect x="0" y="10" width="30" height="10" fill="#dc143c"></rect></svg></h3></a></article><article class="card"><a href="profili.html#salamander"><img src="assets/fast/logo-salamander.webp" width="344" height="218" loading="lazy" decoding="async" alt="Salamander" style="height:44px;width:auto;max-width:100%;background:white"><h3>PVC – Salamander<svg role="img" aria-label="Nemačka" width="27" height="18" viewBox="0 0 30 20" style="display:inline-block;vertical-align:middle;margin-left:8px;flex-shrink:0;border:1px solid #888;border-radius:2px;box-sizing:content-box"><title>Nemačka</title><rect x="0" y="0" width="30" height="6.667" fill="#000"></rect><rect x="0" y="6.667" width="30" height="6.667" fill="#dd0000"></rect><rect x="0" y="13.333" width="30" height="6.667" fill="#ffce00"></rect></svg></h3></a></article><article class="card"><a href="profili.html#elvial"><img src="assets/fast/logo-elvial.webp" width="320" height="110" loading="lazy" decoding="async" alt="Elvial" style="height:44px;width:auto;max-width:100%;background:white"><h3>ALU – Elvial<svg role="img" aria-label="Grčka" width="27" height="18" viewBox="0 0 30 20" style="display:inline-block;vertical-align:middle;margin-left:8px;flex-shrink:0;border:1px solid #888;border-radius:2px;box-sizing:content-box"><title>Grčka</title><rect x="0" y="0" width="30" height="20" fill="#0d5eaf"></rect><path stroke="#fff" stroke-width="2.222" d="M0 3.333H30M0 7.778H30M0 12.222H30M0 16.667H30"></path><rect width="11.111" height="11.111" fill="#0d5eaf"></rect><path stroke="#fff" stroke-width="2.222" d="M5.556 0v11.111M0 5.556h11.111"></path></svg></h3></a></article></div><p class="profile-intro" style="margin:12px 0 0">Za izradu PVC stolarije koristimo profile Decco i Salamander, a za aluminijumsku stolariju Elvial. Izbor profila, stakla i okova prilagođavamo nameni objekta, dimenzijama otvora, željenoj toplotnoj i zvučnoj izolaciji i vašem budžetu.</p></div></section>
+ </section><section class="block" id="boje"><div class="wrap"><h2 id="profili-katalog-naslov">PVC i ALU profili</h2><div class="grid" style="margin-block:16px"><article class="card"><a href="profili.html#decco"><img src="assets/fast/logo-decco.webp" width="344" height="145" loading="eager" fetchpriority="low" decoding="async" alt="Decco" style="height:44px;width:auto;max-width:100%;background:white"><h3>PVC – Decco<svg role="img" aria-label="Poljska" width="27" height="18" viewBox="0 0 30 20" style="display:inline-block;vertical-align:middle;margin-left:8px;flex-shrink:0;border:1px solid #888;border-radius:2px;box-sizing:content-box"><title>Poljska</title><rect x="0" y="0" width="30" height="10" fill="#fff"></rect><rect x="0" y="10" width="30" height="10" fill="#dc143c"></rect></svg></h3></a></article><article class="card"><a href="profili.html#salamander"><img src="assets/fast/logo-salamander.webp" width="344" height="218" loading="eager" fetchpriority="low" decoding="async" alt="Salamander" style="height:44px;width:auto;max-width:100%;background:white"><h3>PVC – Salamander<svg role="img" aria-label="Nemačka" width="27" height="18" viewBox="0 0 30 20" style="display:inline-block;vertical-align:middle;margin-left:8px;flex-shrink:0;border:1px solid #888;border-radius:2px;box-sizing:content-box"><title>Nemačka</title><rect x="0" y="0" width="30" height="6.667" fill="#000"></rect><rect x="0" y="6.667" width="30" height="6.667" fill="#dd0000"></rect><rect x="0" y="13.333" width="30" height="6.667" fill="#ffce00"></rect></svg></h3></a></article><article class="card"><a href="profili.html#elvial"><img src="assets/fast/logo-elvial.webp" width="320" height="110" loading="eager" fetchpriority="low" decoding="async" alt="Elvial" style="height:44px;width:auto;max-width:100%;background:white"><h3>ALU – Elvial<svg role="img" aria-label="Grčka" width="27" height="18" viewBox="0 0 30 20" style="display:inline-block;vertical-align:middle;margin-left:8px;flex-shrink:0;border:1px solid #888;border-radius:2px;box-sizing:content-box"><title>Grčka</title><rect x="0" y="0" width="30" height="20" fill="#0d5eaf"></rect><path stroke="#fff" stroke-width="2.222" d="M0 3.333H30M0 7.778H30M0 12.222H30M0 16.667H30"></path><rect width="11.111" height="11.111" fill="#0d5eaf"></rect><path stroke="#fff" stroke-width="2.222" d="M5.556 0v11.111M0 5.556h11.111"></path></svg></h3></a></article></div><p class="profile-intro" style="margin:12px 0 0">Za izradu PVC stolarije koristimo profile Decco i Salamander, a za aluminijumsku stolariju Elvial. Izbor profila, stakla i okova prilagođavamo nameni objekta, dimenzijama otvora, željenoj toplotnoj i zvučnoj izolaciji i vašem budžetu.</p></div></section>
 
  
 
