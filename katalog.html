@@ -122,8 +122,7 @@ main.catalog-page + .lb img{border-radius:0}
 @media(max-width:600px){:root[data-theme] main.catalog-page>.catalog-group .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}:root[data-theme] main.catalog-page>.catalog-group .catalog-grid img{max-height:170px}}
 @media(max-width:720px){:root[data-theme] main.catalog-page>.catalog-group .catalog-grid .kat-cap{font-size:13px}}
 @supports (background-image:image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))){
- :root[data-theme]{--metal-content:linear-gradient(#383c40e0,#383c40e0),image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))}
- :root[data-theme] body,:root[data-theme] main,:root[data-theme] main .page-head{background-image:var(--metal-grain),linear-gradient(#383c40e0,#383c40e0),image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))}
+ :root[data-theme] body,:root[data-theme] main,:root[data-theme] main.catalog-page,:root[data-theme] main .page-head,:root[data-theme] main .page-head.photo-heading{background-image:var(--metal-grain),linear-gradient(#383c40e0,#383c40e0),image-set(url("assets/fast/brushed-metal.avif") type("image/avif"),url("assets/hero-brushed-metal.webp") type("image/webp"))}
 }
 </style>
 <link rel="stylesheet" href="assets/responsive-refinements.css?v=20261222" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="assets/responsive-refinements.css?v=20261222"></noscript></head>
