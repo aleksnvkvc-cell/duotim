@@ -205,13 +205,14 @@
 :root{--duo-notch:36px;--duo-notch-negative:calc(-1 * var(--duo-notch));--duo-notch-mask:calc(100% - var(--duo-notch) + 1px);--duo-notch-edge:calc(var(--duo-notch) * .9444444444);--duo-notch-center:calc(var(--duo-notch) * .1111111111)}
 .duo-brand-stage{position:relative;width:100%}
 #duo-intro[hidden]{display:none!important}
-#duo-intro{position:absolute;inset:0;z-index:1;overflow:hidden;background:#282b2f;opacity:1;pointer-events:none;transition:opacity .3s ease;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--duo-notch-edge)),50% calc(100% - var(--duo-notch-center)),0 calc(100% - var(--duo-notch-edge)))}
+#duo-intro{position:absolute;inset:0;z-index:1;overflow:hidden;background:#282b2f;opacity:1;pointer-events:none;transition:opacity .9s cubic-bezier(.4,0,.2,1);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--duo-notch-edge)),50% calc(100% - var(--duo-notch-center)),0 calc(100% - var(--duo-notch-edge)))}
 #duo-intro.duo-intro-loading,#duo-intro.duo-intro-out{opacity:0}
 #duo-intro video,#duo-intro canvas{width:100%;height:100%;object-fit:cover;object-position:center 50%;display:block}
+.duo-brand-stage .logo-assembly{transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 html.duo-intro-playing .logo-assembly{opacity:0}
 .arch-home .identity .chevron{z-index:2}
 #duo-intro video[hidden],#duo-intro canvas[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){#duo-intro{transition:none}}
+@media(prefers-reduced-motion:reduce){#duo-intro,.duo-brand-stage .logo-assembly{transition:none}}
 </style>
 
 </head>
@@ -326,8 +327,8 @@ html.duo-intro-playing .logo-assembly{opacity:0}
 
 <script src="assets/cinematic.js?v=20261221-home-order" defer=""></script><script src="assets/hero-slideshow.js?v=20261220-auto" defer=""></script><script src="assets/offer-carousel.js?v=20261221-responsive-sizes" defer=""></script><script id="duo-intro-run">(()=>{'use strict';const root=document.documentElement,layer=document.getElementById('duo-intro'),video=document.getElementById('duo-intro-video'),canvas=document.getElementById('duo-intro-fallback'),preference=matchMedia('(prefers-reduced-motion: reduce)');let finished=false,started=false,active=false,alternate=false,watch=0,stalls=0,clock=0,delay=0,kind='desktop';
 const count=13,chapter=2400,duration=count*chapter;
-function show(){active=true;layer.hidden=false;layer.classList.remove('duo-intro-loading');root.classList.add('duo-intro-playing')}
-function finish(){if(finished)return;finished=true;clearTimeout(delay);clearTimeout(watch);clearTimeout(stalls);clearInterval(clock);video.pause();root.classList.remove('duo-intro-playing');removeEventListener('pagehide',finish);document.removeEventListener('visibilitychange',visible);const hide=()=>{layer.hidden=true;video.removeAttribute('src');video.load()};if(active){layer.classList.add('duo-intro-out');setTimeout(hide,320)}else hide()}
+function show(){active=true;layer.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(finished)return;layer.classList.remove('duo-intro-loading');root.classList.add('duo-intro-playing')}))}
+function finish(){if(finished)return;finished=true;clearTimeout(delay);clearTimeout(watch);clearTimeout(stalls);clearInterval(clock);video.pause();root.classList.remove('duo-intro-playing');removeEventListener('pagehide',finish);document.removeEventListener('visibilitychange',visible);const hide=()=>{layer.hidden=true;video.removeAttribute('src');video.load()};if(active){layer.classList.add('duo-intro-out');setTimeout(hide,950)}else hide()}
 function fallback(){if(finished||alternate)return;alternate=true;clearTimeout(watch);clearTimeout(stalls);const offset=Math.min(count-1,Math.floor((video.currentTime||0)*1000/chapter));video.pause();video.hidden=true;video.removeAttribute('src');video.load();root.classList.remove('duo-intro-playing');layer.classList.add('duo-intro-loading');const sprite=new Image();sprite.onload=()=>{if(finished)return;clearTimeout(watch);const ctx=canvas.getContext('2d');if(!ctx){finish();return}canvas.width=sprite.naturalWidth;canvas.height=Math.round(sprite.naturalHeight/count);let index=offset;const draw=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(sprite,0,index*canvas.height,canvas.width,canvas.height,0,0,canvas.width,canvas.height)};draw();canvas.hidden=false;show();clock=setInterval(()=>{if(++index>=count){finish();return}draw()},chapter)};sprite.onerror=finish;sprite.src='assets/fast/hero-offers-'+kind+'-v4.webp';watch=setTimeout(()=>{if(!active||canvas.hidden)finish()},15000)}
 function play(){if(finished||alternate)return;video.muted=true;video.defaultMuted=true;video.playsInline=true;try{const p=video.play();if(p)p.catch(fallback)}catch{fallback()}}
 video.addEventListener('ended',()=>{if(!alternate)finish()});video.addEventListener('error',fallback);video.addEventListener('playing',()=>{if(finished||alternate)return;clearTimeout(watch);clearTimeout(stalls);show();watch=setTimeout(finish,duration+8000)});video.addEventListener('waiting',()=>{if(started&&!alternate){clearTimeout(stalls);stalls=setTimeout(fallback,3500)}});
