@@ -217,19 +217,23 @@ html.duo-intro-playing .logo-assembly{opacity:0}
 </style>
 
 <style id="hero-extended-v-style">
-.arch-home.cinema-home .fph-header{height:auto;min-height:max(500px,var(--hero-screen,500px));padding-block:28px;align-content:center}
-.arch-home.cinema-home .cinema-object.hero-slideshow{height:clamp(450px,66svh,650px);width:100%;min-height:0;align-self:center}
-.arch-home.cinema-home .hero-slide{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 92px;justify-items:center;align-items:center;gap:14px;padding:0}
+.arch-home.cinema-home .fph-header{height:auto;min-height:0;padding-block:22px;gap:12px 5%;align-content:center}
+.arch-home.cinema-home .cinema-object.hero-slideshow{height:clamp(290px,43svh,420px);width:100%;min-height:0;align-self:center}
+.arch-home.cinema-home .hero-slide{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:8px;padding:0}
 .arch-home.cinema-home .hero-slide img{mask-image:none;-webkit-mask-image:none;object-fit:contain;object-position:center center;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;align-self:center;justify-self:center}
-.arch-home.cinema-home .hero-slide figcaption{width:100%;text-align:center;align-self:center;padding-inline:8px}
+.arch-home.cinema-home .hero-slide figcaption{width:100%;min-height:72px;text-align:center;align-self:center;padding-inline:4px}
+.arch-home.cinema-home .fph-intro .lead{max-width:32ch}
 @media(max-width:720px){
-.arch-home.cinema-home .fph-header{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;height:auto;min-height:0;gap:14px;padding-block:24px 28px;align-content:start}
-.arch-home.cinema-home .fph-header :is(.cinema-title,.fph-intro,.cinema-object.hero-slideshow){grid-column:1;grid-row:auto;padding-inline-start:0;min-width:0}
-.arch-home.cinema-home .cinema-object.hero-slideshow{height:clamp(365px,52svh,450px)}
-.arch-home.cinema-home .hero-slide{grid-template-rows:minmax(0,1fr) 76px;gap:10px}
+.arch-home.cinema-home .fph-header{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto auto;height:auto;min-height:0;gap:10px 12px;padding-block:18px 20px;align-content:center}
+.arch-home.cinema-home .fph-header .cinema-title{grid-column:1/-1;grid-row:1;padding-inline-start:0;min-width:0}
+.arch-home.cinema-home .fph-header .fph-intro{grid-column:1;grid-row:2;align-self:center;padding-inline-start:0;min-width:0}
+.arch-home.cinema-home .fph-header .cinema-object.hero-slideshow{grid-column:2;grid-row:2;min-width:0;height:clamp(268px,35svh,310px)}
+.arch-home.cinema-home .hero-slide{gap:7px}
+.arch-home.cinema-home .hero-slide figcaption{min-height:90px}
 .arch-home.cinema-home .hero-slide .hero-slide-place{font-size:10px}
-.arch-home.cinema-home .hero-slide h2{font-size:18px}
-.arch-home.cinema-home .hero-slide-description{font-size:12px;line-height:1.35}
+.arch-home.cinema-home .hero-slide h2{font-size:16px;line-height:1.15}
+.arch-home.cinema-home .hero-slide-description{font-size:12px;line-height:1.3}
+.arch-home.cinema-home .fph-intro .lead{font-size:13px;line-height:1.45}
 }
 </style>
 </head>
@@ -288,7 +292,7 @@ html.duo-intro-playing .logo-assembly{opacity:0}
 <section class="arch-hero fph" aria-labelledby="home-title"><div class="wrap">
 <div class="fph-header" id="scena-dom"><span class="hero-dots-wave" aria-hidden="true"><i></i><i></i><i></i></span>
 <div class="cinema-title"><p class="eyebrow">Vlaški Do · Stolarija po meri</p><h1 id="home-title" aria-label="ALU i PVC stolarija po meri"><span class="hero-material-lockup"><span class="hero-material-alu">ALU</span> <span class="hero-material-pvc">PVC</span></span><br>stolarija po <span class="accent">meri.</span></h1></div>
-<div class="fph-intro"><p class="lead">Prozori i vrata prilagođeni vašem prostoru.</p><div class="arch-actions"><a class="btn btn-primary" href="katalog.html">Pogledaj više <span aria-hidden="true">↗</span></a></div></div>
+<div class="fph-intro"><p class="lead">Prozori, vrata i sistemi zaštite po meri vašeg prostora. Istražite modele, boje i profile iz naše ponude.</p><div class="arch-actions"><a class="btn btn-primary" href="katalog.html">Pogledaj više <span aria-hidden="true">↗</span></a></div></div>
 <div class="cinema-object hero-slideshow" role="region" aria-roledescription="slajder" aria-label="Iz kataloga Duo Tim"><figure class="hero-slide"><img src="assets/katalog/detalji-v2/prozori-03.webp" width="384" height="512" alt="Prozori i balkonska vrata — ilustrativni prikaz iz kataloga" decoding="async" fetchpriority="high"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Prozori i balkonska vrata</h2><p class="hero-slide-description">PVC i ALU sistemi za različite dimenzije otvora.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/dt-011-studio.webp" width="1083" height="1400" alt="Ulazna vrata — ilustrativni prikaz iz kataloga" decoding="async" loading="lazy"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Ulazna vrata</h2><p class="hero-slide-description">Pogledajte kolekciju ulaznih vrata.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji-v2/garazna-04.webp" width="512" height="512" alt="Garažna vrata — ilustrativni prikaz iz kataloga" decoding="async" loading="lazy"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Garažna vrata</h2><p class="hero-slide-description">Izaberite model prema otvoru i načinu korišćenja garaže.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji/sobna-01.webp" width="233" height="399" alt="Sobna vrata — ilustrativni prikaz iz kataloga" loading="lazy" decoding="async"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Sobna vrata</h2><p class="hero-slide-description">Rešenja za uređenje unutrašnjih prostora.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji-v2/komarnici-02.webp" width="724" height="724" alt="Komarnici — ilustrativni prikaz iz kataloga" loading="lazy" decoding="async"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Komarnici</h2><p class="hero-slide-description">Sistemi zaštite za prozore i vrata.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji/zavese-02.webp" width="249" height="315" alt="Rolo i trakaste zavese — ilustrativni prikaz iz kataloga" loading="lazy" decoding="async"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Rolo i trakaste zavese</h2><p class="hero-slide-description">Kataloški modeli za regulisanje svetlosti.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji-v2/prozori-07-paralelno.webp" width="1100" height="825" alt="Klizni prozorski sistem — ilustrativni prikaz iz kataloga" loading="lazy" decoding="async"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Klizni prozorski sistem</h2><p class="hero-slide-description">Pogledajte prozorske sisteme iz kataloga.</p></figcaption></figure></div>
 </div>
 </div></section>
