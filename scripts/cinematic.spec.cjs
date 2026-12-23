@@ -224,3 +224,15 @@ test('ALU PVC brand treatment is legible and inside the hero title at all widths
   expect(info.alu).toBe('rgb(251, 180, 0)');expect(info.aluBg).toBe('rgb(23, 25, 27)');expect(info.pvc).toBe('rgb(23, 25, 27)');expect(info.pvcBg).toBe('rgb(251, 180, 0)');
  }
 });
+
+test('hero video and fallback contain the entire centered frame above the V divider',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const size of [{width:360,height:640},{width:390,height:844},{width:1440,height:900}]){
+  await page.setViewportSize(size);await page.goto('http://localhost:8771/index.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const info=await page.locator('#duo-intro').evaluate(el=>{const band=el.closest('.identity').getBoundingClientRect(),layer=getComputedStyle(el),notch=el.closest('.identity').querySelector('.chevron').getBoundingClientRect();return {band:band.height,notch:notch.height,bottom:parseFloat(layer.paddingBottom),media:[...el.querySelectorAll('video,canvas')].map(m=>({fit:getComputedStyle(m).objectFit,position:getComputedStyle(m).objectPosition}))};});
+  expect(info.band).toBeGreaterThanOrEqual(size.width<=720?150:200);
+  expect(info.bottom).toBeGreaterThanOrEqual(info.notch);
+  for(const m of info.media){expect(m.fit).toBe('contain');expect(m.position).toBe('50% 50%');}
+ }
+});
