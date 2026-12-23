@@ -26,16 +26,17 @@ test('reduced motion keeps scenes in normal document flow',async({page})=>{
  await page.evaluate(()=>scrollTo({top:450,behavior:'instant'}));
  expect(await page.locator('.cinema-object').evaluate(el=>el.style.getPropertyValue('--hero-progress'))).toBe(before);
 });
-test('hero catalog automatically changes product and description on a phone',async({page})=>{
+test('hero work photos automatically change project and description on a phone',async({page})=>{
  await page.setViewportSize({width:360,height:640});
  await page.goto('http://localhost:8771/index.html');
- const host=page.getByRole('region',{name:'Iz kataloga Duo Tim'});
- await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Prozori i balkonska vrata');
+ const host=page.getByRole('region',{name:'Izvedeni radovi Duo Tim'});
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Rolo garažna vrata');
  await expect(host.locator('[data-slide-prev],[data-slide-next]')).toHaveCount(0);
- await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata',{timeout:4000});
- await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata');
- await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('kolekciju ulaznih vrata');
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Dvokrilni PVC prozori',{timeout:4000});
+ await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Dvokrilni PVC prozori');
+ await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('ugrađeni na postojećem objektu');
  await expect(host.locator('output,button')).toHaveCount(0);
+ await expect.poll(()=>host.locator('.hero-slide:not([hidden]) img').evaluate(el=>el.complete&&el.naturalWidth>0&&getComputedStyle(el).maskImage==='none')).toBe(true);
  await expect(page.locator('.fph-header a')).toHaveCount(1);await expect(page.locator('.fph-header a')).toContainText('Pogledaj više');await expect(page.locator('.fph-works button')).toHaveCount(0);await expect(page.locator('[data-offer-carousel] a')).toHaveCount(0);
  await expect(host.locator('a')).toHaveCount(0);
 
