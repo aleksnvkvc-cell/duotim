@@ -205,14 +205,14 @@
 :root{--duo-notch:36px;--duo-notch-negative:calc(-1 * var(--duo-notch));--duo-notch-mask:calc(100% - var(--duo-notch) + 1px);--duo-notch-edge:calc(var(--duo-notch) * .9444444444);--duo-notch-center:calc(var(--duo-notch) * .1111111111)}
 .duo-brand-stage{position:relative;width:100%}
 #duo-intro[hidden]{display:none!important}
-#duo-intro{position:absolute;inset:0;z-index:1;overflow:hidden;background:#282b2f;opacity:1;pointer-events:none;transition:opacity .9s cubic-bezier(.4,0,.2,1);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--duo-notch-edge)),50% calc(100% - var(--duo-notch-center)),0 calc(100% - var(--duo-notch-edge)))}
+#duo-intro{position:absolute;inset:0;z-index:1;overflow:hidden;background:#282b2f;opacity:1;pointer-events:none;transition:opacity .9s cubic-bezier(.4,0,.2,1)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--duo-notch-edge)),50% calc(100% - var(--duo-notch-center)),0 calc(100% - var(--duo-notch-edge)))}
 #duo-intro.duo-intro-loading,#duo-intro.duo-intro-out{opacity:0}
 #duo-intro video,#duo-intro canvas{width:100%;height:100%;object-fit:cover;object-position:center 50%;display:block}
-.duo-brand-stage .logo-assembly{transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+.duo-brand-stage .logo-assembly{transition:opacity .9s cubic-bezier(.4,0,.2,1)!important}
 html.duo-intro-playing .logo-assembly{opacity:0}
 .arch-home .identity .chevron{z-index:2}
 #duo-intro video[hidden],#duo-intro canvas[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){#duo-intro,.duo-brand-stage .logo-assembly{transition:none}}
+@media(prefers-reduced-motion:reduce){#duo-intro,.duo-brand-stage .logo-assembly{transition:none!important}}
 </style>
 
 </head>
