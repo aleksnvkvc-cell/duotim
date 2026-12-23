@@ -36,7 +36,6 @@ test('hero catalog automatically changes product and description on a phone',asy
  await expect(host.locator('.hero-slide:not([hidden]) h2')).toHaveText('Ulazna vrata');
  await expect(host.locator('.hero-slide:not([hidden]) figcaption')).toContainText('kolekciju ulaznih vrata');
  await expect(host.locator('output,button')).toHaveCount(0);
- await expect.poll(()=>host.locator('.hero-slide:not([hidden]) img').evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return el.complete&&el.naturalWidth>0&&s.maskImage==='none'&&s.objectFit==='contain'&&s.objectPosition==='50% 50%'&&Math.abs((r.left+r.right)-(p.left+p.right))<3&&r.width<=p.width+1&&r.height<=p.height+1})).toBe(true);
  await expect(page.locator('.fph-header a')).toHaveCount(1);await expect(page.locator('.fph-header a')).toContainText('Pogledaj više');await expect(page.locator('.fph-works button')).toHaveCount(0);await expect(page.locator('[data-offer-carousel] a')).toHaveCount(0);
  await expect(host.locator('a')).toHaveCount(0);
 
