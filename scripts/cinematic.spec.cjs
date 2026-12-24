@@ -54,22 +54,22 @@ test('refreshing the homepage returns to its hero, including after a section anc
  await expect(page.locator('h1')).toBeInViewport();
  expect(await page.evaluate(()=>location.hash)).toBe('');
 });
-test('compact hero keeps full product photography and text visible at responsive sizes',async({page})=>{
- for(const viewport of [{width:360,height:640},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]){
+test('hero fits within one viewport and keeps full product photography and text visible',async({page})=>{
+ for(const viewport of [{width:320,height:568},{width:360,height:640},{width:390,height:844},{width:768,height:900},{width:1366,height:600},{width:1280,height:720},{width:1440,height:900}]){
   await page.setViewportSize(viewport);await page.goto('http://localhost:8771/index.html');
   await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
   const slide=page.locator('.hero-slide:not([hidden])');
   await expect.poll(()=>slide.locator('img').evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
   const layout=await slide.evaluate(el=>{const hero=el.closest('.fph-header').getBoundingClientRect(),host=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect(),i=el.querySelector('img'),p=i.getBoundingClientRect(),c=el.querySelector('figcaption').getBoundingClientRect(),style=getComputedStyle(i);return{heroHeight:hero.height,hostHeight:host.height,photoHeight:p.height,center:Math.abs((p.left+p.right-r.left-r.right)/2),top:p.top,bottom:p.bottom,heroTop:hero.top,heroBottom:hero.bottom,captionTop:c.top,captionBottom:c.bottom,fit:style.objectFit,position:style.objectPosition,mask:style.maskImage};});
-  expect(layout.hostHeight).toBeGreaterThanOrEqual(268);expect(layout.heroHeight).toBeLessThanOrEqual(560);
-  expect(layout.photoHeight).toBeGreaterThanOrEqual(viewport.width<=720?120:170);
+  expect(layout.heroBottom,JSON.stringify(viewport)).toBeLessThanOrEqual(viewport.height+1);expect(layout.heroBottom).toBeGreaterThanOrEqual(viewport.height-3);
+  expect(layout.photoHeight).toBeGreaterThanOrEqual(viewport.width<=720?65:100);
   expect(layout.center).toBeLessThanOrEqual(1);
   expect(layout.top).toBeGreaterThanOrEqual(layout.heroTop-1);
   expect(layout.bottom).toBeLessThanOrEqual(layout.captionTop+1);
   expect(layout.captionBottom).toBeLessThanOrEqual(layout.heroBottom+1);
   expect(layout.fit).toBe('contain');expect(layout.position).toBe('50% 50%');expect(layout.mask).toBe('none');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width+2);
-  for(const button of await page.locator('.fph-header .arch-actions a').all())await expect(button).toBeVisible();
+  for(const button of await page.locator('.fph-header .arch-actions a').all())await expect(button).toBeInViewport();
  }
 });
 test('hero text stays below the silver logo band on short desktop and phone screens',async({page})=>{
