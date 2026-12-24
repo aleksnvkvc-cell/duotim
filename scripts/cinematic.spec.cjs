@@ -225,14 +225,16 @@ test('ALU PVC brand treatment is legible and inside the hero title at all widths
  }
 });
 
-test('hero video and fallback contain the entire centered frame above the V divider',async({page})=>{
- await page.emulateMedia({reducedMotion:'reduce'});
+test('hero retains compact animated branding and no autoplay advertisement',async({page})=>{
+ const videoRequests=[];page.on('request',req=>{if(req.url().includes('hero-offers-'))videoRequests.push(req.url());});
  for(const size of [{width:360,height:640},{width:390,height:844},{width:1440,height:900}]){
   await page.setViewportSize(size);await page.goto('http://localhost:8771/index.html');
   await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
-  const info=await page.locator('#duo-intro').evaluate(el=>{const band=el.closest('.identity').getBoundingClientRect(),layer=getComputedStyle(el),notch=el.closest('.identity').querySelector('.chevron').getBoundingClientRect();return {band:band.height,notch:notch.height,bottom:parseFloat(layer.paddingBottom),media:[...el.querySelectorAll('video,canvas')].map(m=>({fit:getComputedStyle(m).objectFit,position:getComputedStyle(m).objectPosition}))};});
-  expect(info.band).toBeGreaterThanOrEqual(size.width<=720?150:200);
-  expect(info.bottom).toBeGreaterThanOrEqual(info.notch);
-  for(const m of info.media){expect(m.fit).toBe('contain');expect(m.position).toBe('50% 50%');}
+  await expect(page.locator('.identity .logo-static')).toBeVisible();
+  await expect(page.locator('.identity video,.identity canvas,#duo-intro-run')).toHaveCount(0);
+  const band=await page.locator('.identity').evaluate(el=>({height:el.getBoundingClientRect().height,path:el.querySelector('.chevron path:last-child').getAttribute('d')}));
+  expect(band.height).toBeLessThanOrEqual(size.width<=720?160:190);
+  expect(band.path).toContain('L500 32');
  }
+ expect(videoRequests).toHaveLength(0);
 });
