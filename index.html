@@ -237,6 +237,27 @@
 .arch-home.cinema-home .hero-slide-description{font-size:11px}
 }
 </style>
+<style id="home-single-screen-scenes">
+:root[data-theme].screen-ready main.arch-home.cinema-home .cinema-scene.screen-stage{box-sizing:border-box;height:var(--section-screen);min-height:var(--section-screen);margin-block:0;padding-block:clamp(12px,2svh,24px) clamp(48px,8svh,76px);display:flex;align-items:center;justify-content:center}
+:root[data-theme].screen-ready main.arch-home.cinema-home .cinema-scene.screen-stage>.wrap{min-width:0;min-height:0;flex-shrink:1}
+@media(max-width:720px) and (max-height:700px){
+:root[data-theme].screen-ready main.arch-home.cinema-home .cinema-scene.screen-stage{padding-block:10px 42px}
+:root[data-theme] main.arch-home.cinema-home .cinema-scene .section-heading{padding-top:0}
+:root[data-theme] main.arch-home.cinema-home .cinema-scene .section-heading h2{font-size:clamp(27px,8.5vw,36px)}
+:root[data-theme] main.arch-home.cinema-home .cinema-scene .section-heading p{font-size:13px;line-height:1.35;margin-block:5px 0}
+:root[data-theme] main.arch-home.cinema-home .cinema-scene .section-heading .eyebrow{margin-block:0 6px}
+:root[data-theme] main.arch-home.cinema-home #scena-profili .profile-story{gap:9px;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center}
+:root[data-theme] main.arch-home.cinema-home #scena-profili .profile-detail img{height:clamp(110px,calc(var(--section-screen) - 260px),190px);object-fit:contain}
+:root[data-theme] main.arch-home.cinema-home #scena-profili .profile-detail figcaption{font-size:11px;line-height:1.25;padding-top:5px}
+:root[data-theme] main.arch-home.cinema-home #scena-profili .profiles{gap:5px}
+:root[data-theme] main.arch-home.cinema-home #scena-profili .profile{padding:3px 0}
+:root[data-theme] main.arch-home.cinema-home #scena-profili .profile img{height:32px;max-height:32px;padding:3px}
+:root[data-theme] main.arch-home.cinema-home #scena-profili .profile h3{font-size:14px;line-height:1.15;margin-top:3px}
+:root[data-theme] main.arch-home.cinema-home #scena-profili .profile p{font-size:12px;line-height:1.25}
+:root[data-theme] main.arch-home.cinema-home #scena-radovi .work-carousel.offer-carousel-ready{--work-image-height:clamp(105px,calc(var(--section-screen) - 285px),245px)}
+:root[data-theme] main.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer[data-offer-position="center"] h3{font-size:18px}
+}
+</style>
 </head>
 <body id="vrh">
 

@@ -238,3 +238,15 @@ test('hero retains compact animated branding and no autoplay advertisement',asyn
  }
  expect(videoRequests).toHaveLength(0);
 });
+
+test('every homepage section fits one screen below the navigation',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const viewport of [{width:320,height:568},{width:360,height:640},{width:390,height:844},{width:768,height:900},{width:1366,height:600},{width:1440,height:900}]){
+  await page.setViewportSize(viewport);await page.goto('http://localhost:8771/index.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  await expect(page.locator('.offer-carousel-ready')).toHaveCount(2);
+  const layout=await page.locator('.cinema-scene').evaluateAll(sections=>{const header=document.querySelector('body > header').getBoundingClientRect().height;return sections.map(section=>{const r=section.getBoundingClientRect(),w=section.querySelector('.wrap').getBoundingClientRect(),style=getComputedStyle(section);return{id:section.id,height:r.height,available:innerHeight-header,scroll:section.scrollHeight,contentTop:w.top-r.top,contentBottom:r.bottom-w.bottom,paddingTop:parseFloat(style.paddingTop),paddingBottom:parseFloat(style.paddingBottom)}})});
+  for(const item of layout){const note=JSON.stringify({viewport,...item});expect(Math.abs(item.height-item.available),note).toBeLessThanOrEqual(2);expect(item.scroll,note).toBeLessThanOrEqual(item.height+2);expect(item.contentTop,note).toBeGreaterThanOrEqual(item.paddingTop-2);expect(item.contentBottom,note).toBeGreaterThanOrEqual(item.paddingBottom-2);}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width+2);
+ }
+});
