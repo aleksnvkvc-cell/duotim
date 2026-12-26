@@ -32,15 +32,14 @@
    if(!host||host.children.length<2)continue;
    let wrap=section.querySelector(':scope > .wrap');
    if(!wrap){wrap=document.createElement('div');wrap.className='wrap';wrap.append(...section.childNodes);section.append(wrap);}
-   const heading=wrap.querySelector(':scope > :is(h2,h3)');
-   const items=[...host.children].filter(el=>!el.hidden);
+    const items=[...host.children].filter(el=>!el.hidden);
    if(items.length<2)continue;
    // Preserve the original anchors, links, cards and event listeners. Only the
-   // outer display frames and continuation headings are new DOM nodes.
+   // outer display frames are new DOM nodes. Each heading stays in the first panel.
    const first=document.createElement('div');first.className='screen-stage viewport-panel';
    section.classList.remove('screen-stage');section.classList.add('viewport-stack');
    first.append(wrap);section.append(first);
-   records.push({section,host,wrap,first,heading,items,extra:[]});
+   records.push({section,host,wrap,first,items,extra:[]});
    if(host.classList.contains('gallery'))host.querySelectorAll('img').forEach(img=>{
     const w=Number(img.getAttribute('width')),h=Number(img.getAttribute('height'));
     if(w&&h)img.style.aspectRatio=w+' / '+h;
@@ -50,11 +49,6 @@
  function nextPanel(record){
   const panel=document.createElement('div');panel.className='screen-stage viewport-panel';
   const wrap=record.wrap.cloneNode(false);wrap.removeAttribute('id');
-  if(record.heading){
-   const heading=record.heading.cloneNode(true);heading.removeAttribute('id');
-   heading.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-   wrap.append(heading);
-  }
   const host=record.host.cloneNode(false);host.removeAttribute('id');
   wrap.append(host);panel.append(wrap);record.section.append(panel);record.extra.push(panel);
   return {panel,host};

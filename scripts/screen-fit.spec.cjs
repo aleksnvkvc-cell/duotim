@@ -57,3 +57,17 @@ test('About page has unique headings at desktop and mobile sizes',async({page})=
   await expect(page.locator('main .faq')).toHaveCount(0);
  }
 });
+
+
+test('secondary pages keep each visible heading and FAQ question unique after screen splitting',async({page})=>{
+ for(const size of [{width:320,height:568},{width:360,height:640},{width:768,height:900},{width:1440,height:900}]){
+  await page.setViewportSize(size);
+  for(const name of ['usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
+   await page.goto('http://localhost:8769/'+name+'.html');
+   await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+   const labels=await page.locator('main h1,main h2,main h3,main summary').evaluateAll(nodes=>nodes.filter(el=>!el.closest('[hidden]')).map(el=>el.textContent.trim().replace(/\s+/g,' ')));
+   expect(labels.filter((label,i)=>labels.indexOf(label)!==i),name+' '+size.width).toEqual([]);
+   await expect(page.locator('main .screen-pagination')).toHaveCount(0);
+  }
+ }
+});
