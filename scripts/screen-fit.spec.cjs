@@ -43,3 +43,17 @@ test('small inquiry screen contains its table and preserves all form fields',asy
  expect(geometry.scroll).toBeGreaterThanOrEqual(geometry.width);
  for(const name of ['ime','telefon','poruka']) await expect(page.locator('[name="'+name+'"]')).toBeVisible();
 });
+
+
+test('About page has unique headings at desktop and mobile sizes',async({page})=>{
+ for(const size of [{width:320,height:568},{width:360,height:640},{width:844,height:390},{width:1440,height:900}]){
+  await page.setViewportSize(size);
+  await page.goto('http://localhost:8769/o-nama.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(page.getByRole('heading',{name:'Naši radovi i područje rada',exact:true})).toHaveCount(1);
+  const titles=await page.locator('main h1,main h2,main h3').allTextContents();
+  expect(new Set(titles.map(t=>t.trim())).size).toBe(titles.length);
+  await expect(page.locator('main .faq')).toHaveCount(0);
+ }
+});
