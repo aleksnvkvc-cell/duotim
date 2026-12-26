@@ -143,13 +143,13 @@ test('contact details show every contact method together in one screen',async({p
   expect(box.bottom).toBeLessThanOrEqual(box.viewport+2);expect(box.scroll).toBeLessThanOrEqual(box.height+2);
  }
 });
-test('short secondary-page content does not reserve a full empty screen',async({page})=>{
+test('secondary pages occupy full reading screens while preserving profile anchors',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  for(const name of ['usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
   await page.goto('http://localhost:8771/'+name+'.html');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
-  const head=page.locator('main > .page-head');if(await head.count())expect(await head.evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(420);
-  const gaps=await page.locator('main .screen-stage:not([hidden]):not(#konf)').evaluateAll(nodes=>nodes.map(el=>{const wrap=el.querySelector(':scope > .wrap'),style=getComputedStyle(el);return wrap?{title:el.querySelector('h1,h2,h3')?.textContent,free:el.getBoundingClientRect().height-wrap.getBoundingClientRect().height-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)}:null}).filter(x=>x&&x.free>60));
-  expect(gaps,name).toEqual([]);
+  const layout=await page.locator('main .screen-stage:not([hidden])').evaluateAll(nodes=>nodes.filter(el=>!el.closest('[hidden]')).map(el=>({title:el.querySelector('h1,h2,h3')?.textContent,height:el.getBoundingClientRect().height,available:innerHeight-document.querySelector('body > header').getBoundingClientRect().height,scroll:el.scrollHeight})));
+  for(const item of layout){expect(item.height,name+' '+item.title).toBeGreaterThanOrEqual(item.available-2);expect(item.scroll).toBeLessThanOrEqual(item.height+3);}
+  await expect(page.locator('main .screen-pagination')).toHaveCount(0);
  }
  await page.goto('http://localhost:8771/profili.html#elvial');await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
  await expect(page.locator('.profile-compare-grid .card')).toHaveCount(3);await expect(page.locator('#elvial')).toBeInViewport();
@@ -168,16 +168,19 @@ test('hero copy is centered toward the right of the left-hand column',async({pag
  expect(bounds.align).toBe('center');expect(bounds.center).toBeGreaterThan(360);expect(bounds.right).toBeLessThanOrEqual(736);
 });
 
-test('gallery waits to fetch hidden photographs until their page is visible',async({page})=>{
+test('gallery loads photographs as successive screen panels enter view without manual pagination',async({page})=>{
  await page.setViewportSize({width:360,height:900});
  const requested=new Set();page.on('request',request=>{if(request.url().includes('/assets/gallery/'))requested.add(request.url());});
  await page.goto('http://localhost:8771/radovi.html');
  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
- const first=page.locator('#radovi-kategorija-1');await first.scrollIntoViewIfNeeded();
- await expect.poll(()=>first.locator('.gallery > a:not(.screen-off) img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>1))).toBe(true);
+ const first=page.locator('#radovi-kategorija-1 .viewport-panel');
+ expect(await first.count()).toBeGreaterThan(1);
+ await first.first().scrollIntoViewIfNeeded();
+ await expect.poll(()=>first.first().locator('.gallery > a img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>1))).toBe(true);
  expect(requested.size).toBeLessThan(await page.locator('main .gallery > a > img').count());
- await first.getByRole('button',{name:/^Dalje:/}).click();
- await expect.poll(()=>first.locator('.gallery > a:not(.screen-off) img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>1&&!image.dataset.gallerySrc))).toBe(true);
+ await first.nth(1).scrollIntoViewIfNeeded();
+ await expect.poll(()=>first.nth(1).locator('.gallery > a img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>1&&!image.dataset.gallerySrc))).toBe(true);
+ await expect(page.locator('main .screen-pagination')).toHaveCount(0);
 });
 
 // Legacy grid styles must not shift captions away from the center of either carousel.

@@ -1,0 +1,50 @@
+/* Each reading panel fills the space below the navigation. Content may grow
+   when the viewport, browser zoom or an expanded form requires more room. */
+:root { --screen-header:80px; --section-screen:calc(100svh - var(--screen-header)); }
+:root[data-theme].screen-ready main:not(.arch-home) :is(.screen-stage,.viewport-panel):not([hidden]) {
+ box-sizing:border-box; height:auto; min-height:var(--section-screen); max-height:none;
+ margin-block:0; padding-block:clamp(12px,2svh,24px); display:flex; align-items:center; overflow:visible;
+}
+:root[data-theme].screen-ready main:not(.arch-home) .viewport-panel > .wrap {
+ min-width:0; flex-shrink:0;
+}
+:root[data-theme].screen-ready main:not(.arch-home) .viewport-stack:not([hidden]) {
+ display:block; height:auto; min-height:0; max-height:none; padding:0; margin:0;
+ overflow:visible; scroll-snap-align:none;
+}
+:root[data-theme].screen-ready main:not(.arch-home) .viewport-stack > .viewport-panel {
+ scroll-margin-top:0; scroll-snap-align:start;
+}
+:root[data-theme].screen-ready main.catalog-page > section.screen-stage:not([hidden]) {
+ min-height:var(--section-screen); padding-block:clamp(12px,2svh,24px);
+}
+:root[data-theme] main.catalog-page .viewport-panel .catalog-grid img {
+ width:auto; height:auto; max-height:min(clamp(100px,25svh,240px),max(85px,calc(var(--section-screen) - 150px)));
+ max-width:100%; object-fit:contain;
+}
+:root[data-theme] main .viewport-panel .gallery:not(.catalog-grid) img {
+ height:clamp(100px,24svh,220px); max-height:clamp(100px,24svh,220px); object-fit:contain;
+}
+:root[data-theme].screen-ready main:not(.arch-home) #upit.inquiry-one-screen {
+ height:var(--section-screen); min-height:var(--section-screen);
+}
+@media (max-width:340px), (max-height:600px) {
+ :root[data-theme].screen-ready main:not(.arch-home) #upit.inquiry-one-screen {
+  height:auto; min-height:var(--section-screen);
+ }
+}
+@media (orientation:landscape) and (max-height:500px) {
+ :root[data-theme].screen-ready main.arch-home.cinema-home .cinema-scene.screen-stage:not([hidden]) {
+  height:auto!important; min-height:100svh!important; max-height:none!important; overflow:visible;
+ }
+ :root[data-theme].screen-ready main:not(.arch-home) :is(.screen-stage,.viewport-panel):not([hidden]) {
+  min-height:100svh; max-height:none;
+ }
+ html {scroll-padding-top:0;}
+}
+@media print {
+ :root[data-theme].screen-ready main:not(.arch-home) :is(.screen-stage,.viewport-panel):not([hidden]),
+ :root[data-theme].screen-ready main.arch-home .screen-stage:not([hidden]) {
+  min-height:0!important; height:auto!important; max-height:none!important; display:block;
+ }
+}
