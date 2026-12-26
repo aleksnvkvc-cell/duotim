@@ -55,3 +55,10 @@
   bottom:4px; font-size:clamp(24px,2.2vw,32px); padding-top:5px;
  }
 }
+
+/* Leave a small stable allowance for intrinsic image geometry after loading. */
+@media (min-width:601px) and (max-width:1000px) {
+ :root[data-theme] main.catalog-page .viewport-panel .catalog-grid img {
+  max-height:min(210px,max(85px,calc(var(--section-screen) - 150px)));
+ }
+}
