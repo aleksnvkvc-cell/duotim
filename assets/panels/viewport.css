@@ -48,3 +48,10 @@
   min-height:0!important; height:auto!important; max-height:none!important; display:block;
  }
 }
+
+/* Preserve the 24px one-time reveal without crossing into the scene footer. */
+@media (min-width:721px) {
+ :root[data-theme] main.arch-home.cinema-home .cinema-scene::after {
+  bottom:4px; font-size:clamp(24px,2.2vw,32px); padding-top:5px;
+ }
+}
