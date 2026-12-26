@@ -71,3 +71,29 @@ test('secondary pages keep each visible heading and FAQ question unique after sc
   }
  }
 });
+
+test('original gold V divides every reading stage and footer without changing layout',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const size of [{width:360,height:640},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]){
+  await page.setViewportSize(size);
+  for(const name of ['index','usluge','profili','katalog','radovi','o-nama','kontakt','okolna-sela']){
+   await page.goto('http://localhost:8769/'+name+'.html');
+   await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+   const report=await page.evaluate(()=>{
+    const main=document.querySelector('main[data-screen-layout]');
+    const stages=main.classList.contains('arch-home')?[...main.querySelectorAll('.cinema-scene')]:[...main.children].filter(el=>el.matches('section:not([hidden])')).flatMap(el=>el.classList.contains('viewport-stack')?[...el.querySelectorAll(':scope > .viewport-panel')]:[el]).slice(1);
+    const targets=[...stages,document.querySelector('body > footer')];
+    return targets.map(el=>{const css=getComputedStyle(el,'::before');const bounds=el.getBoundingClientRect();return {label:el.id||el.className,display:css.display,image:css.backgroundImage,height:css.height,position:css.position,events:css.pointerEvents,width:parseFloat(css.width),parent:bounds.width};});
+   });
+   expect(report.length).toBeGreaterThan(1);
+   for(const item of report){
+    const note=name+' '+size.width+' '+item.label;
+    expect(item.display,note).toBe('block');expect(item.position,note).toBe('absolute');
+    expect(item.image,note).toContain('L500 32 L1000 2');expect(item.image,note).toContain('fbb400');
+    expect(item.height,note).toBe('36px');expect(item.events,note).toBe('none');
+    expect(Math.abs(item.width-item.parent),note).toBeLessThanOrEqual(2);
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width+2);
+  }
+ }
+});

@@ -62,3 +62,29 @@
   max-height:min(210px,max(85px,calc(var(--section-screen) - 150px)));
  }
 }
+
+/* Site-wide version of the original hero chevron. The line straddles the
+   boundary instead of adding a row, so each reading panel keeps its size. */
+:root {
+ --duo-section-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 36' preserveAspectRatio='none'%3E%3Cpath d='M0 2 L500 32 L1000 2' stroke='%23fbb400' stroke-width='3' fill='none' vector-effect='non-scaling-stroke' stroke-linecap='round' stroke-linejoin='miter'/%3E%3C/svg%3E");
+}
+@media screen {
+ :root body > main[data-screen-layout] > .cinema-track > .cinema-scene,
+ :root body > main[data-screen-layout]:not(.arch-home) > section:not([hidden]) ~ section:not([hidden]):not(.viewport-stack),
+ :root body > main[data-screen-layout]:not(.arch-home) > section:not([hidden]) ~ section.viewport-stack:not([hidden]) > .viewport-panel,
+ :root body > main[data-screen-layout]:not(.arch-home) > section.viewport-stack:not([hidden]) > .viewport-panel ~ .viewport-panel,
+ :root body:has(> main[data-screen-layout]) > footer {
+  position:relative;
+ }
+ :root body > main[data-screen-layout] > .cinema-track > .cinema-scene::before,
+ :root body > main[data-screen-layout]:not(.arch-home) > section:not([hidden]) ~ section:not([hidden]):not(.viewport-stack)::before,
+ :root body > main[data-screen-layout]:not(.arch-home) > section:not([hidden]) ~ section.viewport-stack:not([hidden]) > .viewport-panel::before,
+ :root body > main[data-screen-layout]:not(.arch-home) > section.viewport-stack:not([hidden]) > .viewport-panel ~ .viewport-panel::before,
+ :root body:has(> main[data-screen-layout]) > footer::before {
+  content:""; display:block!important; position:absolute; inset:-20px 0 auto;
+  width:100%; height:36px; margin:0; padding:0; border:0; border-radius:0;
+  background:var(--duo-section-chevron) center / 100% 100% no-repeat;
+  box-shadow:none; opacity:1; transform:none; translate:none; clip-path:none;
+  pointer-events:none; z-index:3;
+ }
+}
