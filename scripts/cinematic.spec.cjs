@@ -279,3 +279,36 @@ test('scroll reveals leave all content visible with reduced motion',async({page}
  await expect(page.locator('.duo-pending')).toHaveCount(0);
  expect(await page.locator('.cinema-scene > .wrap,.profile').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).opacity==='1'))).toBe(true);
 });
+
+
+test('both carousel center photos are full size immediately on every rotation',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+  await page.setViewportSize(viewport);
+  await page.goto('http://localhost:8771/index.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  for(const id of ['scena-ponuda','scena-radovi']){
+   const host=page.locator('#'+id+' [data-offer-carousel]');
+   await host.scrollIntoViewIfNeeded();
+   const metrics=await host.evaluate(el=>new Promise((resolve,reject)=>{
+    const read=()=>{const image=el.querySelector('[data-offer-position="center"] img');const cs=getComputedStyle(image);return {width:image.clientWidth,height:image.clientHeight,animation:cs.animationName,transition:cs.transitionDuration,ratio:Number(image.getAttribute('width'))/Number(image.getAttribute('height'))};};
+    const current=()=>el.querySelector('[data-offer-position="center"]');
+    const before=current();let timer;
+    const observer=new MutationObserver(()=>{
+     if(current()===before)return;
+     observer.disconnect();clearTimeout(timer);
+     requestAnimationFrame(()=>{const first=read();setTimeout(()=>resolve([first,read()]),220);});
+    });
+    observer.observe(el,{subtree:true,attributes:true,attributeFilter:['data-offer-position']});
+    timer=setTimeout(()=>{observer.disconnect();reject(new Error('carousel did not rotate'));},8000);
+   }));
+   for(const m of metrics){
+    expect(m.animation).toBe('none');expect(m.transition).toBe('0s');
+    expect(m.width).toBeGreaterThan(0);expect(m.height).toBeGreaterThan(0);
+    expect(Math.abs((m.width/m.height)/m.ratio-1)).toBeLessThan(.03);
+   }
+   expect(Math.abs(metrics[0].width-metrics[1].width)).toBeLessThanOrEqual(1);
+   expect(Math.abs(metrics[0].height-metrics[1].height)).toBeLessThanOrEqual(1);
+  }
+ }
+});
