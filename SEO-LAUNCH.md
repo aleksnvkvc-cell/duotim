@@ -18,3 +18,12 @@
 - Check short and landscape screens, large text, menu keyboard focus, the inquiry table's horizontal scrolling, and ensure every section remains readable rather than forcing overflow into adjacent sections.
 - Catalogue images use native lazy loading; work images keep the existing visibility-based loader, real image links and gallery noscript fallbacks. Image URLs are included in the sitemap. Submit it in Search Console after deployment.
 - On a GitHub Pages project URL, `/duotim/robots.txt` is inside the project. Robots instructions are host-root scoped; verify the actual host-root robots.txt or use the verified custom domain. The sitemap can be submitted directly.
+
+## Local search priorities — 2026-12-26
+- Primary: PVC stolarija Žabari / opština Žabari (Vlaški Do and all 15 settlements).
+- Secondary: PVC stolarija Požarevac and PVC stolarija Veliko Gradište; track Latin, Cyrillic and unaccented queries in Search Console. This is a target, not a measured rank.
+- Use the genuine service-area page and its three sections, the existing gallery, and the actual Vlaški Do business address. Do not create duplicate city pages or imaginary offices.
+- In verified Google Business Profile, confirm actual service areas, primary category, website, phone, opening hours and recent genuine photographs. Do not add keywords to the business name or fake reviews.
+- Submit sitemap and request recrawl of home and service-area page in Search Console; monitor impressions, clicks, average position and inquiry conversions by query over time.
+- Google local ranking guidance: https://support.google.com/business/answer/7091
+- Recrawl guidance: https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl

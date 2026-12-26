@@ -124,5 +124,25 @@ for image in sitemap.findall('sm:url/image:image/image:loc', SITEMAP_NS):
     if not image.text or not image.text.startswith(BASE) or not Path(unquote(image.text.removeprefix(BASE))).is_file():
         errors.append('Invalid image sitemap asset: '+str(image.text))
 if urls != expected: errors.append('Sitemap does not match indexable pages')
+
+# Local relevance must be visible and consistent; never fabricate branch addresses.
+local_path = Path('okolna-sela.html').read_text(encoding='utf-8')
+for fragment, place in [('zabari', 'Žabari'), ('pozarevac', 'Požarevac'), ('veliko-gradiste', 'Veliko Gradište')]:
+    if fragment not in parsed['okolna-sela.html'].ids or place not in local_path:
+        errors.append('Missing local service section: '+place)
+for page_name in ['index.html', 'kontakt.html']:
+    entities = [doc for doc in parsed[page_name].structured if doc.get('@type') == 'HomeAndConstructionBusiness']
+    if len(entities) != 1:
+        errors.append(page_name+': missing or duplicate business entity')
+        continue
+    entity = entities[0]
+    areas = {a.get('name') for a in entity.get('areaServed', [])}
+    if not {'Opština Žabari', 'Požarevac', 'Veliko Gradište'} <= areas:
+        errors.append(page_name+': missing priority service areas')
+    if entity.get('address', {}).get('addressLocality') != 'Vlaški Do':
+        errors.append(page_name+': unexpected business location')
+if parsed['index.html'].structured[0] != parsed['kontakt.html'].structured[0]:
+    errors.append('Business entity differs between homepage and contact page')
+
 if errors: raise SystemExit('\n'.join(errors))
 print(f'SEO checks passed for {len(expected)} pages')

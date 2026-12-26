@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aleksnvkvc-cell.github.io/duotim/</loc>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://aleksnvkvc-cell.github.io/duotim/assets/katalog/detalji-v2/prozori-03.webp</image:loc>
     </image:image>
@@ -77,12 +78,15 @@
   </url>
   <url>
     <loc>https://aleksnvkvc-cell.github.io/duotim/usluge.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://aleksnvkvc-cell.github.io/duotim/profili.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://aleksnvkvc-cell.github.io/duotim/katalog.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://aleksnvkvc-cell.github.io/duotim/assets/katalog/previews/prozori-01.webp</image:loc>
     </image:image>
@@ -470,6 +474,7 @@
   </url>
   <url>
     <loc>https://aleksnvkvc-cell.github.io/duotim/radovi.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://aleksnvkvc-cell.github.io/duotim/assets/gallery/smederevo-trodelni-prozor-roletna-spolja-t.webp</image:loc>
     </image:image>
@@ -560,11 +565,14 @@
   </url>
   <url>
     <loc>https://aleksnvkvc-cell.github.io/duotim/o-nama.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://aleksnvkvc-cell.github.io/duotim/kontakt.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://aleksnvkvc-cell.github.io/duotim/okolna-sela.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
