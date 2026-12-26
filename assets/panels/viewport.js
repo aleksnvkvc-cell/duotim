@@ -66,7 +66,7 @@
   extra.splice(0).forEach(panel=>panel.remove());
   items.forEach(item=>item.remove());
   let panel=first, target=host, cursor=0;
-  const fits=()=>panel.getBoundingClientRect().height<=available+3&&panel.scrollHeight<=available+3;
+  const fits=()=>panel.getBoundingClientRect().height<=available+1&&panel.scrollHeight<=available+1;
   while(cursor<items.length){
    const item=items[cursor];target.append(item);
    if(target.children.length>1&&!fits()){
