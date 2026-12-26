@@ -250,3 +250,29 @@ test('every homepage section fits one screen below the navigation',async({page})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width+2);
  }
 });
+
+test('scroll reveals sections once, staggers profile cards, and gives work photos a subtle scale',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('http://localhost:8771/index.html');
+ await expect(page.locator('#scena-profili')).toHaveClass(/duo-pending/);
+ const section=page.locator('#scena-profili');
+ await section.scrollIntoViewIfNeeded();
+ await expect(section).toHaveClass(/duo-visible/);
+ const cards=section.locator('.profile');
+ await expect(cards.filter({has:page.locator('img')})).toHaveCount(3);
+ await expect.poll(()=>cards.evaluateAll(nodes=>nodes.every(el=>el.classList.contains('duo-visible')))).toBe(true);
+ expect(await cards.evaluateAll(nodes=>nodes.map(el=>el.style.getPropertyValue('--reveal-delay')))).toEqual(['0ms','100ms','200ms']);
+ const work=page.locator('#scena-radovi');
+ await work.scrollIntoViewIfNeeded();
+ await expect(work).toHaveClass(/duo-visible/);
+ await expect.poll(()=>work.locator('img.duo-reveal-photo.duo-visible').count()).toBeGreaterThan(0);
+ await expect(section).toHaveClass(/duo-visible/);
+});
+
+test('scroll reveals leave all content visible with reduced motion',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('http://localhost:8771/index.html');
+ await expect(page.locator('.duo-pending')).toHaveCount(0);
+ expect(await page.locator('.cinema-scene > .wrap,.profile').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).opacity==='1'))).toBe(true);
+});

@@ -258,6 +258,55 @@
 :root[data-theme] main.arch-home.cinema-home .screen-stage .offer-carousel-ready .offer[data-offer-position="center"] h3{font-size:18px}
 }
 </style>
+<style id="duo-scroll-reveal">
+@media (prefers-reduced-motion: no-preference) {
+  .duo-reveal-section.duo-pending > .wrap {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .duo-reveal-section.duo-visible > .wrap {
+    animation: duo-reveal-up 0.5s ease-out backwards !important;
+  }
+  .duo-reveal-card.duo-pending {
+    opacity: 0;
+  }
+  .duo-reveal-card.duo-visible {
+    animation: duo-reveal-card 0.5s ease-out var(--reveal-delay, 0s) backwards !important;
+  }
+  @supports (animation-composition: add) {
+    .duo-reveal-photo.duo-visible {
+      animation: duo-photo-scale 0.5s ease-out both !important;
+      animation-composition: add !important;
+    }
+  }
+  @keyframes duo-reveal-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes duo-reveal-card {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes duo-photo-scale {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+  .duo-reveal-section.duo-pending:focus-within > .wrap,
+  .duo-reveal-card.duo-pending:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duo-reveal-section > .wrap,
+  .duo-reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .duo-reveal-photo { animation: none !important; }
+}
+</style>
 </head>
 <body id="vrh">
 
@@ -368,4 +417,4 @@
 <script defer="" src="assets/home-screen.js?v=1"></script>
 
 
-<script src="assets/cinematic.js?v=20261221-home-order" defer=""></script><script src="assets/hero-slideshow.js?v=20261220-auto" defer=""></script><script src="assets/offer-carousel.js?v=20261221-responsive-sizes" defer=""></script></body></html>
+<script src="assets/cinematic.js?v=20261221-home-order" defer=""></script><script src="assets/hero-slideshow.js?v=20261220-auto" defer=""></script><script src="assets/offer-carousel.js?v=20261221-responsive-sizes" defer=""></script><script src="assets/scroll-reveal.js?v=1" defer=""></script></body></html>
