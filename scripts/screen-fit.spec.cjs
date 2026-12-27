@@ -51,7 +51,7 @@ test('About page has unique headings at desktop and mobile sizes',async({page})=
   await page.goto('http://localhost:8769/o-nama.html');
   await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
   await expect(page.locator('main h1')).toHaveCount(1);
-  await expect(page.getByRole('heading',{name:'Naši radovi i područje rada',exact:true})).toHaveCount(1);
+  await expect(page.getByRole('heading',{name:'Od Vlaškog Dola do vašeg doma',exact:true})).toHaveCount(1);
   const titles=await page.locator('main h1,main h2,main h3').allTextContents();
   expect(new Set(titles.map(t=>t.trim())).size).toBe(titles.length);
   await expect(page.locator('main .faq')).toHaveCount(0);
