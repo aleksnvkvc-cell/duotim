@@ -179,3 +179,34 @@ test('gold dots stay left of the centered logo above the V divider',async({page}
   expect(await page.locator('.fph-header').evaluate(el=>getComputedStyle(el,'::after').backgroundImage)).toContain('logo-white.png');
  }
 });
+
+
+test('catalog reserves the final first-screen geometry before viewport code runs',async({page})=>{
+ for(const size of [{width:360,height:640},{width:412,height:823},{width:1440,height:900}]){
+  await page.setViewportSize(size);
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await page.route('**/assets/panels/viewport.js?*',async route=>{await gate;await route.continue();});
+  await page.goto('http://localhost:8769/katalog.html',{waitUntil:'commit'});
+  const head=page.locator('main > .page-head');
+  await expect(head).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready);
+  const original=await head.evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom}));
+  release();
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const final=await head.evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom}));
+  expect(Math.abs(final.top-original.top)).toBeLessThanOrEqual(3);
+  expect(Math.abs(final.bottom-original.bottom)).toBeLessThanOrEqual(3);
+  await page.unroute('**/assets/panels/viewport.js?*');
+ }
+});
+
+test('catalog preserves every model link in its original document order',async({page})=>{
+ await page.setViewportSize({width:360,height:640});
+ await page.goto('http://localhost:8769/katalog.html');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ const links=await page.locator('main .catalog-grid a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+ expect(links.length).toBe(128);
+ const response=await page.request.get('http://localhost:8769/katalog.html');
+ const baseline=await page.evaluate(source=>[...new DOMParser().parseFromString(source,'text/html').querySelectorAll('main .catalog-grid a')].map(a=>a.getAttribute('href')),await response.text());
+ expect(links).toEqual(baseline);
+});
