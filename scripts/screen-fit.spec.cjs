@@ -164,10 +164,11 @@ test('gold dots stay left of the centered logo above the V divider',async({page}
    const d=el.querySelector('.hero-dots-wave').getBoundingClientRect();
    const l=el.querySelector('.logo-assembly').getBoundingClientRect();
    const b=el.querySelector('.duo-brand-stage').getBoundingClientRect();
-   return {left:d.left,right:d.right,top:d.top,bottom:d.bottom,width:d.width,logoLeft:l.left,logoCenter:(l.left+l.right)/2,stageTop:b.top,stageBottom:b.bottom,identityTop:el.getBoundingClientRect().top,identityBottom:el.getBoundingClientRect().bottom,window:innerWidth};
+   return {left:d.left,right:d.right,top:d.top,bottom:d.bottom,width:d.width,logoLeft:l.left,logoCenter:(l.left+l.right)/2,stageTop:b.top,stageBottom:b.bottom,identityTop:el.getBoundingClientRect().top,identityBottom:el.getBoundingClientRect().bottom,filter:getComputedStyle(el.querySelector('.hero-dots-wave')).filter,window:innerWidth};
   });
   expect(g.left).toBeGreaterThanOrEqual(0);
   expect(g.width).toBeGreaterThan(25);
+  expect(g.filter).toContain('drop-shadow(');
   expect(g.right).toBeLessThanOrEqual(g.logoLeft-4);
   expect(g.top).toBeGreaterThanOrEqual(g.identityTop-1);
   expect(g.bottom).toBeLessThanOrEqual(g.identityBottom+1);
