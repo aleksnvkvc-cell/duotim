@@ -179,3 +179,30 @@ test('gold dots stay left of the centered logo above the V divider',async({page}
   expect(await page.locator('.fph-header').evaluate(el=>getComputedStyle(el,'::after').backgroundImage)).toContain('logo-white.png');
  }
 });
+
+
+test('reduced motion avoids eagerly loading non-visible homepage hero photos',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.setViewportSize({width:360,height:900});
+ await page.goto('http://localhost:8769/index.html');
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+ await expect(page.locator('.hero-slide:not([hidden])')).toHaveCount(1);
+ const hidden=page.locator('.hero-slide[hidden] img');
+ await expect(hidden).toHaveCount(6);
+ expect(await hidden.evaluateAll(images=>images.every(img=>img.loading==='lazy'))).toBe(true);
+});
+
+test('catalog batch layout preserves every model link in original order',async({page})=>{
+ for(const size of [{width:360,height:640},{width:768,height:900},{width:1440,height:900}]){
+  await page.setViewportSize(size);
+  await page.goto('http://localhost:8769/katalog.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const links=await page.locator('main .catalog-grid a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+  expect(links.length).toBe(128);
+  expect(new Set(links).size).toBe(128);
+  const original=await page.request.get('http://localhost:8769/katalog.html');
+  const html=await original.text();
+  const baseline=await page.evaluate(source=>[...new DOMParser().parseFromString(source,'text/html').querySelectorAll('main .catalog-grid a')].map(a=>a.getAttribute('href')),html);
+  expect(links).toEqual(baseline);
+ }
+});

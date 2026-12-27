@@ -2,7 +2,9 @@
  const root=document.documentElement, main=document.querySelector('main[data-screen-layout]');
  if(!main||main.classList.contains('arch-home'))return;
  const header=document.querySelector('body > header'), records=[];
- let frame=0, last='', started=false;
+ const catalog=main.classList.contains('catalog-page');
+ let frame=0, last='', started=false, running=false, rerun=false, hashPending=false;
+ const yieldFrame=()=>globalThis.scheduler?.yield?globalThis.scheduler.yield():new Promise(resolve=>setTimeout(resolve,0));
  const watched=new WeakSet();
  const galleryObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
@@ -20,8 +22,9 @@
   const height=Math.ceil(header?.getBoundingClientRect().height||0);
   const sticky=header&&getComputedStyle(header).position==='sticky';
   const offset=sticky?height:0;
-  root.style.setProperty('--screen-header',offset+'px');
-  root.style.setProperty('--section-screen','calc(100svh - '+offset+'px)');
+  const set=(key,value)=>{if(root.style.getPropertyValue(key)!==value)root.style.setProperty(key,value);};
+  set('--screen-header',offset+'px');
+  set('--section-screen','calc(100svh - '+offset+'px)');
   return Math.max(0,document.documentElement.clientHeight-offset);
  }
  function collect(){
@@ -56,12 +59,21 @@
  function rebuild(record,available){
   const {first,host,items,extra}=record;
   // Move existing nodes, not clones, to retain accessibility and lightbox order.
-  items.forEach(item=>host.append(item));
+  host.replaceChildren();
   extra.splice(0).forEach(panel=>panel.remove());
-  items.forEach(item=>item.remove());
   let panel=first, target=host, cursor=0;
+  // Fixed-column catalog galleries grow a row at a time. Measure the whole
+  // row first, then fall back to the exact original per-item fit at a boundary.
+  const grid=catalog&&host.classList.contains('catalog-grid')?getComputedStyle(host):null;
+  const cols=grid?.display==='grid'?grid.gridTemplateColumns.trim().split(/\s+/).filter(v=>/^\d+(\.\d+)?px$/.test(v)).length:0;
   const fits=()=>panel.getBoundingClientRect().height<=available+1&&panel.scrollHeight<=available+1;
   while(cursor<items.length){
+   const count=cols>1?Math.min(cols-(target.children.length%cols),items.length-cursor):1;
+   if(count>1){
+    const row=items.slice(cursor,cursor+count);target.append(...row);
+    if(fits()){cursor+=count;continue;}
+    row.forEach(item=>item.remove());
+   }
    const item=items[cursor];target.append(item);
    if(target.children.length>1&&!fits()){
     target.removeChild(item);({panel,host:target}=nextPanel(record));target.append(item);
@@ -70,21 +82,34 @@
   }
  }
  function hash(){
+  if(running){hashPending=true;return;}
   if(!location.hash||location.hash==='#')return;
   try{const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView({block:'start',behavior:'instant'});}catch{}
  }
- function refresh(){
+ async function refresh(){
   frame=0;
+  if(running){rerun=true;return;}
   const available=budget(), key=innerWidth+'x'+available;
-  if(key===last)return;last=key;
-  const focused=document.activeElement;
-  for(const record of records)rebuild(record,available);
-  if(focused&&focused!==document.body&&focused.isConnected&&document.activeElement!==focused)focused.focus({preventScroll:true});
-  watchGallery();root.dataset.screenFit='ready';
+  if(key===last)return;last=key;running=true;
+  const focused=document.activeElement, initial=root.dataset.screenFit!=='ready';
+  // Let the browser paint and handle input between large catalog collections.
+  // All models remain in document order and no manual pagination is introduced.
+  try{
+   for(let i=0;i<records.length;i++){
+    rebuild(records[i],available);
+    if(catalog&&i+1<records.length)await yieldFrame();
+   }
+   if(focused&&focused!==document.body&&focused.isConnected&&document.activeElement===document.body)focused.focus({preventScroll:true});
+   watchGallery();root.dataset.screenFit='ready';
+  }finally{
+   running=false;
+   if(initial||hashPending){hashPending=false;hash();}
+   if(rerun){rerun=false;schedule();}
+  }
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(refresh);}
  function start(){
-  if(started)return;started=true;root.classList.add('screen-ready');budget();collect();refresh();hash();
+  if(started)return;started=true;root.classList.add('screen-ready');budget();collect();refresh();
   if('ResizeObserver' in window&&header)new ResizeObserver(schedule).observe(header);
   window.addEventListener('resize',schedule,{passive:true});
   window.addEventListener('hashchange',hash);
