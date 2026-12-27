@@ -81,10 +81,12 @@ test('hero text stays below the silver logo band on short desktop and phone scre
   if(viewport.width>720)expect(await page.locator('.bar nav a[aria-current]').evaluate(el=>getComputedStyle(el).color)).toBe('rgb(32, 35, 38)');
  }
 });
-test('logo assembles once and dots use a lightweight wave with reduced-motion fallback',async({page})=>{
+test('logo sash slides once and dots use a lightweight wave with reduced-motion fallback',async({page})=>{
  await page.goto('http://localhost:8771/index.html');
  await expect(page.locator('.logo-piece')).toHaveCount(9);
- expect(await page.locator('.logo-piece').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).animationName==='logo-part-in'))).toBe(true);
+ await expect(page.locator('.logo-slide-sash .logo-piece')).toHaveCount(2);
+ expect(await page.locator('.logo-slide-sash .logo-piece').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).animationName==='duo-sash-close'))).toBe(true);
+ expect(await page.locator('.logo-pieces > .logo-piece').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).animationName==='none'))).toBe(true);
  expect(await page.locator('.identity .chevron path').last().evaluate(el=>getComputedStyle(el).strokeDasharray)).toBe('none');
  await expect.poll(()=>page.locator('.logo-static').evaluate(el=>getComputedStyle(el).opacity)).toBe('1');
  expect(await page.locator('.hero-dots-wave i').nth(1).evaluate(el=>getComputedStyle(el).animationName)).toBe('dot-wave-mid');
@@ -310,5 +312,37 @@ test('both carousel center photos are full size immediately on every rotation',a
    expect(Math.abs(metrics[0].width-metrics[1].width)).toBeLessThanOrEqual(1);
    expect(Math.abs(metrics[0].height-metrics[1].height)).toBeLessThanOrEqual(1);
   }
+ }
+});
+
+test('the original logo closes horizontally like a sliding door on desktop and mobile',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ for(const viewport of [{width:360,height:640},{width:768,height:900},{width:1440,height:900}]){
+  await page.setViewportSize(viewport);await page.goto('http://localhost:8771/index.html');
+  const result=await page.locator('.logo-assembly').evaluate(logo=>{
+   const staticLogo=logo.querySelector('.logo-static'),overlay=logo.querySelector('.logo-pieces');
+   const moving=[...logo.querySelectorAll('.logo-slide-sash .logo-piece')],fixed=[...logo.querySelectorAll('.logo-pieces > .logo-piece')];
+   const animations=logo.getAnimations({subtree:true});
+   const sample=time=>{
+    animations.forEach(a=>{a.pause();a.currentTime=time;});
+    const transform=el=>{const value=getComputedStyle(el).transform;const m=new DOMMatrixReadOnly(value==='none'?undefined:value);return [m.a,m.b,m.c,m.d,m.e,m.f];};
+    return {moving:moving.map(transform),fixed:fixed.map(transform),staticOpacity:getComputedStyle(staticLogo).opacity,overlayOpacity:getComputedStyle(overlay).opacity,width:logo.clientWidth};
+   };
+   return {start:sample(0),middle:sample(650),end:sample(1450),clip:getComputedStyle(logo.querySelector('.logo-slide-sash')).clipPath,iterations:animations.map(a=>a.effect.getTiming().iterations)};
+  });
+  expect(result.clip).not.toBe('none');
+  for(const [i,opening] of result.start.moving.entries()){
+   expect(opening[4]).toBeGreaterThan(result.start.width*.11);
+   expect(result.middle.moving[i][4]).toBeLessThan(opening[4]);
+   expect(result.middle.moving[i][4]).toBeGreaterThan(0);
+   expect(result.end.moving[i][4]).toBeCloseTo(0,2);
+  }
+  for(const step of [result.start,result.middle,result.end]){
+   for(const matrix of [...step.moving,...step.fixed]){expect(matrix.slice(0,4)).toEqual([1,0,0,1]);expect(matrix[5]).toBe(0);}
+   expect(step.fixed.every(m=>m[4]===0)).toBe(true);
+  }
+  expect(result.start.staticOpacity).toBe('0');expect(result.start.overlayOpacity).toBe('1');
+  expect(result.end.staticOpacity).toBe('1');expect(result.end.overlayOpacity).toBe('0');
+  expect(result.iterations.every(n=>n===1)).toBe(true);
  }
 });

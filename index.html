@@ -329,6 +329,30 @@
  max-height:var(--center-height);scale:1.04;
 }
 </style>
+
+<style id="duo-sliding-logo">
+/* The original window and front frame slide together on the rear frame.
+   The central track keeps the sash clear of the stationary DUO/TIM letters. */
+.logo-slide-sash {position:absolute;inset:0;display:block;clip-path:inset(0 33.5% 0 39.5%);pointer-events:none}
+@media(prefers-reduced-motion:no-preference) {
+ .arch-home .identity .logo-assembly .logo-static {animation:duo-slide-final 1.45s step-end both!important}
+ .arch-home .identity .logo-pieces {animation:duo-slide-overlay 1.45s step-end both!important}
+ .arch-home .identity .logo-pieces .logo-piece {animation:none!important;opacity:1;transform:none}
+ .arch-home .identity .logo-slide-sash .logo-piece {animation:duo-sash-close 1.45s cubic-bezier(.25,.75,.25,1) both!important}
+}
+/* Hold the open position briefly, slide along the track, gently seat the sash. */
+@keyframes duo-sash-close {
+ 0%,12% {transform:translateX(12.5%)}
+ 76% {transform:translateX(1.2%)}
+ 90%,100% {transform:translateX(0)}
+}
+@keyframes duo-slide-final {from{opacity:0}to{opacity:1}}
+@keyframes duo-slide-overlay {from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce), print {
+ .arch-home .identity .logo-pieces {display:none!important;animation:none!important}
+ .arch-home .identity .logo-assembly .logo-static {animation:none!important;opacity:1!important}
+}
+</style>
 </head>
 <body id="vrh">
 
@@ -380,7 +404,7 @@
 </header>
 
 
-<main id="main" class="arch-home cinema-home" data-screen-layout=""><div class="identity"><div class="duo-brand-stage"><span class="logo-assembly"><img class="logo-static" src="assets/logo-light.png" width="640" height="314" alt="DUO TIM"><span class="logo-pieces" aria-hidden="true"><img class="logo-piece logo-letter-d" data-logo-part="D" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-u" data-logo-part="U" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-o" data-logo-part="O" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-window" data-logo-part="prozor" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-back" data-logo-part="zadnji okvir" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-front" data-logo-part="prednji okvir" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-t" data-logo-part="T" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-i" data-logo-part="I" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-m" data-logo-part="M" src="assets/logo-light.png" width="640" height="314" alt=""></span></span></div><svg class="chevron" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path fill="#25282c" d="M0 2 L500 32 L1000 2 V36 H0Z"></path><path d="M0 2 L500 32 L1000 2" stroke="#fbb400" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="miter"></path></svg></div>
+<main id="main" class="arch-home cinema-home" data-screen-layout=""><div class="identity"><div class="duo-brand-stage"><span class="logo-assembly"><img class="logo-static" src="assets/logo-light.png" width="640" height="314" alt="DUO TIM"><span class="logo-pieces" aria-hidden="true"><img class="logo-piece logo-letter-d" data-logo-part="D" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-u" data-logo-part="U" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-o" data-logo-part="O" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-back" data-logo-part="zadnji okvir" src="assets/logo-light.png" width="640" height="314" alt=""><span class="logo-slide-sash"><img class="logo-piece logo-window" data-logo-part="prozor" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-front" data-logo-part="prednji okvir" src="assets/logo-light.png" width="640" height="314" alt=""></span><img class="logo-piece logo-letter-t" data-logo-part="T" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-i" data-logo-part="I" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-m" data-logo-part="M" src="assets/logo-light.png" width="640" height="314" alt=""></span></span></div><svg class="chevron" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path fill="#25282c" d="M0 2 L500 32 L1000 2 V36 H0Z"></path><path d="M0 2 L500 32 L1000 2" stroke="#fbb400" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="miter"></path></svg></div>
 <!-- Adapted from 21st.dev Featured Project Hero by ibrandify: https://21st.dev/@ibrandify/components/featured-project-hero . Vanilla HTML/CSS/JS with optional GSAP motion. -->
 <section class="arch-hero fph" aria-labelledby="home-title"><div class="wrap">
 <div class="fph-header" id="scena-dom"><span class="hero-dots-wave" aria-hidden="true"><i></i><i></i><i></i></span>
