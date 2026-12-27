@@ -62,3 +62,43 @@
   max-height:min(210px,max(85px,calc(var(--section-screen) - 150px)));
  }
 }
+
+/* Soft brand watermark, behind all readable content. Reuse the original
+   transparent logo, with no extra script, animation, or layout space. */
+@media screen {
+ :root[data-theme] body > main[data-screen-layout] {
+  isolation:isolate;
+ }
+ :root[data-theme] body > main[data-screen-layout]::before,
+ :root[data-theme] body > main.arch-home.cinema-home .fph-header:has(.hero-dots-wave)::after,
+ :root[data-theme] body > main.arch-home.cinema-home .cinema-scene.closing-simple::before {
+  content:""; display:block!important; pointer-events:none; z-index:-1;
+  position:absolute; inset:50% auto auto 50%;
+  width:min(88vw,960px); height:auto; aspect-ratio:640/314;
+  margin:0; padding:0; border:0;
+  transform:translate(-50%,-50%);
+  background-image:url("../logo-white.png"),radial-gradient(ellipse at center,#fbb40050,transparent 68%);
+  background-position:center; background-size:contain,100% 100%; background-repeat:no-repeat;
+  opacity:.11; filter:blur(clamp(3px,.55vw,8px));
+  animation:none!important; transition:none!important;
+ }
+ :root[data-theme] body > main[data-screen-layout]::before {
+  position:fixed;
+ }
+ /* Secondary headings use the same underlying brushed-metal finish. */
+ :root[data-theme] body > main[data-screen-layout]:not(.arch-home) > .page-head {
+  background-color:transparent; background-image:none;
+ }
+ /* The closing panel has its own gold surface; use the dark-letter logo there. */
+ :root[data-theme] body > main.arch-home.cinema-home .cinema-scene.closing-simple::before {
+  background-image:url("../logo-light.png");
+  opacity:.085;
+ }
+ @media(max-width:720px) {
+  :root[data-theme] body > main[data-screen-layout]::before,
+  :root[data-theme] body > main.arch-home.cinema-home .fph-header:has(.hero-dots-wave)::after,
+  :root[data-theme] body > main.arch-home.cinema-home .cinema-scene.closing-simple::before {
+   width:min(94vw,560px);filter:blur(4px);
+  }
+ }
+}
