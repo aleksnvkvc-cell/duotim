@@ -137,3 +137,18 @@ test('hero location is centered slightly right without clipping at every viewpor
   expect(geometry.right).toBeLessThanOrEqual(Math.min(geometry.viewport,geometry.boxRight)+1);
  }
 });
+
+
+test('work process uses three steps and keeps the inquiry available',async({page})=>{
+ for(const size of [{width:360,height:640},{width:768,height:900},{width:1440,height:900}]){
+  await page.setViewportSize(size);
+  await page.goto('http://localhost:8769/index.html');
+  await expect(page.locator('[aria-label="Način rada"] span')).toHaveText(['Merenje','Izrada po meri','Profesionalna montaža']);
+  await expect(page.locator('#scena-kontakt a.btn')).toHaveAttribute('href','kontakt.html#konf');
+  await page.goto('http://localhost:8769/usluge.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  await expect(page.locator('main .steps h3')).toHaveText(['Merenje','Izrada po meri','Profesionalna montaža']);
+  await expect(page.locator('main .steps .step-n')).toHaveText(['1','2','3']);
+  await expect(page.locator('main')).not.toContainText(/predračun/i);
+ }
+});
