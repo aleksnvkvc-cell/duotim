@@ -312,7 +312,7 @@
   .duo-reveal-photo { animation: none !important; }
 }
 </style>
-<link rel="stylesheet" href="assets/panels/viewport.css?v=4">
+<link rel="stylesheet" href="assets/panels/viewport.css?v=5">
 <style id="instant-center-photo">
 /* Keep the focal photograph at its final geometry even when srcset upgrades
    from a side thumbnail. Side images retain the existing spatial treatment. */
@@ -361,6 +361,31 @@
  text-align:center;
  padding-inline-start:clamp(24px,18%,96px);
  padding-inline-end:0;
+}
+</style>
+<style id="hero-dots-left">
+/* Keep the original wave entirely beside the logo, above the V divider. */
+.arch-home .identity .duo-brand-stage > .hero-dots-wave {
+ z-index:0;
+ top:50%; bottom:auto; left:auto; right:calc(50% + 117px);
+ width:min(124px,calc(50% - 125px));
+ height:100%; aspect-ratio:auto;
+ transform:translateY(-50%);
+}
+.arch-home:has(.fph-header.hero-offscreen) .identity .hero-dots-wave i {
+ animation-play-state:paused!important;
+}
+@media(max-width:720px){
+ .arch-home .identity .duo-brand-stage > .hero-dots-wave {
+  right:calc(50% + 88px);
+  width:min(92px,calc(50% - 96px));
+ }
+}
+@media(max-width:720px) and (max-height:650px){
+ .arch-home .identity .duo-brand-stage > .hero-dots-wave {
+  right:calc(50% + 73px);
+  width:min(82px,calc(50% - 81px));
+ }
 }
 </style>
 </head>
@@ -414,10 +439,10 @@
 </header>
 
 
-<main id="main" class="arch-home cinema-home" data-screen-layout=""><div class="identity"><div class="duo-brand-stage"><span class="logo-assembly"><img class="logo-static" src="assets/logo-light.png" width="640" height="314" alt="DUO TIM"><span class="logo-pieces" aria-hidden="true"><img class="logo-piece logo-letter-d" data-logo-part="D" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-u" data-logo-part="U" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-o" data-logo-part="O" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-back" data-logo-part="zadnji okvir" src="assets/logo-light.png" width="640" height="314" alt=""><span class="logo-slide-sash"><img class="logo-piece logo-window" data-logo-part="prozor" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-front" data-logo-part="prednji okvir" src="assets/logo-light.png" width="640" height="314" alt=""></span><img class="logo-piece logo-letter-t" data-logo-part="T" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-i" data-logo-part="I" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-m" data-logo-part="M" src="assets/logo-light.png" width="640" height="314" alt=""></span></span></div><svg class="chevron" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path fill="#25282c" d="M0 2 L500 32 L1000 2 V36 H0Z"></path><path d="M0 2 L500 32 L1000 2" stroke="#fbb400" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="miter"></path></svg></div>
+<main id="main" class="arch-home cinema-home" data-screen-layout=""><div class="identity"><div class="duo-brand-stage"><span class="hero-dots-wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="logo-assembly"><img class="logo-static" src="assets/logo-light.png" width="640" height="314" alt="DUO TIM"><span class="logo-pieces" aria-hidden="true"><img class="logo-piece logo-letter-d" data-logo-part="D" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-u" data-logo-part="U" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-o" data-logo-part="O" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-back" data-logo-part="zadnji okvir" src="assets/logo-light.png" width="640" height="314" alt=""><span class="logo-slide-sash"><img class="logo-piece logo-window" data-logo-part="prozor" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-frame-front" data-logo-part="prednji okvir" src="assets/logo-light.png" width="640" height="314" alt=""></span><img class="logo-piece logo-letter-t" data-logo-part="T" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-i" data-logo-part="I" src="assets/logo-light.png" width="640" height="314" alt=""><img class="logo-piece logo-letter-m" data-logo-part="M" src="assets/logo-light.png" width="640" height="314" alt=""></span></span></div><svg class="chevron" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path fill="#25282c" d="M0 2 L500 32 L1000 2 V36 H0Z"></path><path d="M0 2 L500 32 L1000 2" stroke="#fbb400" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="miter"></path></svg></div>
 <!-- Adapted from 21st.dev Featured Project Hero by ibrandify: https://21st.dev/@ibrandify/components/featured-project-hero . Vanilla HTML/CSS/JS with optional GSAP motion. -->
 <section class="arch-hero fph" aria-labelledby="home-title"><div class="wrap">
-<div class="fph-header" id="scena-dom"><span class="hero-dots-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+<div class="fph-header" id="scena-dom">
 <div class="cinema-title"><p class="eyebrow">Vlaški Do · Opština Žabari</p><h1 id="home-title" aria-label="ALU i PVC stolarija po meri"><span class="hero-material-lockup"><span class="hero-material-alu">ALU</span> <span class="hero-material-pvc">PVC</span></span><br>stolarija po <span class="accent">meri.</span></h1></div>
 <div class="fph-intro"><p class="lead">Prozori, vrata i sistemi zaštite po meri vašeg prostora. Istražite modele, boje i profile iz naše ponude.</p><div class="arch-actions"><a class="btn btn-primary" href="katalog.html">Pogledaj više <span aria-hidden="true">↗</span></a></div></div>
 <div class="cinema-object hero-slideshow" role="region" aria-roledescription="slajder" aria-label="Iz kataloga Duo Tim"><figure class="hero-slide"><img src="assets/katalog/detalji-v2/prozori-03.webp" width="384" height="512" alt="Prozori i balkonska vrata — ilustrativni prikaz iz kataloga" decoding="async" fetchpriority="high"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Prozori i balkonska vrata</h2><p class="hero-slide-description">PVC i ALU sistemi za različite dimenzije otvora.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/dt-011-studio.webp" width="1083" height="1400" alt="Ulazna vrata — ilustrativni prikaz iz kataloga" decoding="async" loading="lazy"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Ulazna vrata</h2><p class="hero-slide-description">Pogledajte kolekciju ulaznih vrata.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji-v2/garazna-04.webp" width="512" height="512" alt="Garažna vrata — ilustrativni prikaz iz kataloga" decoding="async" loading="lazy"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Garažna vrata</h2><p class="hero-slide-description">Izaberite model prema otvoru i načinu korišćenja garaže.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji/sobna-01.webp" width="233" height="399" alt="Sobna vrata — ilustrativni prikaz iz kataloga" loading="lazy" decoding="async"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Sobna vrata</h2><p class="hero-slide-description">Rešenja za uređenje unutrašnjih prostora.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji-v2/komarnici-02.webp" width="724" height="724" alt="Komarnici — ilustrativni prikaz iz kataloga" loading="lazy" decoding="async"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Komarnici</h2><p class="hero-slide-description">Sistemi zaštite za prozore i vrata.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji/zavese-02.webp" width="249" height="315" alt="Rolo i trakaste zavese — ilustrativni prikaz iz kataloga" loading="lazy" decoding="async"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Rolo i trakaste zavese</h2><p class="hero-slide-description">Kataloški modeli za regulisanje svetlosti.</p></figcaption></figure><figure class="hero-slide" hidden=""><img src="assets/katalog/detalji-v2/prozori-07-paralelno.webp" width="1100" height="825" alt="Klizni prozorski sistem — ilustrativni prikaz iz kataloga" loading="lazy" decoding="async"><figcaption><p class="hero-slide-place">Iz kataloga</p><h2>Klizni prozorski sistem</h2><p class="hero-slide-description">Pogledajte prozorske sisteme iz kataloga.</p></figcaption></figure></div>

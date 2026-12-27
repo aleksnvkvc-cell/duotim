@@ -70,7 +70,7 @@
   isolation:isolate;
  }
  :root[data-theme] body > main[data-screen-layout]::before,
- :root[data-theme] body > main.arch-home.cinema-home .fph-header:has(.hero-dots-wave)::after,
+ :root[data-theme] body > main.arch-home.cinema-home .fph-header::after,
  :root[data-theme] body > main.arch-home.cinema-home .cinema-scene.closing-simple::before {
   content:""; display:block!important; pointer-events:none; z-index:-1;
   position:absolute; inset:50% auto auto 50%;
@@ -96,7 +96,7 @@
  }
  @media(max-width:720px) {
   :root[data-theme] body > main[data-screen-layout]::before,
-  :root[data-theme] body > main.arch-home.cinema-home .fph-header:has(.hero-dots-wave)::after,
+  :root[data-theme] body > main.arch-home.cinema-home .fph-header::after,
   :root[data-theme] body > main.arch-home.cinema-home .cinema-scene.closing-simple::before {
    width:min(94vw,560px);filter:blur(4px);
   }
