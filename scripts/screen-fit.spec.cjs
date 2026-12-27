@@ -116,3 +116,24 @@ test('soft logo watermark stays behind content on all pages without motion or la
   }
  }
 });
+
+
+test('hero location is centered slightly right without clipping at every viewport',async({page})=>{
+ for(const size of [{width:320,height:568},{width:360,height:640},{width:360,height:900},{width:768,height:900},{width:844,height:390},{width:1440,height:900}]){
+  await page.setViewportSize(size);
+  await page.goto('http://localhost:8769/index.html');
+  await page.evaluate(()=>document.fonts.ready);
+  const label=page.locator('.fph-header .cinema-title > .eyebrow');
+  await expect(label).toHaveText('Vlaški Do · Opština Žabari');
+  const geometry=await label.evaluate(el=>{
+   const r=el.getBoundingClientRect(),range=document.createRange();
+   range.selectNodeContents(el);
+   const t=range.getBoundingClientRect();
+   return {offset:(t.left+t.right-r.left-r.right)/2,left:t.left,right:t.right,boxLeft:r.left,boxRight:r.right,viewport:innerWidth};
+  });
+  expect(geometry.offset).toBeGreaterThanOrEqual(10);
+  expect(geometry.offset).toBeLessThanOrEqual(49);
+  expect(geometry.left).toBeGreaterThanOrEqual(Math.max(0,geometry.boxLeft)-1);
+  expect(geometry.right).toBeLessThanOrEqual(Math.min(geometry.viewport,geometry.boxRight)+1);
+ }
+});
