@@ -164,13 +164,15 @@ test('gold dots stay left of the centered logo above the V divider',async({page}
    const d=el.querySelector('.hero-dots-wave').getBoundingClientRect();
    const l=el.querySelector('.logo-assembly').getBoundingClientRect();
    const b=el.querySelector('.duo-brand-stage').getBoundingClientRect();
-   return {left:d.left,right:d.right,top:d.top,bottom:d.bottom,width:d.width,logoLeft:l.left,logoCenter:(l.left+l.right)/2,stageTop:b.top,stageBottom:b.bottom,window:innerWidth};
+   return {left:d.left,right:d.right,top:d.top,bottom:d.bottom,width:d.width,logoLeft:l.left,logoCenter:(l.left+l.right)/2,stageTop:b.top,stageBottom:b.bottom,identityTop:el.getBoundingClientRect().top,identityBottom:el.getBoundingClientRect().bottom,window:innerWidth};
   });
   expect(g.left).toBeGreaterThanOrEqual(0);
   expect(g.width).toBeGreaterThan(25);
   expect(g.right).toBeLessThanOrEqual(g.logoLeft-4);
-  expect(g.top).toBeGreaterThanOrEqual(g.stageTop-1);
-  expect(g.bottom).toBeLessThanOrEqual(g.stageBottom+1);
+  expect(g.top).toBeGreaterThanOrEqual(g.identityTop-1);
+  expect(g.bottom).toBeLessThanOrEqual(g.identityBottom+1);
+  expect((g.bottom-g.top)/(g.stageBottom-g.stageTop)).toBeCloseTo(1.12,2);
+  expect(Math.abs((g.top+g.bottom)-(g.stageTop+g.stageBottom))).toBeLessThanOrEqual(2);
   expect(Math.abs(g.logoCenter-g.window/2)).toBeLessThanOrEqual(2);
   await expect(page.locator('.fph-header')).not.toContainText(/hero-dots-wave/);
   expect(await page.locator('.fph-header').evaluate(el=>getComputedStyle(el,'::after').backgroundImage)).toContain('logo-white.png');
