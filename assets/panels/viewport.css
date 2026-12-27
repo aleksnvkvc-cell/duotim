@@ -102,3 +102,19 @@
   }
  }
 }
+
+
+/* Photos stay fully opaque and stable while scrolling and changing slides.
+   Keep the static center/side geometry and the one-time section reveal. */
+@media screen {
+ :root[data-theme] main.arch-home.cinema-home .hero-slide:not([hidden]),
+ :root[data-theme] main.arch-home.cinema-home .hero-slide img,
+ :root[data-theme] main .screen-stage :is(.offering img,.gallery img),
+ :root[data-theme] main .profile-detail img {
+  animation:none!important; animation-timeline:auto!important;
+  transition:none!important; translate:none!important; opacity:1!important;
+ }
+ :root[data-theme] main .gallery img {
+  transform:none!important;
+ }
+}

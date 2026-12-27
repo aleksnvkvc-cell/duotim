@@ -256,7 +256,7 @@ test('every homepage section fits one screen below the navigation',async({page})
  }
 });
 
-test('scroll reveals sections once, staggers profile cards, and gives work photos a subtle scale',async({page})=>{
+test('scroll reveals sections once, staggers profile cards, and leaves the work photos stable',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto('http://localhost:8771/index.html');
@@ -272,6 +272,7 @@ test('scroll reveals sections once, staggers profile cards, and gives work photo
  await work.scrollIntoViewIfNeeded();
  await expect(work).toHaveClass(/duo-visible/);
  await expect.poll(()=>work.locator('img.duo-reveal-photo.duo-visible').count()).toBeGreaterThan(0);
+ expect(await work.locator('.offer:not([hidden]) img').evaluateAll(nodes=>nodes.every(img=>{const s=getComputedStyle(img);return s.animationName==='none'&&s.transitionDuration==='0s'&&s.opacity==='1';}))).toBe(true);
  await expect(section).toHaveClass(/duo-visible/);
 });
 
@@ -344,5 +345,33 @@ test('the original logo closes horizontally like a sliding door on desktop and m
   expect(result.start.staticOpacity).toBe('0');expect(result.start.overlayOpacity).toBe('1');
   expect(result.end.staticOpacity).toBe('1');expect(result.end.overlayOpacity).toBe('0');
   expect(result.iterations.every(n=>n===1)).toBe(true);
+ }
+});
+
+
+test('hero keeps the previous decoded photo visible on a slow image request',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ let release;const gate=new Promise(resolve=>{release=resolve;});
+ await page.route('**/assets/katalog/dt-011-studio.webp',async route=>{await gate;await route.continue();});
+ await page.goto('http://localhost:8771/index.html',{waitUntil:'domcontentloaded'});
+ const current=page.locator('.hero-slide:not([hidden])');
+ await expect(current.locator('h2')).toHaveText('Prozori i balkonska vrata');
+ await page.waitForTimeout(3400);
+ await expect(current.locator('h2')).toHaveText('Prozori i balkonska vrata');
+ expect(await current.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+ release();
+ await expect(current.locator('h2')).toHaveText('Ulazna vrata',{timeout:5000});
+ expect(await current.locator('img').evaluate(img=>img.complete&&img.naturalWidth>1)).toBe(true);
+ expect(await current.evaluate(el=>getComputedStyle(el).opacity)).toBe('1');
+});
+
+test('catalog and works gallery images remain static and fully opaque',async({page})=>{
+ for(const name of ['katalog','radovi']){
+  await page.goto('http://localhost:8771/'+name+'.html');
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.screenFit)).toBe('ready');
+  const image=page.locator('.screen-stage .gallery img').first();
+  await image.scrollIntoViewIfNeeded();
+  const style=await image.evaluate(el=>{const s=getComputedStyle(el);return {animation:s.animationName,opacity:s.opacity,transition:s.transitionDuration};});
+  expect(style).toEqual({animation:'none',opacity:'1',transition:'0s'});
  }
 });
